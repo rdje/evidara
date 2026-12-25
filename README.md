@@ -1,88 +1,79 @@
-# bedrock — a project discipline-spine template
+# EVIDARA — semantic document interpreter
 
-**bedrock** is a starting point for a new project in **any language, under any AI harness or
-none**, with a battle-tested *discipline spine* already wired in: durable memory, task-tree
-tracking, a strict commit workflow, mechanical doctrine enforcement, and a knowledge map. A
-language, a docs tool or a harness file is an opt-in **pack**. Create a project from it, drop
-in your roadmap, and grow the project with that spine as its backbone.
+**EVIDARA** is a Rust research and product project for turning ambiguous documents into typed,
+source-grounded interpretation proposals whose decisions, alternatives and evidence can be
+independently inspected. It is a domain-neutral semantic engine, not a SpecForge plugin, a
+general constraint solver or an application proof authority.
 
-## Why a spine
+**Current status:** early design (`SD-G0`) — no extraction, RGX, SpecForge, benchmark or
+production capability is implemented or claimed yet. `crates/app` is still the bootstrap
+starter binary until `SD-G1` replaces it. The controlling design is `ROADMAP.md` (standalone
+product **v1.7**, aligned to consolidated portfolio **v1.9**); every planned requirement row
+starts `PLANNED / NOT_RUN` until independently verified evidence closes it.
 
-Discipline that lives in an agent's head evaporates on session loss, a model switch, or a
-new contributor. bedrock puts the discipline **in the repo** and enforces it at the **git
-level** (pre-commit hook + CI), so it holds for any agent — Claude Code, Codex, Gemini,
-Cursor, a custom runner — or a human, identically.
+## Product boundaries
 
-## What's inside (the spine)
+- **EVIDARA** owns immutable source/view mapping, typed interpretation candidates and
+  derivations, explicit precision and completeness/coverage status, deterministic local
+  validators, bounded read-only effect governance and reproducible evidence proposals.
+- **RGX** remains the primary pattern engine for RGX-backed profiles; `PGEN` is optional for
+  structural grammars. Public interfaces only, pinned revisions, and independent
+  `LIMIT-STATUS` / `EFFECT-STATUS` qualification before affected production claims.
+- **SpecForge** is the preferred first industrial research partner and owns canonical
+  `EvidenceIR` promotion, proof verification and admission. EVIDARA emits non-authoritative
+  proposals or sidecars; S1 shadow, S2 opt-in and S3 deployment qualify separately.
+- **CONSILIX** is an optional independent exact reconciler for constrained candidate models.
+  EVIDARA works without it; partial candidate envelopes never imply completeness or uniqueness.
+- **Two independent validation lanes:** engineering obligations (SpecForge partner) and
+  itemized receipts (anti-specialization domain), both through the same neutral core. Broad
+  two-domain claims require both lanes to qualify; narrow profiles release independently.
+- Deferred portfolio D-series projects (`BRANCHORA`, `ORDIVIA`, `PATRYX`, `MORPHARA`) are
+  inactive and non-blocking.
 
-| File / dir | What it gives you |
-| --- | --- |
-| `AGENTS.md` | the canonical, harness-neutral agent bootstrap (read this first); `CLAUDE.md` is an optional adapter |
-| `MEMORY_ARCHITECTURE.md` | the durable 4-layer memory model (A resume pointer · B task-trees · C decisions · D git) |
-| `docs/TASK_TREE.md` + `docs/tasks/` | task-tree tracking — nothing changes without a leaf |
-| `COMMIT.md` | the strict, repeatable commit workflow |
-| `DOCTRINE_ENFORCEMENT.md` + `scripts/check_doctrines.sh` | the mechanical enforcer (registry + universal checks + a project slot) |
-| `TOOLBOX.md` | the tools-first diagnostic doctrine |
-| `VISIBILITY.md` | the repository's declared visibility posture — **public**, and what that means for confidential material |
-| `KNOWLEDGE_MAP.md` + `knowledge-map/` | a derived, drift-proof orientation map |
-| `.githooks/` + `.github/workflows/` | the E3 (hook) + E4 (CI) enforcement layers |
-| `scripts/gate` · `scripts/run <verb>` · `scripts/handoff` | the enforcer; the project's declared commands; the session-end check |
-| `MEMORY.md` · `CHANGELOG.md` · `DEV_NOTES.md` | the seeded resume pointer and notes files |
-| `ROADMAP.md` | **the one file you replace** — your project's roadmap |
-| `packs/` | opt-in: `lang/rust`, `docs/mdbook`, harness adapters (`claude`, `gemini`, `cursor`, `copilot`, `windsurf`) — see `packs/README.md` |
+## Six evidence gates
 
-## Use it
+Gates close on reviewed subcriteria for each claimed profile, never on timelines:
 
-The guided read is **the bedrock Guide**, <https://rdje.github.io/bedrock/> (source: `docs/book/`): concepts,
-the bootstrap and the updater step by step, every gate and how to satisfy it, packs, CI, troubleshooting.
+1. `SD-G0` — falsifiable research design, machine-readable requirement register, contracts,
+   threat/rights plan and bounded non-qualifying feasibility spike.
+2. `SD-G1` — deterministic pure core, exact canonical codec, source mapping, pack compiler,
+   candidate DAG, local validators, reference oracle and read-only CLI/review surface.
+3. `SD-G2` — optional effectful/suspension integration with qualified limit and effect status,
+   branch isolation, cancellation and journal replay.
+4. `SD-G3` — selective resolution and matched `INT-*` / `APP-*` evaluation on frozen splits,
+   plus optional SpecForge S1 shadow and owner-approved S2.
+5. `SD-G4` — versioned tuple-preserving producer envelopes and noncircular reconciler
+   interoperability; exhaustive claims require proved provider closure.
+6. `SD-G5` — profile-scoped production qualification, reproducible public-pin packaging,
+   rights/security/operations hardening and rollback evidence.
 
-**The stress-free way** — clone bedrock once, then let it ask you the questions:
+## Repository layout
+
+- `ROADMAP.md` — controlling product design and requirement ledger (design authority).
+- `docs/tasks/` and `docs/TASK_TREE.md` — executable task trees and active frontier.
+- `crates/app/` — Rust workspace member (currently the starter binary).
+- `docs/book/` — mdBook user guide (`scripts/run docs`).
+- `docs/decisions/` — durable architecture and project decisions (layer C memory).
+- `AGENTS.md`, `COMMIT.md`, `DOCTRINE_ENFORCEMENT.md` — contribution and discipline spine.
+
+## Build and checks
+
+Prerequisites: Rust toolchain pinned in `rust-toolchain.toml` (`1.90.0` with rustfmt and
+clippy) and `mdbook` for the book. Activate git hooks once per clone with
+`git config core.hooksPath .githooks` (or `scripts/bootstrap.sh --contributor`).
 
 ```bash
-git clone https://github.com/rdje/bedrock && cd bedrock && scripts/new_project.sh
+scripts/run check   # cargo fmt --check, clippy -D warnings, workspace tests
+scripts/run test    # workspace tests
+scripts/run docs    # build docs/book
+scripts/gate        # repository doctrine gate
+scripts/handoff     # session-end clean-tree and resume-pointer check
 ```
 
-It asks for a name, a title, a work-unit prefix, the visibility, a language pack, a docs pack and
-harness adapters (Enter accepts each default, every choice is listed), shows a summary, then
-creates the repository — on GitHub from this template when `gh` is logged in, otherwise locally —
-bootstraps it with your answers, makes the first commit through the hooks and offers the push.
-
-**Or from GitHub's "Use this template"** button: clone your new repository, `cd` into it, and run
-`./scripts/bootstrap.sh` on a terminal — the same questions — then **commit with the exact command
-it prints**. Flags answer in advance: `./scripts/bootstrap.sh <name> --lang rust --harness claude --yes`.
-
-Then: replace `ROADMAP.md` with your roadmap, create your first task-tree from
-`docs/tasks/TEMPLATE.md` and register it in `docs/TASK_TREE.md`, grow the project one leaf at a
-time via `COMMIT.md`, and end every session with `scripts/handoff`. Anyone who clones the project
-later runs only `./scripts/bootstrap.sh --contributor` — never the naming bootstrap.
-
-## Keep the spine current
-
-bedrock improves over time. To pull the latest spine into a project you already created, run:
-
-```bash
-./scripts/update_scaffold.sh <bedrock-repo-url> [--ref <tag>] [--plan]
-```
-
-It acts by ownership class (`.bedrock/manifest`, read from the source): a spine file you never
-touched is updated, one you changed is never overwritten (theirs lands in `.bedrock-incoming/`),
-your own files are not touched. It replaces itself first, runs the migrations your version
-needs, seeds an `UPDATE-<version>` leaf, and prints the commit. `--plan` shows the plan and
-writes nothing. The spine version is recorded in `DOCTRINE_VERSION`.
-
-This README is deliberately a **landing page**, governed by [`README_POLICY.md`](README_POLICY.md)
-and mechanically capped (line **and** byte) by the `README-STABILITY` doctrine. Route changing
-detail to its canonical home rather than growing this file.
-
-## The non-negotiables (full detail in `AGENTS.md`)
-
-- Nothing changes without a **task-tree leaf** first.
-- Record durable facts/decisions in `docs/decisions/`.
-- Commit per `COMMIT.md`; the hooks + CI enforce the doctrines per commit (make CI required:
-  `docs/REPOSITORY_SETTINGS.md`).
-- Keep **roadmap ↔ code ↔ docs** in lockstep, always.
+This landing page follows [`README_POLICY.md`](README_POLICY.md) (line and byte caps).
 
 ## Licence
 
-The spine is LGPL-2.1-or-later (`LICENSE`); a project built on it keeps its own licence for its
-own work, and the seed files are 0BSD — see `NOTICE`.
+The repository spine is licensed under LGPL-2.1-or-later (`LICENSE`); seed files are 0BSD
+where stated in `NOTICE`. Third-party dataset and upstream code redistribution rights are
+audited separately before any release or external fixture import.

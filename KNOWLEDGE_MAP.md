@@ -6,14 +6,17 @@
 
 ## Key subsystems
 
-- _(no subsystems documented yet — add rows as the project grows)_
-  - Example: `crates/<name>/` — _what it does, its entry point, its owner._
+- `crates/app/` — Rust workspace member (`evidara` binary); currently the bootstrap starter placeholder until `SD-G1.1` replaces it.
+- `ROADMAP.md` — controlling product v1.7 design and planned requirement ledger (portfolio v1.9 alignment); `PLANNED / NOT_RUN` baseline.
+- `docs/tasks/` — gate task trees (`PROJECT-SETUP`, `SD-G0`..`SD-G5`) owning governed slices and evidence.
+- `docs/book/src/` — mdBook user guide describing mission, boundaries, profile DAG and implemented-vs-planned status.
+- `docs/decisions/` — durable layer-C decisions, indexed in `docs/decisions/INDEX.md`.
 
 ## Task-trees
 
 - [`BOOTSTRAP.md`](docs/tasks/BOOTSTRAP.md) — `done`
-- [`PROJECT-SETUP.md`](docs/tasks/PROJECT-SETUP.md) — `active`
-- [`SD-G0.md`](docs/tasks/SD-G0.md) — `pending`
+- [`PROJECT-SETUP.md`](docs/tasks/PROJECT-SETUP.md) — `done`
+- [`SD-G0.md`](docs/tasks/SD-G0.md) — `active`
 - [`SD-G1.md`](docs/tasks/SD-G1.md) — `proposed`
 - [`SD-G2.md`](docs/tasks/SD-G2.md) — `proposed`
 - [`SD-G3.md`](docs/tasks/SD-G3.md) — `proposed`

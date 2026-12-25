@@ -26,3 +26,8 @@ git_message_brief.txt
 
 # mdBook output (mdbook pack)
 /docs/book/book
+
+# Editor swap files
+*.swp
+.swp
+*.swo

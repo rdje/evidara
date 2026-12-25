@@ -6,8 +6,8 @@
 - Durable facts/decisions live in `docs/decisions/`.
 
 ## Current state (OVERWRITE this block each update — do not append)
-- latest_commit: `EVIDARA-BOOTSTRAP-0001` — latest governed bootstrap commit (this roadmap/tree adoption is documentation-only).
-- active_work_unit: `PROJECT-SETUP` (frontier leaf `PROJECT-SETUP.1`)
-- next_action: Execute `PROJECT-SETUP.1` to align Cargo.lock, README, mdBook intro, swap ignores and artifact cleanup record, then switch cleanly to `SD-G0.1`.
-- in_flight_uncommitted: none after the roadmap/task-tree adoption commit.
-- blockers: none for `PROJECT-SETUP.1` or `SD-G0.1`; upstream RGX limit/effect/offset gaps and unverified external data rights block only their specific downstream profiles (see `ROADMAP.md` section 4.9).
+- latest_commit: `EVIDARA-SETUP-0002` — `PROJECT-SETUP.1` scaffold alignment commit.
+- active_work_unit: `SD-G0` (frontier leaf `SD-G0.1`)
+- next_action: Execute `SD-G0.1`: audit requirement/anchor census and build the single machine-readable requirement register with generated views and CI validation.
+- in_flight_uncommitted: none (clean after `EVIDARA-SETUP-0002`).
+- blockers: none for `SD-G0.1`; upstream RGX limit/effect/offset gaps and external data rights/owner reviews block only their specific downstream profiles (see `ROADMAP.md` section 4.9).

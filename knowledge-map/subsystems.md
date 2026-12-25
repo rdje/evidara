@@ -3,5 +3,8 @@
      gen_knowledge_map.sh embeds this section verbatim; the task-tree and decision sections
      are generated automatically. -->
 
-- _(no subsystems documented yet — add rows as the project grows)_
-  - Example: `crates/<name>/` — _what it does, its entry point, its owner._
+- `crates/app/` — Rust workspace member (`evidara` binary); currently the bootstrap starter placeholder until `SD-G1.1` replaces it.
+- `ROADMAP.md` — controlling product v1.7 design and planned requirement ledger (portfolio v1.9 alignment); `PLANNED / NOT_RUN` baseline.
+- `docs/tasks/` — gate task trees (`PROJECT-SETUP`, `SD-G0`..`SD-G5`) owning governed slices and evidence.
+- `docs/book/src/` — mdBook user guide describing mission, boundaries, profile DAG and implemented-vs-planned status.
+- `docs/decisions/` — durable layer-C decisions, indexed in `docs/decisions/INDEX.md`.

@@ -3,7 +3,7 @@
 ## Metadata
 
 - Tree ID: `SD-G0`
-- Status: `pending`
+- Status: `active`
 - Roadmap lane: `SD-G0 — falsifiable research design and domain spec`
 - Created: `2026-12-25`
 - Owner: repo-local workflow (role assignments and independent approvers tracked in the G0 register; no person names invented)
@@ -30,7 +30,7 @@ Close SD-G0-CORE, and independently plan or close SD-G0-RECEIPT and SD-G0-SPECFO
 ## Task Tree
 
 - ID: `SD-G0`
-  Status: `pending`
+  Status: `active`
   Goal: Close SD-G0-CORE, and independently plan or close SD-G0-RECEIPT and SD-G0-SPECFORGE where authorized inputs and evidence permit, with one authoritative requirement/evidence store and explicit nonclaims.
   Children: `SD-G0.1`, `SD-G0.2`, `SD-G0.3`, `SD-G0.4`, `SD-G0.5`, `SD-G0.6`, `SD-G0.7`, `SD-G0.8`, `SD-G0.9`, `SD-G0.10`
 

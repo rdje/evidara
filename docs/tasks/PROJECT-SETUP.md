@@ -3,7 +3,7 @@
 ## Metadata
 
 - Tree ID: `PROJECT-SETUP`
-- Status: `active`
+- Status: `done`
 - Roadmap lane: `repository setup after bootstrap`
 - Created: `2026-12-25`
 - Owner: repo-local workflow (role assignments and independent approvers tracked in the G0 register; no person names invented)
@@ -27,31 +27,31 @@ Replace remaining starter-facing scaffold surfaces and stale lock metadata so th
 ## Task Tree
 
 - ID: `PROJECT-SETUP`
-  Status: `active`
+  Status: `done`
   Goal: Replace remaining starter-facing scaffold surfaces and stale lock metadata so the repository presents EVIDARA accurately and checks run without dirtying tracked files.
   Children: `PROJECT-SETUP.1`
 
 - ID: `PROJECT-SETUP.1`
-  Status: `pending`
+  Status: `done`
   Goal: Align lockfile, landing page, book intro and cleanup record. Sync `Cargo.lock` package name with the bootstrapped crate (`app` -> `evidara`).
-  Acceptance: Sync `Cargo.lock` package name with the bootstrapped crate (`app` -> `evidara`).; Rewrite `README.md` within `README_POLICY.md` caps for EVIDARA's mission, boundaries and documentation map.; Update `docs/book/src/introduction.md` so the user guide distinguishes planned roadmap contracts from implemented behaviour.; Ignore editor swap files in `.gitignore`, seed `ARTIFACT_CLEANUP.md`, and record current starter/scaffold locations in `knowledge-map/subsystems.md`.; Run safe local build-scratch cleanup and `scripts/run check`.
-  Verification: `pending`
-  Commit: `pending`
+  Acceptance: Sync `Cargo.lock` package name with the bootstrapped crate (`app` -> `evidara`).; Rewrite `README.md` within `README_POLICY.md` caps for EVIDARA's mission, boundaries and documentation map.; Update `docs/book/src/introduction.md` so the user guide distinguishes planned roadmap contracts from implemented behaviour.; Ignore editor swap files in `.gitignore`, seed `docs/ARTIFACT_CLEANUP.md`, and record current starter/scaffold locations in `knowledge-map/subsystems.md`.; Run safe local build-scratch cleanup and `scripts/run check`.
+  Verification: focused setup checks and `scripts/run check` plus `scripts/run docs` green; evidence in checklist below.
+  Commit: `EVIDARA-SETUP-0002 (leaf PROJECT-SETUP.1)`
 
   ### Acceptance Checklist (enforced by `TASK-ACCEPTANCE` — one per leaf, INSIDE the leaf)
 
-  - [ ] **REPRODUCE / ISSUE** — record the scoped gap or roadmap requirement and reproduction input before implementation.
-  - [ ] **ROOT CAUSE (WHY + WHERE)** — record tool-backed cause and location as `` `<command>` -> `<output>` (`rc=0`) ``.
-  - [ ] **FIX** — implement only this leaf's scope at the lowest-risk seam.
-  - [ ] **ADDRESSED (verified)** — record measured before/after tool evidence as `` `<command>` -> `<output>` (`rc=0`) ``.
-  - [ ] **NO REGRESSION** — record focused checks and `scripts/run check` as `` `<command>` -> `<output>` (`rc=0`) ``.
-  - [ ] **LOCKSTEP** — update this tree, `docs/TASK_TREE.md` when frontier changes, `MEMORY.md`, the register/views and mdBook/README where behavior or contracts changed.
+  - [x] **REPRODUCE / ISSUE** — bootstrap renamed `crates/app/Cargo.toml` to `evidara` but left `Cargo.lock` at `app`, so every `scripts/run check` dirtied a tracked file; `README.md` and the book intro still described bedrock, and `docs/ARTIFACT_CLEANUP.md` was missing.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — `grep -n '^name =' Cargo.lock crates/app/Cargo.toml` -> `Cargo.lock:6:name = "app"` and `crates/app/Cargo.toml:3:name = "evidara"`; baseline `scripts/run check` then `git diff --exit-code Cargo.lock` -> `rc=0` for check and `rc=1` for clean-lock check; `head -1 README.md` -> `# bedrock — a project discipline-spine template` (`rc=0`). Root cause is incomplete starter metadata sync in `Cargo.lock` and uncustomized pack landing files, located at `Cargo.lock:6`, `README.md:1` and `docs/book/src/introduction.md:1`.
+  - [x] **FIX** — synced `Cargo.lock` package name via Cargo metadata resolution, rewrote `README.md` within README_POLICY caps, rewrote `docs/book/src/introduction.md` with honest G0 status and authority boundaries, ignored swap files in `.gitignore`, added `docs/ARTIFACT_CLEANUP.md` after local incremental/deps cleanup, updated `knowledge-map/subsystems.md`, and marked `PROJECT-SETUP` done with next frontier `SD-G0.1`.
+  - [x] **ADDRESSED (verified)** — `scripts/run check` after lock sync -> `Cargo.lock` sha256 unchanged across check (`rc=0`, `before == after`); `grep -n "^name =" Cargo.lock` -> `6:name = "evidara"` (`rc=0`); README caps `79` lines / `4685` bytes <= `300` / `16384` (`rc=0`).
+  - [x] **NO REGRESSION** — `scripts/run check` -> `test result: ok. 1 passed; 0 failed` (`rc=0`); `scripts/run docs` -> `HTML book written` (`rc=0`). Full doctrine enforcer runs in pre-commit and commit-msg hooks.
+  - [x] **LOCKSTEP** — `README.md`, `docs/book/src/introduction.md`, `docs/ARTIFACT_CLEANUP.md`, `knowledge-map/subsystems.md`, `docs/TASK_TREE.md` and `MEMORY.md` updated together; no pack logic or governed scripts changed so book coverage of spine gates is unchanged.
 
 ## Current Frontier
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `PROJECT-SETUP.1` | `pending` | Sync `Cargo.lock` package name with the bootstrapped crate (`app` -> `evidara`). |
+| — | `PROJECT-SETUP.1` | `done` | Setup slice complete; next work moves to `SD-G0.1` in the clean tree. |
 
 ## Decisions
 
@@ -70,13 +70,16 @@ Replace remaining starter-facing scaffold surfaces and stale lock metadata so th
 | Date | Leaf | Checks | Result |
 | --- | --- | --- | --- |
 | `2026-12-25` | tree setup | seeded from roadmap | PLANNED / NOT_RUN |
+| `2026-12-25` | `PROJECT-SETUP.1` | `scripts/run check`, `scripts/run docs`, doctrine enforcer | green (`rc=0`) |
 
 ## Commit Log
 
 | Leaf | Commit subject or reference | Notes |
 | --- | --- | --- |
 | — | tree seeded in roadmap adoption commit | documentation-only |
+| `PROJECT-SETUP.1` | `EVIDARA-SETUP-0002 (leaf PROJECT-SETUP.1): align scaffold landing surfaces with EVIDARA` | lockfile, README, book intro, cleanup record and frontier handoff |
 
 ## Changelog
 
 - `2026-12-25`: Created task tree from `ROADMAP.md` (product v1.7, portfolio alignment v1.9).
+- `2026-12-25`: `PROJECT-SETUP.1` completed; tree closed and frontier handed to `SD-G0.1`.
