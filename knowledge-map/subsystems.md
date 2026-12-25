@@ -9,3 +9,4 @@
 - `docs/book/src/` — mdBook user guide describing mission, boundaries, profile DAG and implemented-vs-planned status.
 - `docs/decisions/` — durable layer-C decisions, indexed in `docs/decisions/INDEX.md`.
 - `requirements/register.json` + `scripts/requirements_register.py` — single execution/evidence metadata store and deterministic generator/validator for traceability, phase work lists, profile DAG and release checklists.
+- `upstream-contract.md` + `upstream/pins.json` — read-only upstream public pin, bootstrap, licence and toolchain contract; validated by `scripts/check_upstream_pins.py`.

@@ -36,4 +36,5 @@ agent should be able to reach for the right tool without reading the source. -->
 | --- | --- | --- |
 | Requirement register check | Which requirement/anchor/hash/DAG/task-leaf/generated-view invariant fails, and on which ID? | `python3 scripts/requirements_register.py check` |
 | Register negative controls | Do duplicate/missing IDs, bad anchors, cycles, unreviewed N/A and unsupported PASSED claims get rejected? | `python3 scripts/requirements_register.py self-test` |
+| Upstream pin/licence/MSRV check | Which pin hash, submodule gitlink, licence consistency, reuse grant or toolchain MSRV claim is inconsistent? | `python3 scripts/check_upstream_pins.py check` |
 | Declared project check | Do Rust fmt, clippy, tests and register checks pass together? | `scripts/run check` |

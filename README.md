@@ -55,6 +55,7 @@ Gates close on reviewed subcriteria for each claimed profile, never on timelines
 - `docs/book/` — mdBook user guide (`scripts/run docs`).
 - `docs/decisions/` — durable architecture and project decisions (layer C memory).
 - `requirements/register.json` — single execution/evidence store; derived traceability and profile views in `requirements/`.
+- `upstream-contract.md`, `architecture.md` and `upstream/pins.json` — pinned upstream public interfaces, rights/toolchain facts and architecture baseline.
 - `AGENTS.md`, `COMMIT.md`, `DOCTRINE_ENFORCEMENT.md` — contribution and discipline spine.
 
 ## Build and checks

@@ -3,11 +3,11 @@
 ## How to resume
 - Read `AGENTS.md`, `MEMORY_ARCHITECTURE.md` and `README.md`.
 - Work is tracked in task-trees under `docs/tasks/`; follow `COMMIT.md`.
-- Durable facts/decisions live in `docs/decisions/`; execution status lives in `requirements/register.json` (`scripts/requirements_register.py check`).
+- Durable facts/decisions live in `docs/decisions/`; execution status lives in `requirements/register.json`.
 
 ## Current state (OVERWRITE this block each update — do not append)
-- latest_commit: `EVIDARA-G0-0001` — `SD-G0.1` machine-readable requirement register and generated views.
-- active_work_unit: `SD-G0` (frontier leaf `SD-G0.2`)
-- next_action: Execute `SD-G0.2`: create `upstream-contract.md` and `architecture.md` skeletons with pinned full upstream hashes, public interfaces and licence/rights baseline.
-- in_flight_uncommitted: none (clean after `EVIDARA-G0-0001`).
-- blockers: none for `SD-G0.2` (sibling upstream checkouts and public git metadata are read-only); concrete named person owner/reviewer assignment and external maintainer responses remain open G0 obligations for later leaves.
+- latest_commit: `EVIDARA-G0-0002` — `SD-G0.2` pinned upstream contract, rights and MSRV baseline.
+- active_work_unit: `SD-G0` (frontier leaf `SD-G0.3`)
+- next_action: Execute `SD-G0.3`: build the upstream issue/evidence ledger for RGX-001..010, RGX-REQ-START, F05 and the PGEN gitlink licence mismatch; send authorized tracking follow-ups without duplicate filings.
+- in_flight_uncommitted: none (clean after `EVIDARA-G0-0002`).
+- blockers: external upstream maintainer replies cannot be fabricated (missing replies recorded explicitly as pending/unverified); PGEN gitlink licence mismatch, SpecForge no-licence code reuse and Rust 1.95 MSRV block only their affected profiles.

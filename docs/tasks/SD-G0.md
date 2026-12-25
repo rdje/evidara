@@ -51,25 +51,27 @@ Close SD-G0-CORE, and independently plan or close SD-G0-RECEIPT and SD-G0-SPECFO
   - [x] **LOCKSTEP** — `docs/tasks/SD-G0.md`, `docs/TASK_TREE.md` (frontier `SD-G0.2`), `MEMORY.md`, `README.md`, `TOOLBOX.md`, `knowledge-map/subsystems.md`, `docs/book/src/requirements-and-gates.md` and `requirements/README.md` updated in this commit. Concrete person reviewer assignment remains visible as an open G0 governance obligation before any PASSED transition.
 
 - ID: `SD-G0.2`
-  Status: `pending`
+  Status: `done`
   Goal: Pinned upstream contract and rights baseline. Create `upstream-contract.md` and `architecture.md` skeletons naming exact public seams, supported feature combinations and read-only ownership boundaries for RGX, PGEN, SpecForge and optional CONSILIX interop.
   Acceptance: Create `upstream-contract.md` and `architecture.md` skeletons naming exact public seams, supported feature combinations and read-only ownership boundaries for RGX, PGEN, SpecForge and optional CONSILIX interop.; Resolve full commit/tree hashes and Cargo/package versions from public or authorized local artifacts (historical reviewer pins 5f12a381 and d9d41c28 resolved or explicitly unavailable); never rely on moving branches.; Record licence, packaging, redistribution and dependency-publication facts for V17-SD-08 and V18-SD-03, flagging unverified legal/packaging questions as blockers to affected releases rather than release pass claims.
-  Verification: `pending`
-  Commit: `pending`
+  Verification: `python3 scripts/check_upstream_pins.py check` (4 pins, max_msrv=1.95, current=1.90.0, msrv_met=false, 2 licence inconsistencies), 8 pin unit tests, `scripts/run check` and `scripts/run docs` all green.
+  Commit: `EVIDARA-G0-0002 (leaf SD-G0.2)`
 
   ### Acceptance Checklist (enforced by `TASK-ACCEPTANCE` — one per leaf, INSIDE the leaf)
 
-  - [ ] **REPRODUCE / ISSUE** — record the scoped gap or roadmap requirement and reproduction input before implementation.
-  - [ ] **ROOT CAUSE (WHY + WHERE)** — record tool-backed cause and location as `` `<command>` -> `<output>` (`rc=0`) ``.
-  - [ ] **FIX** — implement only this leaf's scope at the lowest-risk seam.
-  - [ ] **ADDRESSED (verified)** — record measured before/after tool evidence as `` `<command>` -> `<output>` (`rc=0`) ``.
-  - [ ] **NO REGRESSION** — record focused checks and `scripts/run check` as `` `<command>` -> `<output>` (`rc=0`) ``.
-  - [ ] **LOCKSTEP** — update this tree, `docs/TASK_TREE.md` when frontier changes, `MEMORY.md`, the register/views and mdBook/README where behavior or contracts changed.
+  - [x] **REPRODUCE / ISSUE** — roadmap `V17-SD-08`/`V18-SD-03` require exact full pins and licence/rights verification, while only abbreviated reviewer hashes (`5f12a381`, `d9d41c28`) and unverified licensing questions existed; at parent HEAD `git cat-file -e HEAD:upstream-contract.md` -> absent (`rc=128`), `HEAD:architecture.md` -> absent (`rc=128`), `HEAD:upstream/pins.json` -> absent (`rc=128`).
+  - [x] **ROOT CAUSE (WHY + WHERE)** — read-only `git ls-remote` and `git show <full-sha>:<path>` probes returned `rc=0`: (a) local sibling HEADs are unpublished and dirty (`git rev-list --left-right --count <public>...<HEAD>` gave `0 318` for RGX, `0 16` for PGEN, `0 172` for SpecForge); (b) PGEN gitlink `d9d41c28` in RGX `5f12a381` has `rust/Cargo.toml` `license = "MIT"` vs root Apache-2.0 `LICENSE`, while public PGEN `69e39420` declares `Apache-2.0`; (c) SpecForge `d43063d8` has no root licence file or manifest `license`, sets `publish = false` and its README `License` section disclaims copy/modify/redistribute permission. Also all three declare `rust-version = "1.95"` vs EVIDARA `rust-toolchain.toml` `1.90.0`, and `docs/INTEGRATION.md` section 5 documents PGEN parser bootstrap before cold Cargo build (probe summary `rc=0`).
+
+  - [x] **FIX** — resolved all abbreviated pins to full commit/tree hashes and recorded immutable content SHA-256 digests in `upstream/pins.json`; wrote root `upstream-contract.md` and `architecture.md`, decision record `docs/decisions/decision_upstream_pins_and_integration_boundaries.md`, book chapter `docs/book/src/upstream-boundaries.md`, and offline validator `scripts/check_upstream_pins.py` with 8 negative tests wired into `scripts/run check`. Scheduled PGEN gitlink licence follow-up in `SD-G0.3`, SpecForge owner licence/boundary in `SD-G0.9` and toolchain bump before upstream linking in `SD-G1.1`.
+  - [x] **ADDRESSED (verified)** — before: 0 pin files and unverified abbreviations; after: `python3 scripts/check_upstream_pins.py check` -> `upstream-pins-check: OK pins=4 max_msrv=1.95 current_toolchain=1.90.0 msrv_met=false license_inconsistencies=2` (`rc=0`); `python3 scripts/check_upstream_pins.py self-test` -> `Ran 8 tests` `OK` (`rc=0`). Negative controls reject abbreviated commits, licence-consistency tampering, gitlink mismatch, absolute machine paths, unlicensed code-reuse authorization and false qualification claims.
+  - [x] **NO REGRESSION** — `scripts/run check` -> Rust `test result: ok. 1 passed; 0 failed`, `requirements-check: OK requirements=78`, register `Ran 17 tests` `OK` and pin `Ran 8 tests` `OK` (`rc=0`); `scripts/run docs` -> mdbook HTML build (`rc=0`); README remains under caps (`81` lines, `4970` bytes <= `300`/`16384`). Full spine enforcer runs in commit hooks.
+  - [x] **LOCKSTEP** — `upstream-contract.md`, `architecture.md`, `upstream/pins.json`, `requirements/README` authority references, `README.md`, `TOOLBOX.md`, `docs/decisions/INDEX.md`, `knowledge-map/subsystems.md`, book `SUMMARY.md` and `upstream-boundaries.md`, plus task trees `SD-G0`, `SD-G1` and `docs/TASK_TREE.md` updated together. Upstream local checkouts were never modified.
 
 - ID: `SD-G0.3`
   Status: `pending`
   Goal: Upstream issue/evidence dependency ledger and missing tracking follow-ups. Create a task-tree-owned upstream issue/evidence ledger covering RGX-001..010, RGX-REQ-START and F05 with per-item evidence level (REPORTED/ACKNOWLEDGED/TRACKED/REPORTED_FIXED/CANDIDATE_VERIFIED/DOWNSTREAM_VERIFIED/OPEN/BLOCKED), original report/archive provenance, tracking ID, pinned candidate, profile impact and sunset rule.
   Acceptance: Create a task-tree-owned upstream issue/evidence ledger covering RGX-001..010, RGX-REQ-START and F05 with per-item evidence level (REPORTED/ACKNOWLEDGED/TRACKED/REPORTED_FIXED/CANDIDATE_VERIFIED/DOWNSTREAM_VERIFIED/OPEN/BLOCKED), original report/archive provenance, tracking ID, pinned candidate, profile impact and sunset rule.; Adopt or reference existing reports without refiling duplicates; never reconstruct the unavailable `rgx-bug-reports.zip` reproduction files.; Use authorized maintainer channels (REASONBRAID when reachable/enrolled, otherwise record channel blocker) to request existing tracking IDs for acknowledged items 004 and 010 and confirm/file the offset-aware start-position request per V18-P-02; do not claim delivery without evidence.; Publish the operation/placement applicability matrix mapping each issue to pure, effectful, suspension and offset profiles and identifying surviving neutral work.
+- Add and triage the confirmed PGEN `d9d41c28` manifest `MIT` vs root Apache-2.0 gitlink metadata inconsistency (PGEN public `69e39420` already aligns manifest to Apache-2.0): report/track upstream pin-alignment or owner rights clarification without duplicate filing, and link release closure to `SD-G5.2`.
   Verification: `pending`
   Commit: `pending`
 
@@ -166,6 +168,7 @@ Close SD-G0-CORE, and independently plan or close SD-G0-RECEIPT and SD-G0-SPECFO
   Status: `pending`
   Goal: SpecForge discovery, headroom census and adoption route ADR (SD-G0-SPECFORGE). Pin and inspect authorized public SpecForge SourceIR/EvidenceIR, sealed proof/promotion, residual, obligation-reading, failure-mode, evaluation and corpus contracts through public interfaces only; record exact commit and doc hashes.
   Acceptance: Pin and inspect authorized public SpecForge SourceIR/EvidenceIR, sealed proof/promotion, residual, obligation-reading, failure-mode, evaluation and corpus contracts through public interfaces only; record exact commit and doc hashes.; Run or verify the headroom census on document-identity-disjoint authorized sources (separating misreading, missing source capture, missing target vocabulary, unresolved ground truth and adapter loss), or record explicit evidence of why census data/access is unavailable.; Select candidate obligation families and representative controls (condition vs obligation, subject/declaration scope, pronoun, conjunction/disjunction, negation, permission, temporal endpoint, table association) only if census and ground-truth eligibility support them.; Write route C/B/A ADR (default candidate priority C then B, A only with separate trust/TCB/replay ADR and owner approval), J-DRAFT conditional scope note, and owner decision record; keep S1/S2/S3 distinct and never modify SpecForge.
+- Resolve SpecForge code-reuse rights with the owner: public `d43063d8` has no licence file/grant and `publish=false` crates, so do not link/copy SpecForge code without explicit licence; prefer external serialized public artifacts or a SpecForge-owned bridge.
   Verification: `pending`
   Commit: `pending`
 
@@ -198,7 +201,7 @@ Close SD-G0-CORE, and independently plan or close SD-G0-RECEIPT and SD-G0-SPECFO
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `SD-G0.2` | `pending` | Pin upstream contract and rights baseline (`upstream-contract.md`, `architecture.md`, full hashes and licence facts) |
+| 1 | `SD-G0.3` | `pending` | Build upstream issue/evidence ledger for RGX-001..010, RGX-REQ-START and F05 plus PGEN gitlink licence issue |
 
 ## Decisions
 
@@ -218,6 +221,7 @@ Close SD-G0-CORE, and independently plan or close SD-G0-RECEIPT and SD-G0-SPECFO
 | --- | --- | --- | --- |
 | `2026-12-25` | tree setup | seeded from roadmap | PLANNED / NOT_RUN |
 | `2026-12-25` | `SD-G0.1` | `scripts/run check` (incl. register check + 17 tests), `scripts/run docs` | green (`rc=0`) |
+| `2026-12-25` | `SD-G0.2` | `scripts/run check` (incl. pin check + 8 tests), `scripts/run docs` | green (`rc=0`) |
 
 ## Commit Log
 
@@ -225,8 +229,10 @@ Close SD-G0-CORE, and independently plan or close SD-G0-RECEIPT and SD-G0-SPECFO
 | --- | --- | --- |
 | — | tree seeded in roadmap adoption commit | documentation-only |
 | `SD-G0.1` | `EVIDARA-G0-0001 (leaf SD-G0.1): add machine-readable requirement register and generated views` | register, validator, 17 tests, generated views and CI wiring |
+| `SD-G0.2` | `EVIDARA-G0-0002 (leaf SD-G0.2): record pinned upstream contract, rights and MSRV baseline` | pins, upstream contract, architecture, pin validator and scheduled rights/toolchain follow-ups |
 
 ## Changelog
 
 - `2026-12-25`: Created task tree from `ROADMAP.md` (product v1.7, portfolio alignment v1.9).
 - `2026-12-25`: `SD-G0.1` closed: single execution/evidence store established; `ROADMAP.md` 4.8.1 columns 1–7 parity-guarded; frontier moves to `SD-G0.2`.
+- `2026-12-25`: `SD-G0.2` closed: public pins and rights/MSRV gaps verified from immutable git blobs; frontier moves to `SD-G0.3`.
