@@ -55,7 +55,7 @@ may own several commits; a `done` leaf owns none — a follow-up is a child leaf
 | --- | --- | --- | --- |
 | [`BOOTSTRAP`](tasks/BOOTSTRAP.md) | `done` | — (closed; historical record) | repo-local |
 | [`PROJECT-SETUP`](tasks/PROJECT-SETUP.md) | `done` | — (closed in `EVIDARA-SETUP-0002`) | repo-local |
-| [`SD-G0`](tasks/SD-G0.md) | `active` | `.4` — Canonical exact codec and logical proposal contract ADR | repo-local |
+| [`SD-G0`](tasks/SD-G0.md) | `active` | `.5` — Declarative pack, validator and operator plan ADR | repo-local |
 | [`SD-G1`](tasks/SD-G1.md) | `proposed` | `.1` — Workspace module boundaries, neutral core skeleton and dependency-direction gate (next after preceding gate prerequisites and frontier) | repo-local |
 | [`SD-G2`](tasks/SD-G2.md) | `proposed` | `.1` — Effect placement and public RGX capability matrix (next after preceding gate prerequisites and frontier) | repo-local |
 | [`SD-G3`](tasks/SD-G3.md) | `proposed` | `.1` — Deterministic local resolver SD-G3-D and risk/ambiguity policy (next after preceding gate prerequisites and frontier) | repo-local |

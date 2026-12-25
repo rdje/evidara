@@ -8,3 +8,5 @@ record must be listed below (the MEMORY-ARCH doctrine check enforces it). New re
 | --- | --- | --- |
 | [Roadmap authority, version naming and gate task trees](decision_roadmap_authority_and_task_trees.md) | `decision` | Product roadmap v1.7 aligned to portfolio v1.9 governs; six SD-G* trees plus PROJECT-SETUP execute it without claiming NOT_RUN evidence. |
 | [Upstream pin selection, rights boundaries and MSRV policy](decision_upstream_pins_and_integration_boundaries.md) | `decision` | Public full commits govern pins; PGEN gitlink licence mismatch and SpecForge unlicensed code block reuse/distribution; upstream crates need Rust >= 1.95. |
+| [ADR — Canonical exact codec EVD-CJ1 and V17-SD-02 proposal contract](decision_canonical_codec_and_proposal_contract.md) | `decision` | Strict tagged UTF-8 JSON with exact string numbers, domain IDs, source precision and outcome×coverage×claims rules; pinned vectors. |
+| [ReasonBraid peer enrollment for EVIDARA](fact_reasonbraid_peer_enrollment.md) | `reference` | Peer name `evidara` enrolled on maintainer local server; ignored `.reasonbraid-cli/` state; never re-join old links. |

@@ -85,20 +85,20 @@ Close SD-G0-CORE, and independently plan or close SD-G0-RECEIPT and SD-G0-SPECFO
   - [x] **LOCKSTEP** — `upstream-contract.md`, `upstream/pins.json`, `README.md`, `TOOLBOX.md`, `knowledge-map/subsystems.md`, book `upstream-boundaries.md` and `SUMMARY`, `upstream-reports/README.md`, `upstream/requests/*`, `upstream/issues/*`, task trees and `MEMORY.md` updated in one commit. Ledger live status remains downstream `NOT_RUN`; public release pin and F05 scoping questions surfaced for maintainer decision.
 
 - ID: `SD-G0.4`
-  Status: `pending`
+  Status: `done`
   Goal: Canonical exact codec and logical proposal contract ADR with independent vectors. Pin canonical byte encoding, domain-separated IDs, exact tagged integer/rational/decimal strings (no binary-float coercion), decimal scale/rounding metadata, explicit null/missing/unknown, duplicate-key rejection and canonical map/set order.
   Acceptance: Pin canonical byte encoding, domain-separated IDs, exact tagged integer/rational/decimal strings (no binary-float coercion), decimal scale/rounding metadata, explicit null/missing/unknown, duplicate-key rejection and canonical map/set order.; Specify V17-SD-02 records (Artifact/View, Locator/Mapping, Observation, Candidate/Derivation, relation group, Run/Coverage, Verification claim, Review/Decision) and the outcome x coverage x claims status table (V15-P-01, V17-SD-02).; Define immutable UTF-8 source profile: BOM, CRLF, half-open byte ranges, invalid UTF-8 handling, Unicode version/normalization boundary, mapping precision and non-invertibility of lossy transforms (V19-SD-02, V15-P-04).; Provide an independently written small reference codec/vector script and golden vectors for reorderings, huge integers, reduced rationals, scale, supplementary Unicode, null vs missing vs unknown, duplicate keys, stale identity and schema mismatch.
-  Verification: `pending`
-  Commit: `pending`
+  Verification: `python3 conformance/codec/reference_codec.py check` (28 positive, 279 negative/property), 13 codec unit tests with RED-on-tamper controls, external `shasum -a 256` cross-check and `scripts/run check` green.
+  Commit: `EVIDARA-G0-0004 (leaf SD-G0.4)`
 
   ### Acceptance Checklist (enforced by `TASK-ACCEPTANCE` — one per leaf, INSIDE the leaf)
 
-  - [ ] **REPRODUCE / ISSUE** — record the scoped gap or roadmap requirement and reproduction input before implementation.
-  - [ ] **ROOT CAUSE (WHY + WHERE)** — record tool-backed cause and location as `` `<command>` -> `<output>` (`rc=0`) ``.
-  - [ ] **FIX** — implement only this leaf's scope at the lowest-risk seam.
-  - [ ] **ADDRESSED (verified)** — record measured before/after tool evidence as `` `<command>` -> `<output>` (`rc=0`) ``.
-  - [ ] **NO REGRESSION** — record focused checks and `scripts/run check` as `` `<command>` -> `<output>` (`rc=0`) ``.
-  - [ ] **LOCKSTEP** — update this tree, `docs/TASK_TREE.md` when frontier changes, `MEMORY.md`, the register/views and mdBook/README where behavior or contracts changed.
+  - [x] **REPRODUCE / ISSUE** — `V15-P-03`, `V15-P-04`, `V17-SD-02` and `V19-SD-02` require one pinned canonical exact encoding, domain-separated IDs and explicit source/mapping semantics before exchanging digests or checking certificates; at parent HEAD `git cat-file -e HEAD:conformance/codec/profile.json` returned `rc=128` (no codec profile, schema or golden vectors existed).
+  - [x] **ROOT CAUSE (WHY + WHERE)** — ordinary JSON canonicalization (RFC 8785 number model) cannot carry arbitrary exact integers/rationals/decimal scale without float coercion, default JSON parsers overwrite duplicate keys and accept non-canonical whitespace/escapes, and untagged objects collide with user map keys. Tool-first probes while building the reference also caught a real implementation defect in `canonical_int_str` in `conformance/codec/reference_codec.py`: a Python ternary-precedence bug (`("-" + digits) if (neg and digits != "0") else "0"`) mapped `canonical_int_str("8")` to `'0'` and `RATIONAL_ZERO_DENOM` fired on `-6/8` (probe output `8 -> '0'`, `rc=0` on inspection). Hand-written canonical string assertions and negative vectors localized the defect to that one line before commit.
+  - [x] **FIX** — wrote ADR `docs/decisions/decision_canonical_codec_and_proposal_contract.md` pinning `EVD-CJ1` (closed tagged grammar, sorted UTF-8 keys, explicit escapes with raw UTF-8 for non-controls, no bare JSON numbers, canonical int/rat reduction and dec scale preservation with `null`/`missing`/`unknown` distinct, duplicate raw and canonical keys rejected, byte-identical re-encode check and explicit limits), `schema.json` for all 8 V17-SD-02 record families (schema version + ID domain checks) and domain-separated string IDs. Fixed `canonical_int_str` (`'8' -> '8'`, `'007' -> '7'`, `'-0' -> '0'`), provided `conformance/codec/reference_codec.py`, `profile.json` and pinned `vectors.json`, plus 13 unit tests (RED-on-tamper, source mappings, domain separation, property checks), wired into `scripts/run check` and CI. Recorded ReasonBraid enrollment in layer C (`fact_reasonbraid_peer_enrollment.md`).
+  - [x] **ADDRESSED (verified)** — before: 0 canonical vectors / 0 reference checks; after: `python3 conformance/codec/reference_codec.py check` -> `codec-reference: OK positive=28 negative_and_property=279 unicode=16.0.0` (`rc=0`), and `self-test` -> `Ran 13 tests` `OK` (`rc=0`). External oracle cross-check: `shasum -a 256` on vector `map_reorder_input_1` expected bytes produced `11a070b253a24e12568752440edbcd33b74b9274866c57084d0f1cb66825ed1d`, identical to pinned `expected_canonical_sha256` (`shasum` `rc=0`). Property loop verified 7×4×2×2×2 = 224 combinations × 4 universal claims (896 assertions) with zero unsafe universal claims.
+  - [x] **NO REGRESSION** — `scripts/run check` -> Rust fmt/clippy/`test result: ok. 1 passed; 0 failed` plus register (17 tests), pins (8 tests), ledger (12 tests) and codec (13 tests) suites all `OK` (`rc=0`); `scripts/run docs` -> mdbook HTML build (`rc=0`). Post-push GitHub CI on previous HEAD `2a227e2` completed `success` for both `rust` and `doctrines` workflows (`gh run watch` exit 0). No ROADMAP.md text changed (`requirements_register.py check` green).
+  - [x] **LOCKSTEP** — ADR indexed in `docs/decisions/INDEX.md`, ReasonBraid fact record and `docs/decisions/INDEX.md` added, `docs/book/src/codec-and-status.md` + `SUMMARY.md`, `architecture.md` §4 link, `README`/`TOOLBOX.md`/`knowledge-map/subsystems.md` updated together. Rust native codec parity with `vectors.json` is scheduled in `SD-G1.2` (no Rust qualification claimed in G0).
 
 - ID: `SD-G0.5`
   Status: `pending`
@@ -201,7 +201,7 @@ Close SD-G0-CORE, and independently plan or close SD-G0-RECEIPT and SD-G0-SPECFO
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `SD-G0.4` | `pending` | Canonical exact codec and logical proposal contract ADR with independent vectors |
+| 1 | `SD-G0.5` | `pending` | Declarative pack, validator and operator plan ADR plus profile DAG |
 
 ## Decisions
 
@@ -224,6 +224,7 @@ Close SD-G0-CORE, and independently plan or close SD-G0-RECEIPT and SD-G0-SPECFO
 | `2026-12-25` | `SD-G0.1` | `scripts/run check` (incl. register check + 17 tests), `scripts/run docs` | green (`rc=0`) |
 | `2026-12-25` | `SD-G0.2` | `scripts/run check` (incl. pin check + 8 tests), `scripts/run docs` | green (`rc=0`) |
 | `2026-12-26` | `SD-G0.3` | `scripts/run check` (incl. ledger check + 12 tests), read-only licence repro, `scripts/run docs` | green (`rc=0`) |
+| `2026-12-26` | `SD-G0.4` | codec vector check + 13 tests, external shasum cross-check, `scripts/run check`, `scripts/run docs` | green (`rc=0`) |
 
 ## Commit Log
 
@@ -233,6 +234,7 @@ Close SD-G0-CORE, and independently plan or close SD-G0-RECEIPT and SD-G0-SPECFO
 | `SD-G0.1` | `EVIDARA-G0-0001 (leaf SD-G0.1): add machine-readable requirement register and generated views` | register, validator, 17 tests, generated views and CI wiring |
 | `SD-G0.2` | `EVIDARA-G0-0002 (leaf SD-G0.2): record pinned upstream contract, rights and MSRV baseline` | pins, upstream contract, architecture, pin validator and scheduled rights/toolchain follow-ups |
 | `SD-G0.3` | `EVIDARA-G0-0003 (leaf SD-G0.3): adopt original reports and build upstream evidence ledger` | 36 original files byte-identical, 13-item ledger, candidate checked-search and tracking facts, 12 tests |
+| `SD-G0.4` | `EVIDARA-G0-0004 (leaf SD-G0.4): add EVD-CJ1 canonical codec ADR and pinned vectors` | EVD-CJ1 ADR, schema/profile/vectors, reference codec and 13 tests |
 
 ## Changelog
 
@@ -240,3 +242,4 @@ Close SD-G0-CORE, and independently plan or close SD-G0-RECEIPT and SD-G0-SPECFO
 - `2026-12-25`: `SD-G0.1` closed: single execution/evidence store established; `ROADMAP.md` 4.8.1 columns 1–7 parity-guarded; frontier moves to `SD-G0.2`.
 - `2026-12-25`: `SD-G0.2` closed: public pins and rights/MSRV gaps verified from immutable git blobs; frontier moves to `SD-G0.3`.
 - `2026-12-26`: `SD-G0.3` closed: tracking identifiers and candidate fix commits verified in local immutable git objects; no duplicate filings; frontier moves to `SD-G0.4`.
+- `2026-12-26`: `SD-G0.4` closed: `EVD-CJ1` canonical codec and logical proposal contract pinned with independent vectors; maintainer also enrolled ReasonBraid peer `evidara`. Frontier moves to `SD-G0.5`.

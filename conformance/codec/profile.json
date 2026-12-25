@@ -1,0 +1,24 @@
+{
+  "codec_id": "EVD-CJ1",
+  "codec_version": "1.0.0",
+  "unicode_version": "16.0.0",
+  "normalization_on_strings": "none",
+  "max_bytes": 1048576,
+  "max_depth": 32,
+  "max_nodes": 10000,
+  "max_int_digits": 256,
+  "max_str_bytes": 65536,
+  "max_scale": 100000,
+  "rounding_policy_for_arithmetic": "half_even",
+  "deny_unknown_fields": true,
+  "digest_algorithm": "sha256",
+  "digest_domain_prefix": "evidara.domain.v1.",
+  "id_domains": [
+    "artifact", "view", "observation", "candidate", "derivation", "relation",
+    "run", "review", "schema", "pack", "context", "policy"
+  ],
+  "dispositions": ["completed", "pending", "limited", "cancelled", "unsupported", "invalid", "fault"],
+  "coverage_values": ["complete", "incomplete", "unverified", "unavailable"],
+  "precisions": ["exact", "approximate", "uncertain"],
+  "relations": ["one_to_one", "many_to_one", "one_to_many", "discontinuous"]
+}

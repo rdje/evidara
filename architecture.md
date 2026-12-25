@@ -81,6 +81,8 @@ builds (core with default features off, no packs/RGX/network providers) and voca
 
 ## 4. Canonical codec and serialization boundary
 
+Normative G0 codec decision and vectors: `docs/decisions/decision_canonical_codec_and_proposal_contract.md` (`EVD-CJ1`) and `conformance/codec/`.
+
 - One canonical exact wire codec chosen at G0 (`SD-G0.4` ADR + independent reference vectors):
   canonical UTF-8 byte output, domain-separated versioned digest identities, deterministic
   map/set ordering, duplicate-key rejection, exact tagged decimal/rational/integer strings

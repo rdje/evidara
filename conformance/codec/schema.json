@@ -1,0 +1,140 @@
+{
+  "schema_version": "evd.v17-sd-02.1",
+  "records": {
+    "ArtifactView": {
+      "required": {
+        "schema_version": "str",
+        "artifact_id": {"tag": "str", "domain": "artifact"},
+        "artifact_content_digest": "str",
+        "media_type": "str",
+        "view_id": {"tag": "str", "domain": "view"},
+        "view_content_digest": "str",
+        "recipe": "str",
+        "recipe_version": "str",
+        "unicode_version": "str"
+      },
+      "optional": {
+        "retention_profile": "str"
+      }
+    },
+    "LocatorMapping": {
+      "required": {
+        "schema_version": "str",
+        "artifact_id": {"tag": "str", "domain": "artifact"},
+        "view_id": {"tag": "str", "domain": "view"},
+        "coordinate_domain": "str",
+        "start": "int",
+        "end": "int",
+        "container_bytes": "int",
+        "precision": "str",
+        "relation": "str",
+        "invertible_without_original": "bool"
+      },
+      "optional": {
+        "source_path": "str"
+      }
+    },
+    "Observation": {
+      "required": {
+        "schema_version": "str",
+        "observation_id": {"tag": "str", "domain": "observation"},
+        "artifact_id": {"tag": "str", "domain": "artifact"},
+        "view_id": {"tag": "str", "domain": "view"},
+        "locator": "rec",
+        "observation_status": "str",
+        "value": ["str", "int", "dec", "rat", "bool", "unknown", "null", "qty"]
+      },
+      "optional": {
+        "provider_ref": "str",
+        "authorization_scope": "str"
+      }
+    },
+    "CandidateDerivation": {
+      "required": {
+        "schema_version": "str",
+        "candidate_id": {"tag": "str", "domain": "candidate"},
+        "derivation_ids": "list",
+        "observation_refs": "list",
+        "claim_type": "str",
+        "schema_revision": "str",
+        "payload": "rec",
+        "required_predicate_refs": "list",
+        "predicate_status": "str",
+        "scope": "str",
+        "rule_version": "str"
+      },
+      "optional": {
+        "evidence_refs": "list"
+      }
+    },
+    "CandidateRelation": {
+      "required": {
+        "schema_version": "str",
+        "relation_id": {"tag": "str", "domain": "relation"},
+        "universe": "str",
+        "candidate_ids": "list",
+        "allowed_tuples": "list",
+        "equivalence_revision": "str",
+        "closure_rationale": "str",
+        "closure_status": "str"
+      },
+      "optional": {
+        "provider_scope": "str"
+      }
+    },
+    "RunCoverage": {
+      "required": {
+        "schema_version": "str",
+        "run_id": {"tag": "str", "domain": "run"},
+        "pack_id": {"tag": "str", "domain": "pack"},
+        "artifact_id": {"tag": "str", "domain": "artifact"},
+        "view_id": {"tag": "str", "domain": "view"},
+        "context_id": {"tag": "str", "domain": "context"},
+        "profile": "str",
+        "session_id": "str",
+        "disposition": "str",
+        "reason": "str",
+        "work_units": "int",
+        "coverage_scope": "str",
+        "coverage_status": "str",
+        "closure_method": "str"
+      },
+      "optional": {
+        "retained_evidence_bytes": "int"
+      }
+    },
+    "VerificationClaim": {
+      "required": {
+        "schema_version": "str",
+        "claim_id": "str",
+        "subject_ref": "str",
+        "claim_kind": "str",
+        "premises": "list",
+        "scope": "str",
+        "verification_method": "str",
+        "verification_kind": "str",
+        "result": "str",
+        "evidence_refs": "list"
+      },
+      "optional": {
+        "model_digest": "str"
+      }
+    },
+    "ReviewDecision": {
+      "required": {
+        "schema_version": "str",
+        "review_id": {"tag": "str", "domain": "review"},
+        "candidate_refs": "list",
+        "claim_refs": "list",
+        "actor_role": "str",
+        "base_revision": "str",
+        "decision": "str",
+        "reasons": "list",
+        "independent_checks": "list"
+      },
+      "optional": {
+        "supersedes_review_id": {"tag": "str", "domain": "review"}
+      }
+    }
+  }
+}
