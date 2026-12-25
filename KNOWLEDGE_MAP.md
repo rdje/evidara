@@ -12,6 +12,13 @@
 ## Task-trees
 
 - [`BOOTSTRAP.md`](docs/tasks/BOOTSTRAP.md) — `done`
+- [`PROJECT-SETUP.md`](docs/tasks/PROJECT-SETUP.md) — `active`
+- [`SD-G0.md`](docs/tasks/SD-G0.md) — `pending`
+- [`SD-G1.md`](docs/tasks/SD-G1.md) — `proposed`
+- [`SD-G2.md`](docs/tasks/SD-G2.md) — `proposed`
+- [`SD-G3.md`](docs/tasks/SD-G3.md) — `proposed`
+- [`SD-G4.md`](docs/tasks/SD-G4.md) — `proposed`
+- [`SD-G5.md`](docs/tasks/SD-G5.md) — `proposed`
 
 ## Knowledge (question-shaped, promoted lessons)
 
@@ -19,4 +26,4 @@
 
 ## Decision records
 
-- _none yet_
+- [`decision_roadmap_authority_and_task_trees.md`](docs/decisions/decision_roadmap_authority_and_task_trees.md)

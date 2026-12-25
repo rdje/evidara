@@ -6,4 +6,4 @@ record must be listed below (the MEMORY-ARCH doctrine check enforces it). New re
 
 | Record | Type | One-line hook |
 | --- | --- | --- |
-| _none yet_ | | |
+| [Roadmap authority, version naming and gate task trees](decision_roadmap_authority_and_task_trees.md) | `decision` | Product roadmap v1.7 aligned to portfolio v1.9 governs; six SD-G* trees plus PROJECT-SETUP execute it without claiming NOT_RUN evidence. |

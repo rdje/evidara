@@ -13,7 +13,9 @@ completion evidence for one top-level task — so the project survives a lost se
 continuity holds across sessions, machines, and harness switches.
 
 The tree is not a second roadmap. `ROADMAP.md` states the high-level direction; a task tree
-owns the disciplined execution of one lane of it.
+owns the disciplined execution of one lane of it. Roadmap product version is **v1.7**
+(aligned to consolidated portfolio **v1.9**); stable `V15`–`V19` prefixes identify originating
+portfolio contract versions, not product releases.
 
 ## Code-change doctrine (binding, non-negotiable)
 
@@ -42,13 +44,20 @@ asked to pivot immediately. The guarantor of repo integrity holds this line.
 
 ## Commit traceability
 
-Each slice uses a work-unit id in the commit subject (e.g. `MYPROJ-AREA-0007`). When the
-slice belongs to a leaf, the subject also names the leaf ID (e.g. `MYPROJ-AREA-0007 (leaf
-FEATURE-X.2): …`), so the slice id and the tree node coexist on the same commit. An open leaf
+Each slice uses a work-unit id in the commit subject (e.g. `EVIDARA-G0-0001`). When the
+slice belongs to a leaf, the subject also names the leaf ID (e.g. `EVIDARA-SETUP-0002 (leaf
+PROJECT-SETUP.1): …`), so the slice id and the tree node coexist on the same commit. An open leaf
 may own several commits; a `done` leaf owns none — a follow-up is a child leaf.
 
 ## Active Task Trees
 
 | Tree | Status | Frontier (next leaf) | Owner |
 | --- | --- | --- | --- |
-| [`BOOTSTRAP`](tasks/BOOTSTRAP.md) | `done` | `.1` — bootstrapped from bedrock; seed your first real tree from `ROADMAP.md` | repo-local |
+| [`BOOTSTRAP`](tasks/BOOTSTRAP.md) | `done` | — (closed; historical record) | repo-local |
+| [`PROJECT-SETUP`](tasks/PROJECT-SETUP.md) | `active` | `.1` — align lockfile, README, book intro and cleanup record | repo-local |
+| [`SD-G0`](tasks/SD-G0.md) | `pending` | `.1` — Machine-readable requirement register and generated phase/DAG views (first G0 leaf: machine-readable requirement register and generated views) | repo-local |
+| [`SD-G1`](tasks/SD-G1.md) | `proposed` | `.1` — Workspace module boundaries, neutral core skeleton and dependency-direction gate (next after preceding gate prerequisites and frontier) | repo-local |
+| [`SD-G2`](tasks/SD-G2.md) | `proposed` | `.1` — Effect placement and public RGX capability matrix (next after preceding gate prerequisites and frontier) | repo-local |
+| [`SD-G3`](tasks/SD-G3.md) | `proposed` | `.1` — Deterministic local resolver SD-G3-D and risk/ambiguity policy (next after preceding gate prerequisites and frontier) | repo-local |
+| [`SD-G4`](tasks/SD-G4.md) | `proposed` | `.1` — Candidate closure, finite provider proofs and F05 capability tracking (next after preceding gate prerequisites and frontier) | repo-local |
+| [`SD-G5`](tasks/SD-G5.md) | `proposed` | `.1` — Release-profile manifests, severity audit and prerequisite DAG closure gate (next after preceding gate prerequisites and frontier) | repo-local |

@@ -1,0 +1,229 @@
+# SD-G0: Falsifiable research design, contracts, registers and feasibility spike
+
+## Metadata
+
+- Tree ID: `SD-G0`
+- Status: `pending`
+- Roadmap lane: `SD-G0 — falsifiable research design and domain spec`
+- Created: `2026-12-25`
+- Owner: repo-local workflow (role assignments and independent approvers tracked in the G0 register; no person names invented)
+
+## Goal
+
+Close SD-G0-CORE, and independently plan or close SD-G0-RECEIPT and SD-G0-SPECFORGE where authorized inputs and evidence permit, with one authoritative requirement/evidence store and explicit nonclaims.
+
+## Non-Goals
+
+- No production matcher, effect runtime or canonical SpecForge admission.
+- No SOTA, benchmark, upstream-fix or gate-completion claim without independent evidence.
+- No modification of RGX, PGEN, SpecForge or CONSILIX repositories; no duplicate upstream filings.
+- All deferred D-series projects remain inactive and non-blocking.
+
+## Acceptance Criteria
+
+- SD-G0-CORE exit artifacts satisfy V17-SD-03, V19-P-01, V19-SD-03 and V15-P-06: reconciled register, profile DAG, wire/source/pack ADRs and independent vectors, dependency/issue ledger, threat/rights plan, and development evaluation plan.
+- Feasibility spike is explicitly labelled NON-QUALIFYING and records an advance/narrow/revise/stop decision (V19-P-02).
+- Receipt and SpecForge G0 subcriteria close on real audited evidence or record explicit BLOCKED/UNSUPPORTED/owner-decision status without blocking neutral core progression.
+- Machine-readable register and generated views pass CI uniqueness, anchor and cycle checks; roadmap, book and task trees stay synchronized.
+- Focused validation passes per slice; `scripts/run check` and doctrine gates pass before each commit; broader CI runs before push.
+
+## Task Tree
+
+- ID: `SD-G0`
+  Status: `pending`
+  Goal: Close SD-G0-CORE, and independently plan or close SD-G0-RECEIPT and SD-G0-SPECFORGE where authorized inputs and evidence permit, with one authoritative requirement/evidence store and explicit nonclaims.
+  Children: `SD-G0.1`, `SD-G0.2`, `SD-G0.3`, `SD-G0.4`, `SD-G0.5`, `SD-G0.6`, `SD-G0.7`, `SD-G0.8`, `SD-G0.9`, `SD-G0.10`
+
+- ID: `SD-G0.1`
+  Status: `pending`
+  Goal: Machine-readable requirement register and generated phase/DAG views. Audit every stable requirement and gate/subcriterion ID in `ROADMAP.md` (SD-01..14, V15-P/X, V15-SD-R, V16-P/X/SD, V17-P/X/SD, V18-P/SD, V19-P/X/SD) against section 4.8.1 and definition anchors.
+  Acceptance: Audit every stable requirement and gate/subcriterion ID in `ROADMAP.md` (SD-01..14, V15-P/X, V15-SD-R, V16-P/X/SD, V17-P/X/SD, V18-P/SD, V19-P/X/SD) against section 4.8.1 and definition anchors.; Create one versioned machine-readable register (JSON or YAML without unreviewed dependencies) with immutable text revision/hash, profile, subcriterion, phase (PLAN/IMPLEMENT/VERIFY/RELEASE), prerequisite edges, expected result, oracle, test ID, task-tree node, owner role, approver role and NOT_RUN result defaults.; Write a deterministic standard-library generator/checker for phase work lists, profile prerequisite DAG and applicability/release views; wire it into a declared project check without weakening spine gates.; Record SHA-256 lineage of `ROADMAP.md` and pinned source artifacts; preserve PLANNED / NOT_RUN semantics and distinguish product v1.7 from portfolio v1.9.
+  Verification: `pending`
+  Commit: `pending`
+
+  ### Acceptance Checklist (enforced by `TASK-ACCEPTANCE` — one per leaf, INSIDE the leaf)
+
+  - [ ] **REPRODUCE / ISSUE** — record the scoped gap or roadmap requirement and reproduction input before implementation.
+  - [ ] **ROOT CAUSE (WHY + WHERE)** — record tool-backed cause and location as `` `<command>` -> `<output>` (`rc=0`) ``.
+  - [ ] **FIX** — implement only this leaf's scope at the lowest-risk seam.
+  - [ ] **ADDRESSED (verified)** — record measured before/after tool evidence as `` `<command>` -> `<output>` (`rc=0`) ``.
+  - [ ] **NO REGRESSION** — record focused checks and `scripts/run check` as `` `<command>` -> `<output>` (`rc=0`) ``.
+  - [ ] **LOCKSTEP** — update this tree, `docs/TASK_TREE.md` when frontier changes, `MEMORY.md`, the register/views and mdBook/README where behavior or contracts changed.
+
+- ID: `SD-G0.2`
+  Status: `pending`
+  Goal: Pinned upstream contract and rights baseline. Create `upstream-contract.md` and `architecture.md` skeletons naming exact public seams, supported feature combinations and read-only ownership boundaries for RGX, PGEN, SpecForge and optional CONSILIX interop.
+  Acceptance: Create `upstream-contract.md` and `architecture.md` skeletons naming exact public seams, supported feature combinations and read-only ownership boundaries for RGX, PGEN, SpecForge and optional CONSILIX interop.; Resolve full commit/tree hashes and Cargo/package versions from public or authorized local artifacts (historical reviewer pins 5f12a381 and d9d41c28 resolved or explicitly unavailable); never rely on moving branches.; Record licence, packaging, redistribution and dependency-publication facts for V17-SD-08 and V18-SD-03, flagging unverified legal/packaging questions as blockers to affected releases rather than release pass claims.
+  Verification: `pending`
+  Commit: `pending`
+
+  ### Acceptance Checklist (enforced by `TASK-ACCEPTANCE` — one per leaf, INSIDE the leaf)
+
+  - [ ] **REPRODUCE / ISSUE** — record the scoped gap or roadmap requirement and reproduction input before implementation.
+  - [ ] **ROOT CAUSE (WHY + WHERE)** — record tool-backed cause and location as `` `<command>` -> `<output>` (`rc=0`) ``.
+  - [ ] **FIX** — implement only this leaf's scope at the lowest-risk seam.
+  - [ ] **ADDRESSED (verified)** — record measured before/after tool evidence as `` `<command>` -> `<output>` (`rc=0`) ``.
+  - [ ] **NO REGRESSION** — record focused checks and `scripts/run check` as `` `<command>` -> `<output>` (`rc=0`) ``.
+  - [ ] **LOCKSTEP** — update this tree, `docs/TASK_TREE.md` when frontier changes, `MEMORY.md`, the register/views and mdBook/README where behavior or contracts changed.
+
+- ID: `SD-G0.3`
+  Status: `pending`
+  Goal: Upstream issue/evidence dependency ledger and missing tracking follow-ups. Create a task-tree-owned upstream issue/evidence ledger covering RGX-001..010, RGX-REQ-START and F05 with per-item evidence level (REPORTED/ACKNOWLEDGED/TRACKED/REPORTED_FIXED/CANDIDATE_VERIFIED/DOWNSTREAM_VERIFIED/OPEN/BLOCKED), original report/archive provenance, tracking ID, pinned candidate, profile impact and sunset rule.
+  Acceptance: Create a task-tree-owned upstream issue/evidence ledger covering RGX-001..010, RGX-REQ-START and F05 with per-item evidence level (REPORTED/ACKNOWLEDGED/TRACKED/REPORTED_FIXED/CANDIDATE_VERIFIED/DOWNSTREAM_VERIFIED/OPEN/BLOCKED), original report/archive provenance, tracking ID, pinned candidate, profile impact and sunset rule.; Adopt or reference existing reports without refiling duplicates; never reconstruct the unavailable `rgx-bug-reports.zip` reproduction files.; Use authorized maintainer channels (REASONBRAID when reachable/enrolled, otherwise record channel blocker) to request existing tracking IDs for acknowledged items 004 and 010 and confirm/file the offset-aware start-position request per V18-P-02; do not claim delivery without evidence.; Publish the operation/placement applicability matrix mapping each issue to pure, effectful, suspension and offset profiles and identifying surviving neutral work.
+  Verification: `pending`
+  Commit: `pending`
+
+  ### Acceptance Checklist (enforced by `TASK-ACCEPTANCE` — one per leaf, INSIDE the leaf)
+
+  - [ ] **REPRODUCE / ISSUE** — record the scoped gap or roadmap requirement and reproduction input before implementation.
+  - [ ] **ROOT CAUSE (WHY + WHERE)** — record tool-backed cause and location as `` `<command>` -> `<output>` (`rc=0`) ``.
+  - [ ] **FIX** — implement only this leaf's scope at the lowest-risk seam.
+  - [ ] **ADDRESSED (verified)** — record measured before/after tool evidence as `` `<command>` -> `<output>` (`rc=0`) ``.
+  - [ ] **NO REGRESSION** — record focused checks and `scripts/run check` as `` `<command>` -> `<output>` (`rc=0`) ``.
+  - [ ] **LOCKSTEP** — update this tree, `docs/TASK_TREE.md` when frontier changes, `MEMORY.md`, the register/views and mdBook/README where behavior or contracts changed.
+
+- ID: `SD-G0.4`
+  Status: `pending`
+  Goal: Canonical exact codec and logical proposal contract ADR with independent vectors. Pin canonical byte encoding, domain-separated IDs, exact tagged integer/rational/decimal strings (no binary-float coercion), decimal scale/rounding metadata, explicit null/missing/unknown, duplicate-key rejection and canonical map/set order.
+  Acceptance: Pin canonical byte encoding, domain-separated IDs, exact tagged integer/rational/decimal strings (no binary-float coercion), decimal scale/rounding metadata, explicit null/missing/unknown, duplicate-key rejection and canonical map/set order.; Specify V17-SD-02 records (Artifact/View, Locator/Mapping, Observation, Candidate/Derivation, relation group, Run/Coverage, Verification claim, Review/Decision) and the outcome x coverage x claims status table (V15-P-01, V17-SD-02).; Define immutable UTF-8 source profile: BOM, CRLF, half-open byte ranges, invalid UTF-8 handling, Unicode version/normalization boundary, mapping precision and non-invertibility of lossy transforms (V19-SD-02, V15-P-04).; Provide an independently written small reference codec/vector script and golden vectors for reorderings, huge integers, reduced rationals, scale, supplementary Unicode, null vs missing vs unknown, duplicate keys, stale identity and schema mismatch.
+  Verification: `pending`
+  Commit: `pending`
+
+  ### Acceptance Checklist (enforced by `TASK-ACCEPTANCE` — one per leaf, INSIDE the leaf)
+
+  - [ ] **REPRODUCE / ISSUE** — record the scoped gap or roadmap requirement and reproduction input before implementation.
+  - [ ] **ROOT CAUSE (WHY + WHERE)** — record tool-backed cause and location as `` `<command>` -> `<output>` (`rc=0`) ``.
+  - [ ] **FIX** — implement only this leaf's scope at the lowest-risk seam.
+  - [ ] **ADDRESSED (verified)** — record measured before/after tool evidence as `` `<command>` -> `<output>` (`rc=0`) ``.
+  - [ ] **NO REGRESSION** — record focused checks and `scripts/run check` as `` `<command>` -> `<output>` (`rc=0`) ``.
+  - [ ] **LOCKSTEP** — update this tree, `docs/TASK_TREE.md` when frontier changes, `MEMORY.md`, the register/views and mdBook/README where behavior or contracts changed.
+
+- ID: `SD-G0.5`
+  Status: `pending`
+  Goal: Declarative pack, validator and operator plan ADR plus profile DAG. Define PackManifest, closed typed pack AST, compiler type/scope checks, registered pure validator interface and initial operator semantics (Region, Match, Parse, Map, Union, Join, Filter, Emit, Distinct, Observe) per V19-SD-01.
+  Acceptance: Define PackManifest, closed typed pack AST, compiler type/scope checks, registered pure validator interface and initial operator semantics (Region, Match, Parse, Map, Union, Join, Filter, Emit, Distinct, Observe) per V19-SD-01.; Specify budget charge units per operator, deterministic scheduling, correlated tuple preservation, anti-flattening rules and equivalence boundary with CONSILIX (no general solver in core).; Define trusted statically registered validator policy and excluded untrusted extension tier (V19-SD-02), and map operator capabilities to exact RGX public operations with compile-time rejection of unknown/unsupported modes.; Publish subcriterion-level prerequisite DAG for REF, PURE-RGX, EFFECT-RGX, PARTIAL/COMPLETE producer, Receipt, SpecForge S1/S2/S3 and Broad two-domain profiles (V15-P-06, V16-P-A).
+  Verification: `pending`
+  Commit: `pending`
+
+  ### Acceptance Checklist (enforced by `TASK-ACCEPTANCE` — one per leaf, INSIDE the leaf)
+
+  - [ ] **REPRODUCE / ISSUE** — record the scoped gap or roadmap requirement and reproduction input before implementation.
+  - [ ] **ROOT CAUSE (WHY + WHERE)** — record tool-backed cause and location as `` `<command>` -> `<output>` (`rc=0`) ``.
+  - [ ] **FIX** — implement only this leaf's scope at the lowest-risk seam.
+  - [ ] **ADDRESSED (verified)** — record measured before/after tool evidence as `` `<command>` -> `<output>` (`rc=0`) ``.
+  - [ ] **NO REGRESSION** — record focused checks and `scripts/run check` as `` `<command>` -> `<output>` (`rc=0`) ``.
+  - [ ] **LOCKSTEP** — update this tree, `docs/TASK_TREE.md` when frontier changes, `MEMORY.md`, the register/views and mdBook/README where behavior or contracts changed.
+
+- ID: `SD-G0.6`
+  Status: `pending`
+  Goal: Threat, privacy, data-rights and pre-registered evaluation design. Document benign threat model: document data vs instruction boundary (V17-SD-07), prompt-injection resistance limits, provider least privilege/no ambient authority, bounded decoding/depth/queue/output sizes, cancellation containment and retention/redaction rules (V15-P-09, V19-P-03).
+  Acceptance: Document benign threat model: document data vs instruction boundary (V17-SD-07), prompt-injection resistance limits, provider least privilege/no ambient authority, bounded decoding/depth/queue/output sizes, cancellation containment and retention/redaction rules (V15-P-09, V19-P-03).; Define data minimization, synthetic-fixture marker redaction tests, replay classifications (full pinned rerun, recorded-observation logical replay, trace navigation, unavailable) and privacy-preserving diagnostics without raw sensitive text.; Draft G0 development evaluation protocol and holdout governance plan: unit/denominator, named INT/REC/APP arm applicability, useful coverage/recall floors and noninferiority margins to be set on dev before holdout, document-cluster sample sizing, two-annotator/adjudication design and independent holdout owner (V17-SD-05, V19-P-04).
+  Verification: `pending`
+  Commit: `pending`
+
+  ### Acceptance Checklist (enforced by `TASK-ACCEPTANCE` — one per leaf, INSIDE the leaf)
+
+  - [ ] **REPRODUCE / ISSUE** — record the scoped gap or roadmap requirement and reproduction input before implementation.
+  - [ ] **ROOT CAUSE (WHY + WHERE)** — record tool-backed cause and location as `` `<command>` -> `<output>` (`rc=0`) ``.
+  - [ ] **FIX** — implement only this leaf's scope at the lowest-risk seam.
+  - [ ] **ADDRESSED (verified)** — record measured before/after tool evidence as `` `<command>` -> `<output>` (`rc=0`) ``.
+  - [ ] **NO REGRESSION** — record focused checks and `scripts/run check` as `` `<command>` -> `<output>` (`rc=0`) ``.
+  - [ ] **LOCKSTEP** — update this tree, `docs/TASK_TREE.md` when frontier changes, `MEMORY.md`, the register/views and mdBook/README where behavior or contracts changed.
+
+- ID: `SD-G0.7`
+  Status: `pending`
+  Goal: NON-QUALIFYING minimum feasibility spike on synthetic Unicode text. Label and isolate the spike as NON-QUALIFYING research (V19-P-02, V19-SD-03): tiny synthetic Unicode input, a minimal neutral non-receipt/non-engineering pack, closed plan lowering and deterministic bounded execution.
+  Acceptance: Label and isolate the spike as NON-QUALIFYING research (V19-P-02, V19-SD-03): tiny synthetic Unicode input, a minimal neutral non-receipt/non-engineering pack, closed plan lowering and deterministic bounded execution.; Produce a candidate/derivation DAG with locators, local pure validation, explicit disposition/coverage (including capped partial search retaining one scoped witness without uniqueness), exact canonical roundtrip and inspectable read-only CLI output.; Compare against an independent finite reference oracle on exhaustive small cases and negative/lossy/stale/limit vectors; probe actual public RGX on an explicitly labelled pin only if accessible, without treating reference behavior as RGX qualification.; Record measured ergonomics/diagnostics findings, test IDs, artifact hashes and an explicit advance/narrow/revise/stop decision; update pack/codec ADRs before G1 implementation and mark reusable code for G1 re-review.
+  Verification: `pending`
+  Commit: `pending`
+
+  ### Acceptance Checklist (enforced by `TASK-ACCEPTANCE` — one per leaf, INSIDE the leaf)
+
+  - [ ] **REPRODUCE / ISSUE** — record the scoped gap or roadmap requirement and reproduction input before implementation.
+  - [ ] **ROOT CAUSE (WHY + WHERE)** — record tool-backed cause and location as `` `<command>` -> `<output>` (`rc=0`) ``.
+  - [ ] **FIX** — implement only this leaf's scope at the lowest-risk seam.
+  - [ ] **ADDRESSED (verified)** — record measured before/after tool evidence as `` `<command>` -> `<output>` (`rc=0`) ``.
+  - [ ] **NO REGRESSION** — record focused checks and `scripts/run check` as `` `<command>` -> `<output>` (`rc=0`) ``.
+  - [ ] **LOCKSTEP** — update this tree, `docs/TASK_TREE.md` when frontier changes, `MEMORY.md`, the register/views and mdBook/README where behavior or contracts changed.
+
+- ID: `SD-G0.8`
+  Status: `pending`
+  Goal: Independent receipt G0 lane (SD-G0-RECEIPT). Audit exact CORD and SROIE releases, licences/redistribution terms, available labels and modality; separate SROIE key-field comparison from full item-row claims (V17-SD-06).
+  Acceptance: Audit exact CORD and SROIE releases, licences/redistribution terms, available labels and modality; separate SROIE key-field comparison from full item-row claims (V17-SD-06).; Specify the first supported receipt subset (item rows plus amount/subtotal/tax/total only where labels support them), one locale/currency/decimal scale and rounding policy, and distinct absent/unknown/contradictory semantics.; Create controlled synthetic receipt fixtures with known alternatives, row association, conflicting totals, currency/locale mismatch, whitespace/column loss and exact arithmetic oracle; label synthetic evidence explicitly.; Write label-audit protocol, document-cluster train/dev/holdout split and independent holdout owner/approval record; mark unavailable dataset/label prerequisites BLOCKED with owner and next action rather than blocking SD-G0-CORE.
+  Verification: `pending`
+  Commit: `pending`
+
+  ### Acceptance Checklist (enforced by `TASK-ACCEPTANCE` — one per leaf, INSIDE the leaf)
+
+  - [ ] **REPRODUCE / ISSUE** — record the scoped gap or roadmap requirement and reproduction input before implementation.
+  - [ ] **ROOT CAUSE (WHY + WHERE)** — record tool-backed cause and location as `` `<command>` -> `<output>` (`rc=0`) ``.
+  - [ ] **FIX** — implement only this leaf's scope at the lowest-risk seam.
+  - [ ] **ADDRESSED (verified)** — record measured before/after tool evidence as `` `<command>` -> `<output>` (`rc=0`) ``.
+  - [ ] **NO REGRESSION** — record focused checks and `scripts/run check` as `` `<command>` -> `<output>` (`rc=0`) ``.
+  - [ ] **LOCKSTEP** — update this tree, `docs/TASK_TREE.md` when frontier changes, `MEMORY.md`, the register/views and mdBook/README where behavior or contracts changed.
+
+- ID: `SD-G0.9`
+  Status: `pending`
+  Goal: SpecForge discovery, headroom census and adoption route ADR (SD-G0-SPECFORGE). Pin and inspect authorized public SpecForge SourceIR/EvidenceIR, sealed proof/promotion, residual, obligation-reading, failure-mode, evaluation and corpus contracts through public interfaces only; record exact commit and doc hashes.
+  Acceptance: Pin and inspect authorized public SpecForge SourceIR/EvidenceIR, sealed proof/promotion, residual, obligation-reading, failure-mode, evaluation and corpus contracts through public interfaces only; record exact commit and doc hashes.; Run or verify the headroom census on document-identity-disjoint authorized sources (separating misreading, missing source capture, missing target vocabulary, unresolved ground truth and adapter loss), or record explicit evidence of why census data/access is unavailable.; Select candidate obligation families and representative controls (condition vs obligation, subject/declaration scope, pronoun, conjunction/disjunction, negation, permission, temporal endpoint, table association) only if census and ground-truth eligibility support them.; Write route C/B/A ADR (default candidate priority C then B, A only with separate trust/TCB/replay ADR and owner approval), J-DRAFT conditional scope note, and owner decision record; keep S1/S2/S3 distinct and never modify SpecForge.
+  Verification: `pending`
+  Commit: `pending`
+
+  ### Acceptance Checklist (enforced by `TASK-ACCEPTANCE` — one per leaf, INSIDE the leaf)
+
+  - [ ] **REPRODUCE / ISSUE** — record the scoped gap or roadmap requirement and reproduction input before implementation.
+  - [ ] **ROOT CAUSE (WHY + WHERE)** — record tool-backed cause and location as `` `<command>` -> `<output>` (`rc=0`) ``.
+  - [ ] **FIX** — implement only this leaf's scope at the lowest-risk seam.
+  - [ ] **ADDRESSED (verified)** — record measured before/after tool evidence as `` `<command>` -> `<output>` (`rc=0`) ``.
+  - [ ] **NO REGRESSION** — record focused checks and `scripts/run check` as `` `<command>` -> `<output>` (`rc=0`) ``.
+  - [ ] **LOCKSTEP** — update this tree, `docs/TASK_TREE.md` when frontier changes, `MEMORY.md`, the register/views and mdBook/README where behavior or contracts changed.
+
+- ID: `SD-G0.10`
+  Status: `pending`
+  Goal: G0 profile closure and cross-contract consistency review. Verify SD-G0-CORE closure checklist and confirm SD-G0-RECEIPT / SD-G0-SPECFORGE statuses (qualified or explicitly blocked/narrowed with owner decision and surviving neutral scope) from the machine register.
+  Acceptance: Verify SD-G0-CORE closure checklist and confirm SD-G0-RECEIPT / SD-G0-SPECFORGE statuses (qualified or explicitly blocked/narrowed with owner decision and surviving neutral scope) from the machine register.; Audit cross-references between native V17-SD-02 schema and joint V15-X-02 families (field mapping, omissions, joint-only fields, failure policy, identity and coverage crosswalk per V19-X-01) without creating a shared runtime.; Confirm formal metric/noninferiority protocol is frozen before any holdout access and that every register row still reads NOT_RUN unless independently verified phase evidence exists.; Publish SD-G0 exit report in docs and mdBook, update roadmap status/traceability and advance to SD-G1 only for profiles with closed prerequisites.
+  Verification: `pending`
+  Commit: `pending`
+
+  ### Acceptance Checklist (enforced by `TASK-ACCEPTANCE` — one per leaf, INSIDE the leaf)
+
+  - [ ] **REPRODUCE / ISSUE** — record the scoped gap or roadmap requirement and reproduction input before implementation.
+  - [ ] **ROOT CAUSE (WHY + WHERE)** — record tool-backed cause and location as `` `<command>` -> `<output>` (`rc=0`) ``.
+  - [ ] **FIX** — implement only this leaf's scope at the lowest-risk seam.
+  - [ ] **ADDRESSED (verified)** — record measured before/after tool evidence as `` `<command>` -> `<output>` (`rc=0`) ``.
+  - [ ] **NO REGRESSION** — record focused checks and `scripts/run check` as `` `<command>` -> `<output>` (`rc=0`) ``.
+  - [ ] **LOCKSTEP** — update this tree, `docs/TASK_TREE.md` when frontier changes, `MEMORY.md`, the register/views and mdBook/README where behavior or contracts changed.
+
+## Current Frontier
+
+| Order | Leaf | Status | Why next |
+| --- | --- | --- | --- |
+| 1 | `SD-G0.1` | `pending` | Audit every stable requirement and gate/subcriterion ID in `ROADMAP.md` (SD-01..14, V15-P/X, V15-SD-R, V16-P/X/SD, V17-P/X/SD, V18-P/SD, V19-P/X/SD) against section 4.8.1 and definition anchors. |
+
+## Decisions
+
+- `2026-12-25`: Tree seeded from roadmap product v1.7 (aligned to portfolio v1.9). Subcriteria close independently; `N/A` requires a recorded reason and owner review, never an implied pass.
+
+## Open Questions
+
+- Concrete person/team reviewers, external dataset authorization and upstream maintainer responses are assigned or obtained during SD-G0; none are invented here.
+
+## Blockers
+
+- See `ROADMAP.md` section 4.9 and the G0 dependency ledger for upstream LIMIT-STATUS, EFFECT-STATUS, continuation and F05 prerequisites. Unaffected neutral work proceeds.
+
+## Verification Log
+
+| Date | Leaf | Checks | Result |
+| --- | --- | --- | --- |
+| `2026-12-25` | tree setup | seeded from roadmap | PLANNED / NOT_RUN |
+
+## Commit Log
+
+| Leaf | Commit subject or reference | Notes |
+| --- | --- | --- |
+| — | tree seeded in roadmap adoption commit | documentation-only |
+
+## Changelog
+
+- `2026-12-25`: Created task tree from `ROADMAP.md` (product v1.7, portfolio alignment v1.9).
