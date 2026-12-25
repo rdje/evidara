@@ -54,6 +54,7 @@ Gates close on reviewed subcriteria for each claimed profile, never on timelines
 - `crates/app/` — Rust workspace member (currently the starter binary).
 - `docs/book/` — mdBook user guide (`scripts/run docs`).
 - `docs/decisions/` — durable architecture and project decisions (layer C memory).
+- `requirements/register.json` — single execution/evidence store; derived traceability and profile views in `requirements/`.
 - `AGENTS.md`, `COMMIT.md`, `DOCTRINE_ENFORCEMENT.md` — contribution and discipline spine.
 
 ## Build and checks

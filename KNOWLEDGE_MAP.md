@@ -11,6 +11,7 @@
 - `docs/tasks/` — gate task trees (`PROJECT-SETUP`, `SD-G0`..`SD-G5`) owning governed slices and evidence.
 - `docs/book/src/` — mdBook user guide describing mission, boundaries, profile DAG and implemented-vs-planned status.
 - `docs/decisions/` — durable layer-C decisions, indexed in `docs/decisions/INDEX.md`.
+- `requirements/register.json` + `scripts/requirements_register.py` — single execution/evidence metadata store and deterministic generator/validator for traceability, phase work lists, profile DAG and release checklists.
 
 ## Task-trees
 

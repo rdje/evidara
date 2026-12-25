@@ -34,6 +34,6 @@ agent should be able to reach for the right tool without reading the source. -->
 
 | Tool | Answers | How to invoke |
 | --- | --- | --- |
-| `<your-probe>` | does input X pass/fail, and where does it stop? | `<command>` |
-| `<your-tracer>` | which function/rule owns the failure? | `<command>` |
-| `<your-counter>` | how much / how often (the measured metric)? | `<command>` |
+| Requirement register check | Which requirement/anchor/hash/DAG/task-leaf/generated-view invariant fails, and on which ID? | `python3 scripts/requirements_register.py check` |
+| Register negative controls | Do duplicate/missing IDs, bad anchors, cycles, unreviewed N/A and unsupported PASSED claims get rejected? | `python3 scripts/requirements_register.py self-test` |
+| Declared project check | Do Rust fmt, clippy, tests and register checks pass together? | `scripts/run check` |

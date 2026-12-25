@@ -35,20 +35,20 @@ Close SD-G0-CORE, and independently plan or close SD-G0-RECEIPT and SD-G0-SPECFO
   Children: `SD-G0.1`, `SD-G0.2`, `SD-G0.3`, `SD-G0.4`, `SD-G0.5`, `SD-G0.6`, `SD-G0.7`, `SD-G0.8`, `SD-G0.9`, `SD-G0.10`
 
 - ID: `SD-G0.1`
-  Status: `pending`
+  Status: `done`
   Goal: Machine-readable requirement register and generated phase/DAG views. Audit every stable requirement and gate/subcriterion ID in `ROADMAP.md` (SD-01..14, V15-P/X, V15-SD-R, V16-P/X/SD, V17-P/X/SD, V18-P/SD, V19-P/X/SD) against section 4.8.1 and definition anchors.
   Acceptance: Audit every stable requirement and gate/subcriterion ID in `ROADMAP.md` (SD-01..14, V15-P/X, V15-SD-R, V16-P/X/SD, V17-P/X/SD, V18-P/SD, V19-P/X/SD) against section 4.8.1 and definition anchors.; Create one versioned machine-readable register (JSON or YAML without unreviewed dependencies) with immutable text revision/hash, profile, subcriterion, phase (PLAN/IMPLEMENT/VERIFY/RELEASE), prerequisite edges, expected result, oracle, test ID, task-tree node, owner role, approver role and NOT_RUN result defaults.; Write a deterministic standard-library generator/checker for phase work lists, profile prerequisite DAG and applicability/release views; wire it into a declared project check without weakening spine gates.; Record SHA-256 lineage of `ROADMAP.md` and pinned source artifacts; preserve PLANNED / NOT_RUN semantics and distinguish product v1.7 from portfolio v1.9.
-  Verification: `pending`
-  Commit: `pending`
+  Verification: `python3 scripts/requirements_register.py check` and `scripts/run check` green; 17 negative/metamorphic unit tests green.
+  Commit: `EVIDARA-G0-0001 (leaf SD-G0.1)`
 
   ### Acceptance Checklist (enforced by `TASK-ACCEPTANCE` — one per leaf, INSIDE the leaf)
 
-  - [ ] **REPRODUCE / ISSUE** — record the scoped gap or roadmap requirement and reproduction input before implementation.
-  - [ ] **ROOT CAUSE (WHY + WHERE)** — record tool-backed cause and location as `` `<command>` -> `<output>` (`rc=0`) ``.
-  - [ ] **FIX** — implement only this leaf's scope at the lowest-risk seam.
-  - [ ] **ADDRESSED (verified)** — record measured before/after tool evidence as `` `<command>` -> `<output>` (`rc=0`) ``.
-  - [ ] **NO REGRESSION** — record focused checks and `scripts/run check` as `` `<command>` -> `<output>` (`rc=0`) ``.
-  - [ ] **LOCKSTEP** — update this tree, `docs/TASK_TREE.md` when frontier changes, `MEMORY.md`, the register/views and mdBook/README where behavior or contracts changed.
+  - [x] **REPRODUCE / ISSUE** — `V19-P-01`/`V17-SD-09` require one machine-readable register with generated phase/DAG/release views and CI rejection of duplicates, cycles, unresolved anchors and unsupported closure; before this leaf the repository had only the Markdown table (`ls requirements/register.json` -> `No such file or directory`, `rc=2`).
+  - [x] **ROOT CAUSE (WHY + WHERE)** — ROADMAP 4.8.1 has 78 rows / 78 unique IDs (`ROADMAP.md:867-950`), but no JSON store or validator existed (`grep -n 'requirements_register' .doctrine/commands` -> no match, `rc=1`); naive `| SD-01 |` search matched 2 lines because both section 4.2 and 4.8.1 use table rows, whereas section-scoped typed locators resolved 78/78 definitions uniquely (`typed_locator_probe` before section scoping showed 14 multi-hit cases; section-scoped extraction then passed all 78 in `validate_register`).
+  - [x] **FIX** — added `requirements/register.json` (78 requirements, 20 subcriteria with hard/`any_of` DAG edges, 10 profiles, 6 gates, 18 Appendix A lineage hashes; owner/reviewer fields carry roles with explicit `assigned=false` flags until concrete people are assigned), `scripts/requirements_register.py` (`check`/`generate`/`sync`/`self-test`) and 17 stdlib unit tests; generated the four Markdown views; wired `scripts/run check` and CI's `rust.yml` step; updated README, TOOLBOX, book chapter and Knowledge Map inputs.
+  - [x] **ADDRESSED (verified)** — `python3 scripts/requirements_register.py check` -> `requirements-check: OK requirements=78 subcriteria=20 profiles=10 gates=6 views=4` (`rc=0`); before -> 0 register files / 0 register tests, after -> 1 canonical store + 4 generated views + 17 passing unit tests (`Ran 17 tests`, `OK`, `rc=0`). Negative controls verified rejection of tampered views, cycles, bare PASSED and unreviewed N/A.
+  - [x] **NO REGRESSION** — `scripts/run check` -> `test result: ok. 1 passed; 0 failed` plus `requirements-check: OK` and `Ran 17 tests` `OK` (`rc=0`); `scripts/run docs` -> mdbook HTML build (`rc=0`); full spine doctrine enforcer runs in pre-commit and commit-msg hooks.
+  - [x] **LOCKSTEP** — `docs/tasks/SD-G0.md`, `docs/TASK_TREE.md` (frontier `SD-G0.2`), `MEMORY.md`, `README.md`, `TOOLBOX.md`, `knowledge-map/subsystems.md`, `docs/book/src/requirements-and-gates.md` and `requirements/README.md` updated in this commit. Concrete person reviewer assignment remains visible as an open G0 governance obligation before any PASSED transition.
 
 - ID: `SD-G0.2`
   Status: `pending`
@@ -198,7 +198,7 @@ Close SD-G0-CORE, and independently plan or close SD-G0-RECEIPT and SD-G0-SPECFO
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `SD-G0.1` | `pending` | Audit every stable requirement and gate/subcriterion ID in `ROADMAP.md` (SD-01..14, V15-P/X, V15-SD-R, V16-P/X/SD, V17-P/X/SD, V18-P/SD, V19-P/X/SD) against section 4.8.1 and definition anchors. |
+| 1 | `SD-G0.2` | `pending` | Pin upstream contract and rights baseline (`upstream-contract.md`, `architecture.md`, full hashes and licence facts) |
 
 ## Decisions
 
@@ -217,13 +217,16 @@ Close SD-G0-CORE, and independently plan or close SD-G0-RECEIPT and SD-G0-SPECFO
 | Date | Leaf | Checks | Result |
 | --- | --- | --- | --- |
 | `2026-12-25` | tree setup | seeded from roadmap | PLANNED / NOT_RUN |
+| `2026-12-25` | `SD-G0.1` | `scripts/run check` (incl. register check + 17 tests), `scripts/run docs` | green (`rc=0`) |
 
 ## Commit Log
 
 | Leaf | Commit subject or reference | Notes |
 | --- | --- | --- |
 | — | tree seeded in roadmap adoption commit | documentation-only |
+| `SD-G0.1` | `EVIDARA-G0-0001 (leaf SD-G0.1): add machine-readable requirement register and generated views` | register, validator, 17 tests, generated views and CI wiring |
 
 ## Changelog
 
 - `2026-12-25`: Created task tree from `ROADMAP.md` (product v1.7, portfolio alignment v1.9).
+- `2026-12-25`: `SD-G0.1` closed: single execution/evidence store established; `ROADMAP.md` 4.8.1 columns 1–7 parity-guarded; frontier moves to `SD-G0.2`.

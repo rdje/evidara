@@ -31,3 +31,7 @@ git_message_brief.txt
 *.swp
 .swp
 *.swo
+
+# Python bytecode caches (project scripts/tests)
+__pycache__/
+*.py[cod]
