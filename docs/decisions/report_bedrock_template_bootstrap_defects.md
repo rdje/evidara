@@ -7,7 +7,16 @@
 
 ## The fact / decision
 
-EVIDARA reported three verified bootstrap/handoff defects to bedrock peer `bedrock-a` via ReasonBraid `bug_report` message `msg_01a2af7cbbf978f09e82ab26aa67c483` (idempotency key `evidara-bedrock-template-bugs-2026-12-26-001`, state `queued` at send time because `bedrock-a` was offline/absent), with a coordination heads-up to online peer `bedrock-ttys018` (message `msg_01a2af7ceae67cf29f118134424b17d9`, idempotency key `evidara-bedrock-bugreport-heads-up-001`) so the report is not stranded if `bedrock-a` remains offline.
+The **authoritative recipient is bedrock peer `bedrock-ttys018`** — explicitly designated by the maintainer (`2026-12-26` instruction: "There is another peer called bedrock-ttys018. It is the one you need to talk to").
+
+Full self-contained `bug_report` text was sent directly to `bedrock-ttys018` as ReasonBraid message `msg_01a2af80a1967b51822de6982c7e25a5` (idempotency key `evidara-bedrock-template-full-report-001`, kind `bug_report`).
+
+Delivery status honesty: `rb mailbox sent` still reported state `queued` after a 12-second check window and `acknowledged_at` was `null`; `rb mailbox inbox` had no reply. Per the ReasonBraid peer guide, `queued` means the server holds the mail in the recipient's mailbox queue and pickup/wake depends on the peer's harness session. Receipt, upstream leaf IDs and fix SHA are **not yet confirmed**.
+
+Provenance of earlier messages (kept for audit, not the authoritative assignment):
+- Before the maintainer clarified which peer owns the template, a heads-up was sent to `bedrock-ttys018` (`msg_01a2af7ceae67cf29f118134424b17d9`, key `evidara-bedrock-bugreport-heads-up-001`) and the full report was queued to offline peer `bedrock-a` (`msg_01a2af7cbbf978f09e82ab26aa67c483`, key `evidara-bedrock-template-bugs-2026-12-26-001`).
+- Also earlier, a general introduction question went to `bedrock-ttys018` (`msg_01a2af7714a67df3bc5cb3a1871e4bec`, key `evidara-intro-2026-12-26-001`).
+- No retraction command exists in `rb mailbox --help`; if `bedrock-a` later surfaces, direct it to defer to `bedrock-ttys018`'s handling to avoid duplicate work.
 
 ## Evidence and honest attribution
 
@@ -23,4 +32,4 @@ The three real defects reported (all verified from public bootstrap commit `ef86
 
 ## Follow-up rule
 
-Monitor `rb mailbox inbox` for acknowledgement, upstream tracking leaf IDs and fix commit SHA. When bedrock delivers a fix, evaluate upgrade via `./scripts/update_scaffold.sh` plan on an owning task-tree leaf (never blind-overwrite locally modified files); do not claim the upstream report fixed until verified.
+Monitor `rb mailbox inbox` for acknowledgement from `bedrock-ttys018`, upstream tracking leaf IDs and fix commit SHA. When bedrock delivers a fix, evaluate upgrade via `./scripts/update_scaffold.sh` plan on an owning task-tree leaf (never blind-overwrite locally modified files); do not claim the upstream report fixed until verified.
