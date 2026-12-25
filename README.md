@@ -49,12 +49,12 @@ Gates close on reviewed subcriteria for each claimed profile, never on timelines
 
 ## Repository layout
 
-- `ROADMAP.md` — controlling product design and requirement ledger (design authority).
+- `ROADMAP.md` — controlling product design (design authority); execution status lives in `requirements/register.json`.
 - `docs/tasks/` and `docs/TASK_TREE.md` — executable task trees and active frontier.
 - `crates/app/` — Rust workspace member (currently the starter binary).
 - `docs/book/` — mdBook user guide (`scripts/run docs`).
 - `docs/decisions/` — durable architecture and project decisions (layer C memory).
-- `requirements/register.json` — single execution/evidence store; derived traceability and profile views in `requirements/`.
+- `requirements/register.json` — single execution/evidence store (derived views in `requirements/`); `conformance/codec/` holds canonical codec vectors.
 - `upstream-contract.md`, `architecture.md`, `upstream/pins.json` and `upstream/issues/LEDGER.md` — pinned upstream interfaces, rights/toolchain facts, architecture and issue ledger.
 - `AGENTS.md`, `COMMIT.md`, `DOCTRINE_ENFORCEMENT.md` — contribution and discipline spine.
 
@@ -65,11 +65,11 @@ clippy) and `mdbook` for the book. Activate git hooks once per clone with
 `git config core.hooksPath .githooks` (or `scripts/bootstrap.sh --contributor`).
 
 ```bash
-scripts/run check   # cargo fmt --check, clippy -D warnings, workspace tests
+scripts/run check   # Rust fmt/clippy/tests + register, pin, ledger and codec vector checks
 scripts/run test    # workspace tests
 scripts/run docs    # build docs/book
 scripts/gate        # repository doctrine gate
-scripts/handoff     # session-end clean-tree and resume-pointer check
+scripts/handoff     # session-end background-job, clean-tree and pointer check
 ```
 
 This landing page follows [`README_POLICY.md`](README_POLICY.md) (line and byte caps).

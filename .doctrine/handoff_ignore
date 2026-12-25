@@ -3,3 +3,6 @@
 # processes of their harness, which hold a repository cwd but are never project work. Read from the
 # working tree (the census is a session check, not a commit gate).
 *check_no_background_jobs.sh*
+# ReasonBraid managed mailbox listeners stay alive across sessions to deliver peer messages;
+# they hold lock handles under .reasonbraid-cli/ and do not rewrite tracked files.
+*rb mailbox listener*

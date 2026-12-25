@@ -47,11 +47,27 @@ Replace remaining starter-facing scaffold surfaces and stale lock metadata so th
   - [x] **NO REGRESSION** — `scripts/run check` -> `test result: ok. 1 passed; 0 failed` (`rc=0`); `scripts/run docs` -> `HTML book written` (`rc=0`). Full doctrine enforcer runs in pre-commit and commit-msg hooks.
   - [x] **LOCKSTEP** — `README.md`, `docs/book/src/introduction.md`, `docs/ARTIFACT_CLEANUP.md`, `knowledge-map/subsystems.md`, `docs/TASK_TREE.md` and `MEMORY.md` updated together; no pack logic or governed scripts changed so book coverage of spine gates is unchanged.
 
+- ID: `PROJECT-SETUP.2`
+  Status: `done`
+  Goal: Correct README command descriptions and stop session handoff from flagging the managed ReasonBraid listener as killable project work.
+  Acceptance: README describes `scripts/run check` and `scripts/handoff` accurately and links `README_POLICY.md`; `scripts/handoff` prints `handoff: OK` while the ReasonBraid listener stays running; `scripts/run check` passes.
+  Verification: `scripts/handoff` OK with listener running; `scripts/run check` and `scripts/run docs` green.
+  Commit: `EVIDARA-SETUP-0003 (leaf PROJECT-SETUP.2)`
+
+  ### Acceptance Checklist (enforced by `TASK-ACCEPTANCE` — one per leaf, INSIDE the leaf)
+
+  - [x] **REPRODUCE / ISSUE** — after `rb mailbox join`, `scripts/handoff` reported `handoff: 2 project-owned process(es) STILL RUNNING` (`rc=1`) for `rb mailbox listener supervise` and `rb mailbox listener run` and instructed killing them; killing a managed peer listener would break cross-project mail delivery. `README.md` `scripts/run check` comment still listed only cargo fmt/clippy/test after register/pin/ledger/codec checks were added.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — `lsof -p <listener-pids>` showed open non-cwd lock/control handles under repo `.reasonbraid-cli/` (`state.lock` etc., `rc=0`), which `scripts/check_no_background_jobs.sh` treats as blocking via its `h > 0` arm (`lsof` non-cwd handle count); the script reads session-exclusion globs from `.doctrine/handoff_ignore` (`grep` in script lines 98–104) and bedrock's file did not include ReasonBraid listeners. Separately, bootstrap commit `ef8601a` itself proved two upstream template gaps (`git show ef8601a:README.md` -> `# bedrock — a project discipline-spine template`; `git show ef8601a:Cargo.lock` -> `name = "app"`).
+  - [x] **FIX** — appended `*rb mailbox listener*` with explanatory comments to `.doctrine/handoff_ignore` (the seam designed for session processes holding repo handles/cwd, not build jobs); updated `README.md` layout and command comments while keeping the `README_POLICY.md` link; opened, executed and closed child leaf `PROJECT-SETUP.2` without touching `done` leaf `.1`.
+  - [x] **ADDRESSED (verified)** — before: `scripts/handoff` exited `rc=1` citing 2 listener processes; after: `scripts/handoff` -> `handoff: OK — resumable from the repository alone` (`rc=0`) while `ps` still shows both rb listener processes alive (`rc=0`); README under caps and all backticked repo links exist (`python3` link check `missing=0`, `rc=0`).
+  - [x] **NO REGRESSION** — `scripts/run check` (`rc=0`) and `scripts/run docs` (`rc=0`); `.doctrine/handoff_ignore` patterns tested only against process command lines by the existing census; full doctrine enforcer runs in commit hooks.
+  - [x] **LOCKSTEP** — `README.md`, `.doctrine/handoff_ignore`, this tree, `docs/TASK_TREE.md` and `MEMORY.md` updated; upstream template bug report sent via ReasonBraid to bedrock peer (message receipt recorded in task/decision evidence after send).
+
 ## Current Frontier
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| — | `PROJECT-SETUP.1` | `done` | Setup slice complete; next work moves to `SD-G0.1` in the clean tree. |
+| — | `PROJECT-SETUP.2` | `done` | README check descriptions and ReasonBraid listener handoff exclusion verified; active work remains `SD-G0.5`. |
 
 ## Decisions
 
@@ -71,6 +87,7 @@ Replace remaining starter-facing scaffold surfaces and stale lock metadata so th
 | --- | --- | --- | --- |
 | `2026-12-25` | tree setup | seeded from roadmap | PLANNED / NOT_RUN |
 | `2026-12-25` | `PROJECT-SETUP.1` | `scripts/run check`, `scripts/run docs`, doctrine enforcer | green (`rc=0`) |
+| `2026-12-26` | `PROJECT-SETUP.2` | `scripts/handoff` with rb listener alive, `scripts/run check`, `scripts/run docs` | green (`rc=0`) |
 
 ## Commit Log
 
@@ -78,8 +95,10 @@ Replace remaining starter-facing scaffold surfaces and stale lock metadata so th
 | --- | --- | --- |
 | — | tree seeded in roadmap adoption commit | documentation-only |
 | `PROJECT-SETUP.1` | `EVIDARA-SETUP-0002 (leaf PROJECT-SETUP.1): align scaffold landing surfaces with EVIDARA` | lockfile, README, book intro, cleanup record and frontier handoff |
+| `PROJECT-SETUP.2` | `EVIDARA-SETUP-0003 (leaf PROJECT-SETUP.2): fix README check description and ignore rb listener in handoff` | README check comments, rb listener glob in handoff_ignore |
 
 ## Changelog
 
 - `2026-12-25`: Created task tree from `ROADMAP.md` (product v1.7, portfolio alignment v1.9).
 - `2026-12-25`: `PROJECT-SETUP.1` completed; tree closed and frontier handed to `SD-G0.1`.
+- `2026-12-26`: `PROJECT-SETUP.2` closed: README command descriptions corrected and managed ReasonBraid listener excluded from kill-list handoff census via `.doctrine/handoff_ignore`.
