@@ -11,8 +11,7 @@
 
 ## Task-trees
 
-- [`BEDROCK-MAINTENANCE.md`](docs/tasks/BEDROCK-MAINTENANCE.md) — `active`
-- [`REVIEW-2026-09.md`](docs/tasks/REVIEW-2026-09.md) — `done`
+- [`BOOTSTRAP.md`](docs/tasks/BOOTSTRAP.md) — `done`
 
 ## Knowledge (question-shaped, promoted lessons)
 
@@ -20,10 +19,4 @@
 
 ## Decision records
 
-- [`decision_context_continuity.md`](docs/decisions/decision_context_continuity.md)
-- [`decision_fleet_north_star.md`](docs/decisions/decision_fleet_north_star.md)
-- [`decision_licence.md`](docs/decisions/decision_licence.md)
-- [`decision_neutral_spine_and_packs.md`](docs/decisions/decision_neutral_spine_and_packs.md)
-- [`decision_ownership_contract.md`](docs/decisions/decision_ownership_contract.md)
-- [`decision_updater_ownership_classes.md`](docs/decisions/decision_updater_ownership_classes.md)
-- [`reference_bedrock_provenance.md`](docs/decisions/reference_bedrock_provenance.md)
+- _none yet_

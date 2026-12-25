@@ -18,3 +18,11 @@ git_message_brief.txt
 
 # the built user guide (mdbook build docs/book)
 /docs/book/book
+
+# Rust build output (rust pack)
+/target
+**/*.rs.bk
+# Cargo.lock is deliberately NOT ignored: a binary/application project commits it for reproducible builds.
+
+# mdBook output (mdbook pack)
+/docs/book/book
