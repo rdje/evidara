@@ -35,3 +35,6 @@ git_message_brief.txt
 # Python bytecode caches (project scripts/tests)
 __pycache__/
 *.py[cod]
+
+# Adopted upstream evidence logs are immutable fixtures (override *.log above)
+!upstream-reports/**/*.log

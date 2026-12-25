@@ -1,0 +1,51 @@
+== flags inside quantifier (pure)
+(?:a(?=b)b)+ on abab: Some((0, 4)) expected Some((0, 4))
+(a|b)(?:\1)+ on abbb: Some((1, 4)) expected Some((1, 4))
+(?:a(?!c)b?)+ on aab: Some((0, 3)) expected Some((0, 3))
+(?:(?<=x)a)+ on xa: Some((1, 2)) expected Some((1, 2))
+(?:\bfoo\b ?)+ on foo foo: Some((0, 7)) expected Some((0, 7))
+== registration by wrapper
+D(?{native:q}): register=ok find=Some((0, 1))
+(D(?{native:q})): register=ok find=Some((0, 1))
+(?:D(?{native:q})): register=ok find=Some((0, 1))
+(?:D(?{native:q}))?: register=ERR find=Some((0, 0))
+(?:D(?{native:q}))+: register=ERR find=None
+(?:D(?{native:q})){1}: register=ERR find=None
+(?:D(?{native:q})|E): register=ok find=Some((0, 1))
+(?>D(?{native:q})): register=ok find=Some((0, 1))
+(?=D(?{native:q}))D: register=ok find=Some((0, 1))
+(?<=(?{native:q}))D: register=ok find=Some((0, 1))
+(?:D(?{native:q}))+(?{native:q}): register=ok find=Some((0, 1))
+(?|D(?{native:q})|E): register=ok find=Some((0, 1))
+(?i:D(?{native:q})): register=ok find=Some((0, 1))
+== sync vs suspend+resume, per callback answer
+DIFF a+?(?{native:q})b on aab [S]: sync=Some((0, 3, [Some((0, 3))])) susp=Some((1, 3, [Some((1, 3))])) suspensions=2
+DIFF a+?(?{native:q})b on aabcd [S]: sync=Some((0, 3, [Some((0, 3))])) susp=Some((1, 3, [Some((1, 3))])) suspensions=2
+DIFF a+?(?{native:q})b on aaab [S]: sync=Some((0, 4, [Some((0, 4))])) susp=Some((2, 4, [Some((2, 4))])) suspensions=3
+DIFF \w+?(?{native:q})d on abcd [S]: sync=Some((0, 4, [Some((0, 4))])) susp=Some((2, 4, [Some((2, 4))])) suspensions=3
+DIFF \w+?(?{native:q})d on aabcd [S]: sync=Some((0, 5, [Some((0, 5))])) susp=Some((3, 5, [Some((3, 5))])) suspensions=4
+DIFF (x)?(?{native:q})(?(1)y|a) on ab [S]: sync=Some((0, 1, [Some((0, 1)), None])) susp=None suspensions=3
+DIFF (x)?(?{native:q})(?(1)y|a) on aab [S]: sync=Some((0, 1, [Some((0, 1)), None])) susp=None suspensions=4
+DIFF (x)?(?{native:q})(?(1)y|a) on abc [S]: sync=Some((0, 1, [Some((0, 1)), None])) susp=None suspensions=4
+DIFF (?=a(?{native:q}))a on ab [S]: sync=Some((0, 1, [Some((0, 1))])) susp=None suspensions=0
+DIFF (?=a(?{native:q}))a on aab [S]: sync=Some((0, 1, [Some((0, 1))])) susp=None suspensions=0
+DIFF (?=a(?{native:q}))a on abc [S]: sync=Some((0, 1, [Some((0, 1))])) susp=None suspensions=0
+DIFF (?!a(?{native:q}))\w on ab [S]: sync=Some((1, 2, [Some((1, 2))])) susp=Some((0, 1, [Some((0, 1))])) suspensions=0
+DIFF (?!a(?{native:q}))\w on aab [S]: sync=Some((2, 3, [Some((2, 3))])) susp=Some((0, 1, [Some((0, 1))])) suspensions=0
+DIFF (?!a(?{native:q}))\w on abc [S]: sync=Some((1, 2, [Some((1, 2))])) susp=Some((0, 1, [Some((0, 1))])) suspensions=0
+DIFF (?<=a(?{native:q}))b on ab [S]: sync=Some((1, 2, [Some((1, 2))])) susp=None suspensions=0
+DIFF (?<=a(?{native:q}))b on aab [S]: sync=Some((2, 3, [Some((2, 3))])) susp=None suspensions=0
+DIFF (?<=a(?{native:q}))b on abc [S]: sync=Some((1, 2, [Some((1, 2))])) susp=None suspensions=0
+DIFF (?(DEFINE)(?<x>a(?{native:q})))(?&x)b on ab [S]: sync=Some((0, 2, [Some((0, 2)), None])) susp=None suspensions=1
+DIFF (?(DEFINE)(?<x>a(?{native:q})))(?&x)b on aab [S]: sync=Some((1, 3, [Some((1, 3)), None])) susp=None suspensions=2
+DIFF (?(DEFINE)(?<x>a(?{native:q})))(?&x)b on abc [S]: sync=Some((0, 2, [Some((0, 2)), None])) susp=None suspensions=1
+DIFF (?(DEFINE)(?<x>a+(?{native:q})))(?&x)b on ab [S]: sync=Some((0, 2, [Some((0, 2)), None])) susp=None suspensions=1
+DIFF (?(DEFINE)(?<x>a+(?{native:q})))(?&x)b on aab [S]: sync=Some((0, 3, [Some((0, 3)), None])) susp=None suspensions=2
+DIFF (?(DEFINE)(?<x>a+(?{native:q})))(?&x)b on abc [S]: sync=Some((0, 2, [Some((0, 2)), None])) susp=None suspensions=1
+DIFF (?(DEFINE)(?<x>a(?{native:q})b))(?&x)c on abc [S]: sync=Some((0, 3, [Some((0, 3)), None])) susp=None suspensions=1
+DIFF (?(DEFINE)(?<x>a(?{native:q})b))(?&x)c on abcd [S]: sync=Some((0, 3, [Some((0, 3)), None])) susp=None suspensions=1
+DIFF (?(DEFINE)(?<x>a(?{native:q})b))(?&x)c on aabcd [S]: sync=Some((1, 4, [Some((1, 4)), None])) susp=None suspensions=2
+DIFF (?(?=a(?{native:q}))ab|b) on ab [S]: sync=Some((0, 2, [Some((0, 2))])) susp=Some((1, 2, [Some((1, 2))])) suspensions=0
+DIFF (?(?=a(?{native:q}))ab|b) on aab [S]: sync=Some((1, 3, [Some((1, 3))])) susp=Some((2, 3, [Some((2, 3))])) suspensions=0
+DIFF (?(?=a(?{native:q}))ab|b) on abc [S]: sync=Some((0, 2, [Some((0, 2))])) susp=Some((1, 2, [Some((1, 2))])) suspensions=0
+cases 480 diffs 65

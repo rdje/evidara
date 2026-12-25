@@ -1,0 +1,6 @@
+ok   default settings, 1000 nested pairs: Some((0, 2000)), full span is (0, 2000)
+FAIL default settings, 1030 nested pairs: Some((5, 2055)), full span is (0, 2060)
+ok   max_steps=1000: find_first=Some((0, 34)) find_all count=2 (unlimited: Some((0, 34)), 2)
+FAIL max_steps= 100: find_first=Some((50, 54)) find_all count=1 (unlimited: Some((0, 34)), 2)
+FAIL max_steps=  20: find_first=None find_all count=0 (unlimited: Some((0, 34)), 2)
+note: once a limit status exists, a reported limit is correct; update this check then.

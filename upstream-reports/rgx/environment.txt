@@ -1,0 +1,7 @@
+RGX    5f12a38132a50ec9a78350139759fffb1c46a11d (unmodified)
+PGEN   d9d41c28dca86dd9ec4a6f3668c3a8c71cecf97d (pinned submodule)
+rustc 1.100.1 (20ddd0171 2026-11-25)
+cargo 1.100.1 (3acc79c0c 2026-11-05)
+Linux 6.18.44-fc-v5705 x86_64
+Features: rgx-core defaults (std, pgen-parser, jit)
+Build: release unless a report says debug

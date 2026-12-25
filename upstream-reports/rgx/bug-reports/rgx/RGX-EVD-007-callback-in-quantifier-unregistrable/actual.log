@@ -1,0 +1,5 @@
+ok   (?:D(?{native:q}))                   register=Ok(()) find_first=Some((0, 1)) expected=Some((0, 1))
+FAIL (?:D(?{native:q}))+                  register=Err("engine error: native callback registration is unavailable for this compiled regex") find_first=None expected=Some((0, 1))
+FAIL (?:D(?{native:q})){1}                register=Err("engine error: native callback registration is unavailable for this compiled regex") find_first=None expected=Some((0, 1))
+FAIL (?:D(?{native:q}))?                  register=Err("engine error: native callback registration is unavailable for this compiled regex") find_first=Some((0, 0)) expected=Some((0, 1))
+ok   (?:D(?{native:q}))+(?{native:q})     register=Ok(()) find_first=Some((0, 1)) expected=Some((0, 1))

@@ -1,0 +1,6 @@
+ok   depth   50: exit status: 0 returned Some((0, 100)) for 100 bytes
+ok   depth  200: exit status: 0 returned Some((0, 400)) for 400 bytes
+ok   depth  500: exit status: 0 returned Some((0, 1000)) for 1000 bytes
+FAIL depth  700: signal: 6 (SIGABRT) thread '<unknown>' (5967) has overflowed its stack fatal runtime error: stack overflow, aborting
+FAIL depth 1000: signal: 6 (SIGABRT) thread '<unknown>' (5969) has overflowed its stack fatal runtime error: stack overflow, aborting
+FAIL depth 3000: signal: 6 (SIGABRT) thread '<unknown>' (5971) has overflowed its stack fatal runtime error: stack overflow, aborting

@@ -37,4 +37,6 @@ agent should be able to reach for the right tool without reading the source. -->
 | Requirement register check | Which requirement/anchor/hash/DAG/task-leaf/generated-view invariant fails, and on which ID? | `python3 scripts/requirements_register.py check` |
 | Register negative controls | Do duplicate/missing IDs, bad anchors, cycles, unreviewed N/A and unsupported PASSED claims get rejected? | `python3 scripts/requirements_register.py self-test` |
 | Upstream pin/licence/MSRV check | Which pin hash, submodule gitlink, licence consistency, reuse grant or toolchain MSRV claim is inconsistent? | `python3 scripts/check_upstream_pins.py check` |
+| Upstream issue ledger check | Which ledger row, adopted archive file hash, closure evidence claim or generated LEDGER.md view drifted? | `python3 scripts/check_issue_ledger.py check` |
+| PGEN gitlink licence repro | Does an RGX commit's subs/pgen gitlink have consistent Cargo.toml/LICENSE licence metadata? | `python3 scripts/reproduce_pgen_gitlink_license.py <rgx-clone> --pgen-repo <pgen-clone> --commit <full40> [--expect mismatch\|consistent]` |
 | Declared project check | Do Rust fmt, clippy, tests and register checks pass together? | `scripts/run check` |

@@ -1,0 +1,5 @@
+FAIL DATA(?!(?{native:q}))            completed with Some((0, 4)) without asking for the callback
+FAIL DATA(?=(?{native:q}))            completed with None without asking for the callback
+FAIL (?<=A(?{native:q}))$             completed with None without asking for the callback
+FAIL (?(?=D(?{native:q}))DATA|A)      completed with Some((1, 2)) without asking for the callback
+ok   DATA(?{native:q})                suspended on "q"

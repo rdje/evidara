@@ -68,21 +68,21 @@ Close SD-G0-CORE, and independently plan or close SD-G0-RECEIPT and SD-G0-SPECFO
   - [x] **LOCKSTEP** — `upstream-contract.md`, `architecture.md`, `upstream/pins.json`, `requirements/README` authority references, `README.md`, `TOOLBOX.md`, `docs/decisions/INDEX.md`, `knowledge-map/subsystems.md`, book `SUMMARY.md` and `upstream-boundaries.md`, plus task trees `SD-G0`, `SD-G1` and `docs/TASK_TREE.md` updated together. Upstream local checkouts were never modified.
 
 - ID: `SD-G0.3`
-  Status: `pending`
+  Status: `done`
   Goal: Upstream issue/evidence dependency ledger and missing tracking follow-ups. Create a task-tree-owned upstream issue/evidence ledger covering RGX-001..010, RGX-REQ-START and F05 with per-item evidence level (REPORTED/ACKNOWLEDGED/TRACKED/REPORTED_FIXED/CANDIDATE_VERIFIED/DOWNSTREAM_VERIFIED/OPEN/BLOCKED), original report/archive provenance, tracking ID, pinned candidate, profile impact and sunset rule.
   Acceptance: Create a task-tree-owned upstream issue/evidence ledger covering RGX-001..010, RGX-REQ-START and F05 with per-item evidence level (REPORTED/ACKNOWLEDGED/TRACKED/REPORTED_FIXED/CANDIDATE_VERIFIED/DOWNSTREAM_VERIFIED/OPEN/BLOCKED), original report/archive provenance, tracking ID, pinned candidate, profile impact and sunset rule.; Adopt or reference existing reports without refiling duplicates; never reconstruct the unavailable `rgx-bug-reports.zip` reproduction files.; Use authorized maintainer channels (REASONBRAID when reachable/enrolled, otherwise record channel blocker) to request existing tracking IDs for acknowledged items 004 and 010 and confirm/file the offset-aware start-position request per V18-P-02; do not claim delivery without evidence.; Publish the operation/placement applicability matrix mapping each issue to pure, effectful, suspension and offset profiles and identifying surviving neutral work.
 - Add and triage the confirmed PGEN `d9d41c28` manifest `MIT` vs root Apache-2.0 gitlink metadata inconsistency (PGEN public `69e39420` already aligns manifest to Apache-2.0): report/track upstream pin-alignment or owner rights clarification without duplicate filing, and link release closure to `SD-G5.2`.
-  Verification: `pending`
-  Commit: `pending`
+  Verification: `python3 scripts/check_issue_ledger.py check` (13 items, 36 archive files verified byte/mode, all downstream NOT_RUN), 12 ledger unit tests, read-only PGEN gitlink licence probe in both directions, `scripts/run check` and `scripts/run docs` green.
+  Commit: `EVIDARA-G0-0003 (leaf SD-G0.3)`
 
   ### Acceptance Checklist (enforced by `TASK-ACCEPTANCE` — one per leaf, INSIDE the leaf)
 
-  - [ ] **REPRODUCE / ISSUE** — record the scoped gap or roadmap requirement and reproduction input before implementation.
-  - [ ] **ROOT CAUSE (WHY + WHERE)** — record tool-backed cause and location as `` `<command>` -> `<output>` (`rc=0`) ``.
-  - [ ] **FIX** — implement only this leaf's scope at the lowest-risk seam.
-  - [ ] **ADDRESSED (verified)** — record measured before/after tool evidence as `` `<command>` -> `<output>` (`rc=0`) ``.
-  - [ ] **NO REGRESSION** — record focused checks and `scripts/run check` as `` `<command>` -> `<output>` (`rc=0`) ``.
-  - [ ] **LOCKSTEP** — update this tree, `docs/TASK_TREE.md` when frontier changes, `MEMORY.md`, the register/views and mdBook/README where behavior or contracts changed.
+  - [x] **REPRODUCE / ISSUE** — roadmap `V18-P-02`/`V19-SD-05` listed 004 and 010 tracking as unidentified, `RGX-REQ-START` tracking unconfirmed and `rgx-bug-reports.zip` unavailable to the reviewer, while duplicate filings were forbidden. GitHub issue tracker check `gh issue list --repo rdje/rgx --state all --limit 30 --json number,title,state,labels` -> `[]` (`rc=0`); public `5f12a381` lacked in-repo trackers (`git cat-file -e 5f12...:docs/tasks/EVD-REPORTS.md` -> `rc=128`).
+  - [x] **ROOT CAUSE (WHY + WHERE)** — read-only `git show`/`git grep` on immutable upstream commit `439b37f8a2bf2a65554d6837b191329660f0c366` (318 local-only commits over public `5f12a381`, `rev-list` `rc=0`) located official IDs `RGX-EVD-001..010` in `docs/tasks/EVD-REPORTS.md` and decisions 0016/0018/0019 (`git grep` `rc=0`), resolving 004 (`EVD-REPORTS.2`, commit `b7a07189…`), 010 (`EVD-REPORTS.3`, commit `2a73dd4…`), offset request (`EVD-REPORTS.4`, commits `914a2a6…`/`69c23fa…`/`e7aa1b6…`) and 006/008 (`EFFECT-CONTRACT` checked searches, commits `ce9400ac…` etc.). Original bundle copy existed in ignored `tmp/inbox-bugreports/rgx-bug-reports` (36 files). Candidate `subs/pgen` gitlink already bumped to `69e39420` in commit `bb99d6ae…` (`git ls-tree` `rc=0`), and case-sensitive `git grep -n F05` on candidate docs/ROADMAP returned `rc=1` (0 hits).
+  - [x] **FIX** — adopted all 36 original files byte-identically with modes preserved at `upstream-reports/rgx/` (plus `.gitignore` scoped negation so 12 `.log` evidence files are tracked and an execution-safety README); wrote `upstream/issues/ledger.json`, `archive-manifest.json`, generated `LEDGER.md`, feature/capability specs in `upstream/requests/`, read-only `scripts/reproduce_pgen_gitlink_license.py`, and validator `scripts/check_issue_ledger.py` with 12 tests wired into `scripts/run check`. Updated `upstream-contract.md`, `pins.json` blocker detail and book. No duplicate bugs/features filed; REASONBRAID message not sent because `.reasonbraid-cli` enrollment is absent (`ls` `rc=2`) and reachable instance held only two `bedrock-*` peers (`rb instance list` `rc=0`), with fresh-link-only rule respected; unnecessary tracking requests skipped with explicit rationale.
+  - [x] **ADDRESSED (verified)** — before: 0 adopted original files, 0 ledger entries, 3 'unidentified tracking' claims and 1 unverified archive claim; after: `python3 scripts/check_issue_ledger.py check` -> `issue-ledger-check: OK items=13 archive_files=36 downstream={"NOT_RUN": 13}` (`rc=0`). `reproduce_pgen_gitlink_license.py` initially refused cross-repo gitlink object lookup (`rc=2`); after reading PGEN blobs via `--pgen-repo`, public pin `--expect mismatch` and candidate `--expect consistent` both returned `rc=0` (and `merge-base --is-ancestor d9d41 69e394` `rc=0` proves public PGEN clones contain the baseline object). 12 negative tests pass (`Ran 12 tests`, `OK`, `rc=0`), rejecting tampered/missing/extra archive bytes, false DOWNSTREAM_VERIFIED, duplicate filings and F05 overreach.
+  - [x] **NO REGRESSION** — `scripts/run check` -> Rust `1 passed; 0 failed`, register check + `Ran 17 tests` `OK`, pins check + `Ran 8 tests` `OK`, ledger check + `Ran 12 tests` `OK` (37 Python tests total, `rc=0`); `scripts/run docs` (`rc=0`); DOCPATH, LIVE-DOC-CURRENCY and TABLE-ARITY-RATCHET on adopted files all `rc=0`. Upstream repositories received zero writes (all git commands read-only on immutable objects).
+  - [x] **LOCKSTEP** — `upstream-contract.md`, `upstream/pins.json`, `README.md`, `TOOLBOX.md`, `knowledge-map/subsystems.md`, book `upstream-boundaries.md` and `SUMMARY`, `upstream-reports/README.md`, `upstream/requests/*`, `upstream/issues/*`, task trees and `MEMORY.md` updated in one commit. Ledger live status remains downstream `NOT_RUN`; public release pin and F05 scoping questions surfaced for maintainer decision.
 
 - ID: `SD-G0.4`
   Status: `pending`
@@ -201,7 +201,7 @@ Close SD-G0-CORE, and independently plan or close SD-G0-RECEIPT and SD-G0-SPECFO
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `SD-G0.3` | `pending` | Build upstream issue/evidence ledger for RGX-001..010, RGX-REQ-START and F05 plus PGEN gitlink licence issue |
+| 1 | `SD-G0.4` | `pending` | Canonical exact codec and logical proposal contract ADR with independent vectors |
 
 ## Decisions
 
@@ -210,6 +210,7 @@ Close SD-G0-CORE, and independently plan or close SD-G0-RECEIPT and SD-G0-SPECFO
 ## Open Questions
 
 - Concrete person/team reviewers, external dataset authorization and upstream maintainer responses are assigned or obtained during SD-G0; none are invented here.
+- Maintainer call: publish an earlier public RGX candidate pin outside (or at) the 500-commit cadence for downstream candidate/release qualification, supply a fresh REASONBRAID onboarding link for cross-project peer coordination, and confirm whether F05 should be scoped as an upstream feature proposal now or later. Non-blocking for `SD-G0.4`.
 
 ## Blockers
 
@@ -222,6 +223,7 @@ Close SD-G0-CORE, and independently plan or close SD-G0-RECEIPT and SD-G0-SPECFO
 | `2026-12-25` | tree setup | seeded from roadmap | PLANNED / NOT_RUN |
 | `2026-12-25` | `SD-G0.1` | `scripts/run check` (incl. register check + 17 tests), `scripts/run docs` | green (`rc=0`) |
 | `2026-12-25` | `SD-G0.2` | `scripts/run check` (incl. pin check + 8 tests), `scripts/run docs` | green (`rc=0`) |
+| `2026-12-26` | `SD-G0.3` | `scripts/run check` (incl. ledger check + 12 tests), read-only licence repro, `scripts/run docs` | green (`rc=0`) |
 
 ## Commit Log
 
@@ -230,9 +232,11 @@ Close SD-G0-CORE, and independently plan or close SD-G0-RECEIPT and SD-G0-SPECFO
 | — | tree seeded in roadmap adoption commit | documentation-only |
 | `SD-G0.1` | `EVIDARA-G0-0001 (leaf SD-G0.1): add machine-readable requirement register and generated views` | register, validator, 17 tests, generated views and CI wiring |
 | `SD-G0.2` | `EVIDARA-G0-0002 (leaf SD-G0.2): record pinned upstream contract, rights and MSRV baseline` | pins, upstream contract, architecture, pin validator and scheduled rights/toolchain follow-ups |
+| `SD-G0.3` | `EVIDARA-G0-0003 (leaf SD-G0.3): adopt original reports and build upstream evidence ledger` | 36 original files byte-identical, 13-item ledger, candidate checked-search and tracking facts, 12 tests |
 
 ## Changelog
 
 - `2026-12-25`: Created task tree from `ROADMAP.md` (product v1.7, portfolio alignment v1.9).
 - `2026-12-25`: `SD-G0.1` closed: single execution/evidence store established; `ROADMAP.md` 4.8.1 columns 1–7 parity-guarded; frontier moves to `SD-G0.2`.
 - `2026-12-25`: `SD-G0.2` closed: public pins and rights/MSRV gaps verified from immutable git blobs; frontier moves to `SD-G0.3`.
+- `2026-12-26`: `SD-G0.3` closed: tracking identifiers and candidate fix commits verified in local immutable git objects; no duplicate filings; frontier moves to `SD-G0.4`.

@@ -1,0 +1,730 @@
+{
+  "candidate_artifacts": {
+    "rgx-local-candidate-439b37": {
+      "cargo_lock_sha256": "c7aefc2508f370d3640c698f1a454fab7921c05c77c3975100851868305232c5",
+      "commit": "439b37f8a2bf2a65554d6837b191329660f0c366",
+      "default_features": [
+        "std",
+        "pgen-parser",
+        "jit"
+      ],
+      "id": "rgx-local-candidate-439b37",
+      "pcre2_gitlink": "f454e231fe5006dd7ff8f4693fd2b8eb94333429",
+      "pgen_gitlink": "69e3942085b09e7dbcd37cf2963dfbbcb2b47a03",
+      "public_on_github": false,
+      "qualification": "NOT_RUN",
+      "repo": "https://github.com/rdje/rgx",
+      "role": "EXPERIMENTAL_CANDIDATE_ONLY_not_a_public_release_pin",
+      "rust_version_required": "1.95",
+      "tree": "e74dce3e8cfde920d29f82f93d9aec401698f114"
+    }
+  },
+  "compiled_on": "2026-12-26",
+  "items": [
+    {
+      "applicable_profiles": [
+        "EFFECT-RGX"
+      ],
+      "baseline_public_commit": "5f12a38132a50ec9a78350139759fffb1c46a11d",
+      "candidate_artifact_id": "rgx-local-candidate-439b37",
+      "closure_rule": "Original report RGX-001 cases plus profile-wide regression vectors pass downstream on a public reproducible pin for each consumed placement.",
+      "containment_required": false,
+      "downstream": {
+        "digest": null,
+        "evidence": [],
+        "evidence_level": "NOT_RUN",
+        "status": "NOT_RUN",
+        "test_ids": []
+      },
+      "filing_status": "EXISTING_ADOPTED",
+      "gate_rule": "005/006 apply to affected pure and effect profiles wherever resource/limit/completion exposed; effect/continuation items apply only to placements actually consumed (ROADMAP V18-P-02 gate rule).",
+      "id": "RGX-001",
+      "kind": "bug",
+      "maintainer_status": "ACKNOWLEDGED",
+      "oracle_plan": "Re-run the adopted original report RGX-001 cases plus boundary placements for quantified pattern continuation through public checked APIs on an authorized pinned candidate and public release pin, comparing resumed results with synchronous/direct reference and budget counts.",
+      "owning_task_leaves": [
+        "SD-G2.1",
+        "SD-G2.3"
+      ],
+      "repair_claim": {
+        "public_on_github": false,
+        "status": "REPORTED_FIXED_UNPUBLISHED",
+        "summary": "Upstream EVD-REPORTS at local commit 439b37f8 marks RGX-001 fixed with regression tests in rgx-core/tests/outside_reports.rs (sha256 c75fae5c76f37ba32ca10927b74d252854bf87c8dc29f4eabac8cfcf8cc11b7f); unpublished on GitHub main.",
+        "upstream_commits": [
+          "cf12bb371e76b722fac9dc3a6f486ab43ccb6552"
+        ]
+      },
+      "report_dir": "upstream-reports/rgx/bug-reports/rgx/RGX-EVD-001-resume-skips-opcodes",
+      "severity": "High",
+      "symptom_provenance": "Original report files (RGX-EVD-001-resume-skips-opcodes/REPORT.md, repro.rs, actual.log; actual.log sha256 11f557f9eeb1c58801a64384a3954942cf167d2da45b742bcdabdd31e7621769) and upstream EVD-REPORTS.md acknowledgement.",
+      "title": "Resume after suspension skips opcodes / fails on ordinary quantifiers",
+      "tracking": {
+        "public_on_github": false,
+        "refs": [
+          "EVD-REPORTS.1",
+          "PCRE2-1047-SYNTAX.71"
+        ],
+        "source_commit": "439b37f8a2bf2a65554d6837b191329660f0c366",
+        "source_files_sha256": {
+          "docs/tasks/EVD-REPORTS.md": "e11ac74f3c39fadb29d86ff73356439c83a8a889dd1e3adceb5b3c482bf85c57"
+        },
+        "state": "TRACKED"
+      },
+      "upstream_report_id": "RGX-EVD-001",
+      "workaround_policy": "Placement-gated compile-time rejection of unqualified callback/suspension placements; no workaround may weaken full-input context or status fidelity."
+    },
+    {
+      "applicable_profiles": [
+        "EFFECT-RGX"
+      ],
+      "baseline_public_commit": "5f12a38132a50ec9a78350139759fffb1c46a11d",
+      "candidate_artifact_id": "rgx-local-candidate-439b37",
+      "closure_rule": "Original report RGX-002 cases plus profile-wide regression vectors pass downstream on a public reproducible pin for each consumed placement.",
+      "containment_required": false,
+      "downstream": {
+        "digest": null,
+        "evidence": [],
+        "evidence_level": "NOT_RUN",
+        "status": "NOT_RUN",
+        "test_ids": []
+      },
+      "filing_status": "EXISTING_ADOPTED",
+      "gate_rule": "005/006 apply to affected pure and effect profiles wherever resource/limit/completion exposed; effect/continuation items apply only to placements actually consumed (ROADMAP V18-P-02 gate rule).",
+      "id": "RGX-002",
+      "kind": "bug",
+      "maintainer_status": "ACKNOWLEDGED",
+      "oracle_plan": "Re-run the adopted original report RGX-002 cases plus boundary placements for lookaround suspension through public checked APIs on an authorized pinned candidate and public release pin, comparing resumed results with synchronous/direct reference and budget counts.",
+      "owning_task_leaves": [
+        "SD-G2.1",
+        "SD-G2.3"
+      ],
+      "repair_claim": {
+        "public_on_github": false,
+        "status": "REPORTED_FIXED_UNPUBLISHED",
+        "summary": "Upstream EVD-REPORTS at local commit 439b37f8 marks RGX-002 fixed with regression tests in rgx-core/tests/outside_reports.rs (sha256 c75fae5c76f37ba32ca10927b74d252854bf87c8dc29f4eabac8cfcf8cc11b7f); unpublished on GitHub main.",
+        "upstream_commits": [
+          "cf12bb371e76b722fac9dc3a6f486ab43ccb6552"
+        ]
+      },
+      "report_dir": "upstream-reports/rgx/bug-reports/rgx/RGX-EVD-002-suspension-lost-in-lookaround",
+      "severity": "High",
+      "symptom_provenance": "Original report files (RGX-EVD-002-suspension-lost-in-lookaround/REPORT.md, repro.rs, actual.log; actual.log sha256 dfa9e9aca3fdbcd5765933485e43d60a590190fdb472e0e0a62aea18c83ab3dc) and upstream EVD-REPORTS.md acknowledgement.",
+      "title": "Pending callback inside a lookaround is dropped",
+      "tracking": {
+        "public_on_github": false,
+        "refs": [
+          "EVD-REPORTS.1",
+          "PCRE2-1047-SYNTAX.76"
+        ],
+        "source_commit": "439b37f8a2bf2a65554d6837b191329660f0c366",
+        "source_files_sha256": {
+          "docs/tasks/EVD-REPORTS.md": "e11ac74f3c39fadb29d86ff73356439c83a8a889dd1e3adceb5b3c482bf85c57"
+        },
+        "state": "TRACKED"
+      },
+      "upstream_report_id": "RGX-EVD-002",
+      "workaround_policy": "Placement-gated compile-time rejection of unqualified callback/suspension placements; no workaround may weaken full-input context or status fidelity."
+    },
+    {
+      "applicable_profiles": [
+        "EFFECT-RGX"
+      ],
+      "baseline_public_commit": "5f12a38132a50ec9a78350139759fffb1c46a11d",
+      "candidate_artifact_id": "rgx-local-candidate-439b37",
+      "closure_rule": "Original report RGX-003 cases plus profile-wide regression vectors pass downstream on a public reproducible pin for each consumed placement.",
+      "containment_required": false,
+      "downstream": {
+        "digest": null,
+        "evidence": [],
+        "evidence_level": "NOT_RUN",
+        "status": "NOT_RUN",
+        "test_ids": []
+      },
+      "filing_status": "EXISTING_ADOPTED",
+      "gate_rule": "005/006 apply to affected pure and effect profiles wherever resource/limit/completion exposed; effect/continuation items apply only to placements actually consumed (ROADMAP V18-P-02 gate rule).",
+      "id": "RGX-003",
+      "kind": "bug",
+      "maintainer_status": "ACKNOWLEDGED",
+      "oracle_plan": "Re-run the adopted original report RGX-003 cases plus boundary placements for subroutine continuation through public checked APIs on an authorized pinned candidate and public release pin, comparing resumed results with synchronous/direct reference and budget counts.",
+      "owning_task_leaves": [
+        "SD-G2.1",
+        "SD-G2.3"
+      ],
+      "repair_claim": {
+        "public_on_github": false,
+        "status": "REPORTED_FIXED_UNPUBLISHED",
+        "summary": "Upstream EVD-REPORTS at local commit 439b37f8 marks RGX-003 fixed with regression tests in rgx-core/tests/outside_reports.rs (sha256 c75fae5c76f37ba32ca10927b74d252854bf87c8dc29f4eabac8cfcf8cc11b7f); unpublished on GitHub main.",
+        "upstream_commits": [
+          "cf12bb371e76b722fac9dc3a6f486ab43ccb6552"
+        ]
+      },
+      "report_dir": "upstream-reports/rgx/bug-reports/rgx/RGX-EVD-003-resume-inside-subroutine",
+      "severity": "High",
+      "symptom_provenance": "Original report files (RGX-EVD-003-resume-inside-subroutine/REPORT.md, repro.rs, actual.log; actual.log sha256 9a07352a05f51669660f6a53411539b3c7268c40661a5bb83fc92f6f58c6ce74) and upstream EVD-REPORTS.md acknowledgement.",
+      "title": "Resume inside a subroutine loses the match",
+      "tracking": {
+        "public_on_github": false,
+        "refs": [
+          "EVD-REPORTS.1"
+        ],
+        "source_commit": "439b37f8a2bf2a65554d6837b191329660f0c366",
+        "source_files_sha256": {
+          "docs/tasks/EVD-REPORTS.md": "e11ac74f3c39fadb29d86ff73356439c83a8a889dd1e3adceb5b3c482bf85c57"
+        },
+        "state": "TRACKED"
+      },
+      "upstream_report_id": "RGX-EVD-003",
+      "workaround_policy": "Placement-gated compile-time rejection of unqualified callback/suspension placements; no workaround may weaken full-input context or status fidelity."
+    },
+    {
+      "applicable_profiles": [
+        "EFFECT-RGX"
+      ],
+      "baseline_public_commit": "5f12a38132a50ec9a78350139759fffb1c46a11d",
+      "candidate_artifact_id": "rgx-local-candidate-439b37",
+      "closure_rule": "Original foreign-continuation cases plus adapter-level session/branch/context mismatch vectors pass on a public reproducible pin; adapter keeps its own identity guard per V18-SD-02.",
+      "containment_required": false,
+      "downstream": {
+        "digest": null,
+        "evidence": [],
+        "evidence_level": "NOT_RUN",
+        "status": "NOT_RUN",
+        "test_ids": []
+      },
+      "filing_status": "EXISTING_ADOPTED",
+      "gate_rule": "005/006 apply to affected pure and effect profiles wherever resource/limit/completion exposed; effect/continuation items apply only to placements actually consumed (ROADMAP V18-P-02 gate rule).",
+      "id": "RGX-004",
+      "kind": "bug",
+      "maintainer_status": "ACKNOWLEDGED",
+      "oracle_plan": "Cross-pattern continuation resume: assert try_resume returns the continuation back (and legacy resume refuses per contract) on a different Regex instance (including separately compiled same-source pattern), while a clone sharing the compiled pattern remains valid; EVIDARA also tests its own session/branch/context binding.",
+      "owning_task_leaves": [
+        "SD-G2.3"
+      ],
+      "repair_claim": {
+        "public_on_github": false,
+        "status": "REPORTED_FIXED_UNPUBLISHED",
+        "summary": "Upstream EVD-REPORTS at local commit 439b37f8 marks RGX-004 fixed with regression tests in rgx-core/tests/outside_reports.rs (sha256 c75fae5c76f37ba32ca10927b74d252854bf87c8dc29f4eabac8cfcf8cc11b7f); unpublished on GitHub main.",
+        "upstream_commits": [
+          "b7a07189f905969094dfa28d355ba1006a9d5eed"
+        ]
+      },
+      "report_dir": "upstream-reports/rgx/bug-reports/rgx/RGX-EVD-004-foreign-continuation-accepted",
+      "severity": "High",
+      "symptom_provenance": "Original report files (RGX-EVD-004-foreign-continuation-accepted/REPORT.md, repro.rs, actual.log; actual.log sha256 7dade89d97e175d65fd751feee38e3d6b7d673e4c606007a52b0c54f5354f9f8) and upstream EVD-REPORTS.md acknowledgement.",
+      "title": "Continuation can be resumed on a different compiled pattern",
+      "tracking": {
+        "public_on_github": false,
+        "refs": [
+          "EVD-REPORTS.2"
+        ],
+        "source_commit": "439b37f8a2bf2a65554d6837b191329660f0c366",
+        "source_files_sha256": {
+          "docs/tasks/EVD-REPORTS.md": "e11ac74f3c39fadb29d86ff73356439c83a8a889dd1e3adceb5b3c482bf85c57"
+        },
+        "state": "TRACKED"
+      },
+      "upstream_report_id": "RGX-EVD-004",
+      "workaround_policy": "EVIDARA adapter must bind continuation handles to session/branch/context/policy digests independently of engine fix; stale or foreign handles rejected."
+    },
+    {
+      "applicable_profiles": [
+        "PURE-RGX",
+        "EFFECT-RGX"
+      ],
+      "baseline_public_commit": "5f12a38132a50ec9a78350139759fffb1c46a11d",
+      "candidate_artifact_id": "rgx-local-candidate-439b37",
+      "closure_rule": "Recursion termination and depth-limit status verified independently in subprocess-isolated debug and release runs on all advertised target configurations of a public pin.",
+      "containment_required": true,
+      "downstream": {
+        "digest": null,
+        "evidence": [],
+        "evidence_level": "NOT_RUN",
+        "status": "NOT_RUN",
+        "test_ids": []
+      },
+      "filing_status": "EXISTING_ADOPTED",
+      "gate_rule": "005/006 apply to affected pure and effect profiles wherever resource/limit/completion exposed; effect/continuation items apply only to placements actually consumed (ROADMAP V18-P-02 gate rule).",
+      "id": "RGX-005",
+      "kind": "bug",
+      "maintainer_status": "ACKNOWLEDGED",
+      "oracle_plan": "Subprocess-isolated, thread-stack-bounded recursion tests (2 MB thread depth 50..3000 plus release/build-specific boundary depths) with memory/CPU watchdogs, asserting graceful bounded termination or SearchError limit status with no process abort in debug and release.",
+      "owning_task_leaves": [
+        "SD-G1.6",
+        "SD-G2.5"
+      ],
+      "repair_claim": {
+        "public_on_github": false,
+        "status": "REPORTED_FIXED_UNPUBLISHED",
+        "summary": "Upstream EVD-REPORTS at local commit 439b37f8 marks RGX-005 fixed with regression tests in rgx-core/tests/outside_reports.rs (sha256 c75fae5c76f37ba32ca10927b74d252854bf87c8dc29f4eabac8cfcf8cc11b7f); unpublished on GitHub main.",
+        "upstream_commits": [
+          "cf12bb371e76b722fac9dc3a6f486ab43ccb6552"
+        ]
+      },
+      "report_dir": "upstream-reports/rgx/bug-reports/rgx/RGX-EVD-005-recursion-aborts-process",
+      "severity": "Critical",
+      "symptom_provenance": "Original report files (RGX-EVD-005-recursion-aborts-process/REPORT.md, repro.rs, actual.log; actual.log sha256 348f9d426f22267cf963d1b4d110e8cb2355e9269daddd19fcc763febf25cf7f) and upstream EVD-REPORTS.md acknowledgement.",
+      "title": "Deep recursion aborts the process under default settings",
+      "tracking": {
+        "public_on_github": false,
+        "refs": [
+          "EVD-REPORTS.1",
+          "PCRE2-1047-SYNTAX.49"
+        ],
+        "source_commit": "439b37f8a2bf2a65554d6837b191329660f0c366",
+        "source_files_sha256": {
+          "docs/tasks/EVD-REPORTS.md": "e11ac74f3c39fadb29d86ff73356439c83a8a889dd1e3adceb5b3c482bf85c57"
+        },
+        "state": "TRACKED"
+      },
+      "upstream_report_id": "RGX-EVD-005",
+      "workaround_policy": "Exclude deep-unbounded recursion patterns or cap admitted nesting conservatively below verified safe bound per profile until release-mode termination is proven."
+    },
+    {
+      "applicable_profiles": [
+        "PURE-RGX",
+        "EFFECT-RGX",
+        "PARTIAL-PRODUCER"
+      ],
+      "baseline_public_commit": "5f12a38132a50ec9a78350139759fffb1c46a11d",
+      "candidate_artifact_id": "rgx-local-candidate-439b37",
+      "closure_rule": "All used RGX operations pass independent LIMIT-STATUS fixtures on a reproducible public pinned artifact across target/feature/debug/release matrix, with no limit coerced to no-match or later-match.",
+      "containment_required": false,
+      "downstream": {
+        "digest": null,
+        "evidence": [],
+        "evidence_level": "NOT_RUN",
+        "status": "NOT_RUN",
+        "test_ids": []
+      },
+      "filing_status": "EXISTING_ADOPTED",
+      "gate_rule": "005/006 apply to affected pure and effect profiles wherever resource/limit/completion exposed; effect/continuation items apply only to placements actually consumed (ROADMAP V18-P-02 gate rule).",
+      "id": "RGX-006",
+      "kind": "bug",
+      "maintainer_status": "ACKNOWLEDGED",
+      "oracle_plan": "Independent intended span/order/capture and collection oracle for every used RGX operation at internal and caller limits, comparing checked try_* result/SearchError against finite reference in debug and release. Legacy non-try APIs never qualify LIMIT-STATUS.",
+      "owning_task_leaves": [
+        "SD-G1.6",
+        "SD-G2.2"
+      ],
+      "repair_claim": {
+        "public_on_github": false,
+        "status": "REPORTED_FIXED_UNPUBLISHED",
+        "summary": "Upstream EFFECT-CONTRACT (local commit) reports 006 answered by new checked try_* searches returning SearchError with SearchLimit variants, ending the attempt on limit instead of scanning on. Decision 0018 explicitly keeps legacy non-try searches' documented limit-scanning answers; try_* methods are candidate-only and unverified by EVIDARA.",
+        "upstream_commits": [
+          "306824a10b017b6264de3b6a5b91e7fa88fbf4c1",
+          "ce9400ac9010e0a83d7e834beae751959272d9eb",
+          "679c443bd7fbb663865e025d25ca5fcdd1a1b0a1"
+        ]
+      },
+      "report_dir": "upstream-reports/rgx/bug-reports/rgx/RGX-EVD-006-limit-changes-result-silently",
+      "severity": "High",
+      "symptom_provenance": "Original report files (RGX-EVD-006-limit-changes-result-silently/REPORT.md, repro.rs, actual.log; actual.log sha256 5981755be7a4193989f28cf8eeed473abb74ea9c825ec94b6b292e8b3846d0e1) and upstream EVD-REPORTS.md acknowledgement.",
+      "title": "Safety limit silently changes which match is returned",
+      "tracking": {
+        "public_on_github": false,
+        "refs": [
+          "EFFECT-CONTRACT",
+          "EFFECT-CONTRACT.3",
+          "EFFECT-CONTRACT.4",
+          "PCRE2-1047-SYNTAX.120"
+        ],
+        "source_commit": "439b37f8a2bf2a65554d6837b191329660f0c366",
+        "source_files_sha256": {
+          "docs/tasks/EFFECT-CONTRACT.md": "8d562d3463703cef1f672d1d32256d72530ff2f5b198adf9cc9c0f86c353e7a5",
+          "docs/tasks/EVD-REPORTS.md": "e11ac74f3c39fadb29d86ff73356439c83a8a889dd1e3adceb5b3c482bf85c57"
+        },
+        "state": "TRACKED"
+      },
+      "upstream_report_id": "RGX-EVD-006",
+      "workaround_policy": "Adapter must use checked try_* APIs only for limit-bearing scopes; no unverified host fault flag substitutes for unseen native limits; if an operation lacks checked status, mark unsupported/blocked."
+    },
+    {
+      "applicable_profiles": [
+        "EFFECT-RGX"
+      ],
+      "baseline_public_commit": "5f12a38132a50ec9a78350139759fffb1c46a11d",
+      "candidate_artifact_id": "rgx-local-candidate-439b37",
+      "closure_rule": "Original report RGX-007 cases plus profile-wide regression vectors pass downstream on a public reproducible pin for each consumed placement.",
+      "containment_required": false,
+      "downstream": {
+        "digest": null,
+        "evidence": [],
+        "evidence_level": "NOT_RUN",
+        "status": "NOT_RUN",
+        "test_ids": []
+      },
+      "filing_status": "EXISTING_ADOPTED",
+      "gate_rule": "005/006 apply to affected pure and effect profiles wherever resource/limit/completion exposed; effect/continuation items apply only to placements actually consumed (ROADMAP V18-P-02 gate rule).",
+      "id": "RGX-007",
+      "kind": "bug",
+      "maintainer_status": "ACKNOWLEDGED",
+      "oracle_plan": "Re-run the adopted original report RGX-007 cases plus boundary placements for callback registration inside quantified group through public checked APIs on an authorized pinned candidate and public release pin, comparing resumed results with synchronous/direct reference and budget counts.",
+      "owning_task_leaves": [
+        "SD-G2.1",
+        "SD-G2.3"
+      ],
+      "repair_claim": {
+        "public_on_github": false,
+        "status": "REPORTED_FIXED_UNPUBLISHED",
+        "summary": "Upstream EVD-REPORTS at local commit 439b37f8 marks RGX-007 fixed with regression tests in rgx-core/tests/outside_reports.rs (sha256 c75fae5c76f37ba32ca10927b74d252854bf87c8dc29f4eabac8cfcf8cc11b7f); unpublished on GitHub main.",
+        "upstream_commits": [
+          "cf12bb371e76b722fac9dc3a6f486ab43ccb6552"
+        ]
+      },
+      "report_dir": "upstream-reports/rgx/bug-reports/rgx/RGX-EVD-007-callback-in-quantifier-unregistrable",
+      "severity": "High",
+      "symptom_provenance": "Original report files (RGX-EVD-007-callback-in-quantifier-unregistrable/REPORT.md, repro.rs, actual.log; actual.log sha256 d0ed9edc338b0e1abde7ef523b036d461cb1fce81529e19fae81b40c425bd73a) and upstream EVD-REPORTS.md acknowledgement.",
+      "title": "Callback only inside a quantified group cannot be registered",
+      "tracking": {
+        "public_on_github": false,
+        "refs": [
+          "EVD-REPORTS.1"
+        ],
+        "source_commit": "439b37f8a2bf2a65554d6837b191329660f0c366",
+        "source_files_sha256": {
+          "docs/tasks/EVD-REPORTS.md": "e11ac74f3c39fadb29d86ff73356439c83a8a889dd1e3adceb5b3c482bf85c57"
+        },
+        "state": "TRACKED"
+      },
+      "upstream_report_id": "RGX-EVD-007",
+      "workaround_policy": "Placement-gated compile-time rejection of unqualified callback/suspension placements; no workaround may weaken full-input context or status fidelity."
+    },
+    {
+      "applicable_profiles": [
+        "EFFECT-RGX"
+      ],
+      "baseline_public_commit": "5f12a38132a50ec9a78350139759fffb1c46a11d",
+      "candidate_artifact_id": "rgx-local-candidate-439b37",
+      "closure_rule": "All selected effect placements pass fault-vs-rejection and branch isolation vectors on a public reproducible pin in debug and release; unqualified placements compile-rejected.",
+      "containment_required": false,
+      "downstream": {
+        "digest": null,
+        "evidence": [],
+        "evidence_level": "NOT_RUN",
+        "status": "NOT_RUN",
+        "test_ids": []
+      },
+      "filing_status": "EXISTING_ADOPTED",
+      "gate_rule": "005/006 apply to affected pure and effect profiles wherever resource/limit/completion exposed; effect/continuation items apply only to placements actually consumed (ROADMAP V18-P-02 gate rule).",
+      "id": "RGX-008",
+      "kind": "bug",
+      "maintainer_status": "ACKNOWLEDGED",
+      "oracle_plan": "Inject callback Error/Failure/Suspend/Stale replies across plain branches, negative lookaround, quantified groups, lookbehind and subroutine placements; compare checked try_* outcome with synchronous direct reference, asserting fault stays fault.",
+      "owning_task_leaves": [
+        "SD-G2.1",
+        "SD-G2.2"
+      ],
+      "repair_claim": {
+        "public_on_github": false,
+        "status": "REPORTED_FIXED_UNPUBLISHED",
+        "summary": "Upstream EFFECT-CONTRACT.3.1 and decision 0018 report callback Error now ends present searches without false match and checked searches return SearchError::CodeBlock. EVIDARA requires checked try_* semantics so host fault never becomes branch rejection or absence; candidate unverified.",
+        "upstream_commits": [
+          "306824a10b017b6264de3b6a5b91e7fa88fbf4c1",
+          "ce9400ac9010e0a83d7e834beae751959272d9eb"
+        ]
+      },
+      "report_dir": "upstream-reports/rgx/bug-reports/rgx/RGX-EVD-008-callback-error-becomes-match",
+      "severity": "High",
+      "symptom_provenance": "Original report files (RGX-EVD-008-callback-error-becomes-match/REPORT.md, repro.rs, actual.log; actual.log sha256 7e1bfceae5b0c93debc4204463e26bf56d0d0f6318cdead9f237463f4a3f08bf) and upstream EVD-REPORTS.md acknowledgement.",
+      "title": "Callback Error inside negative lookahead becomes a match",
+      "tracking": {
+        "public_on_github": false,
+        "refs": [
+          "EFFECT-CONTRACT",
+          "EFFECT-CONTRACT.3.1"
+        ],
+        "source_commit": "439b37f8a2bf2a65554d6837b191329660f0c366",
+        "source_files_sha256": {
+          "docs/tasks/EFFECT-CONTRACT.md": "8d562d3463703cef1f672d1d32256d72530ff2f5b198adf9cc9c0f86c353e7a5",
+          "docs/tasks/EVD-REPORTS.md": "e11ac74f3c39fadb29d86ff73356439c83a8a889dd1e3adceb5b3c482bf85c57"
+        },
+        "state": "TRACKED"
+      },
+      "upstream_report_id": "RGX-EVD-008",
+      "workaround_policy": "Only statically bounded pure validators or explicit checked provider mediation until placement qualified; unqualified placements disabled, never mapped to semantic rejection."
+    },
+    {
+      "applicable_profiles": [
+        "EFFECT-RGX"
+      ],
+      "baseline_public_commit": "5f12a38132a50ec9a78350139759fffb1c46a11d",
+      "candidate_artifact_id": "rgx-local-candidate-439b37",
+      "closure_rule": "Original report RGX-009 cases plus profile-wide regression vectors pass downstream on a public reproducible pin for each consumed placement.",
+      "containment_required": false,
+      "downstream": {
+        "digest": null,
+        "evidence": [],
+        "evidence_level": "NOT_RUN",
+        "status": "NOT_RUN",
+        "test_ids": []
+      },
+      "filing_status": "EXISTING_ADOPTED",
+      "gate_rule": "005/006 apply to affected pure and effect profiles wherever resource/limit/completion exposed; effect/continuation items apply only to placements actually consumed (ROADMAP V18-P-02 gate rule).",
+      "id": "RGX-009",
+      "kind": "bug",
+      "maintainer_status": "ACKNOWLEDGED",
+      "oracle_plan": "Re-run the adopted original report RGX-009 cases plus boundary placements for cumulative budget across resume through public checked APIs on an authorized pinned candidate and public release pin, comparing resumed results with synchronous/direct reference and budget counts.",
+      "owning_task_leaves": [
+        "SD-G2.3"
+      ],
+      "repair_claim": {
+        "public_on_github": false,
+        "status": "REPORTED_FIXED_UNPUBLISHED",
+        "summary": "Upstream EVD-REPORTS at local commit 439b37f8 marks RGX-009 fixed with regression tests in rgx-core/tests/outside_reports.rs (sha256 c75fae5c76f37ba32ca10927b74d252854bf87c8dc29f4eabac8cfcf8cc11b7f); unpublished on GitHub main.",
+        "upstream_commits": [
+          "cf12bb371e76b722fac9dc3a6f486ab43ccb6552"
+        ]
+      },
+      "report_dir": "upstream-reports/rgx/bug-reports/rgx/RGX-EVD-009-resume-resets-step-budget",
+      "severity": "Medium",
+      "symptom_provenance": "Original report files (RGX-EVD-009-resume-resets-step-budget/REPORT.md, repro.rs, actual.log; actual.log sha256 64cf4bd2dab371914630f62070368bb421dca57cc0577ea261c6a6e2a916b950) and upstream EVD-REPORTS.md acknowledgement.",
+      "title": "Each resume restarts a fresh step budget",
+      "tracking": {
+        "public_on_github": false,
+        "refs": [
+          "EVD-REPORTS.1"
+        ],
+        "source_commit": "439b37f8a2bf2a65554d6837b191329660f0c366",
+        "source_files_sha256": {
+          "docs/tasks/EVD-REPORTS.md": "e11ac74f3c39fadb29d86ff73356439c83a8a889dd1e3adceb5b3c482bf85c57"
+        },
+        "state": "TRACKED"
+      },
+      "upstream_report_id": "RGX-EVD-009",
+      "workaround_policy": "Placement-gated compile-time rejection of unqualified callback/suspension placements; no workaround may weaken full-input context or status fidelity."
+    },
+    {
+      "applicable_profiles": [
+        "PURE-RGX",
+        "EFFECT-RGX"
+      ],
+      "baseline_public_commit": "5f12a38132a50ec9a78350139759fffb1c46a11d",
+      "candidate_artifact_id": "rgx-local-candidate-439b37",
+      "closure_rule": "Recursion termination and depth-limit status verified independently in subprocess-isolated debug and release runs on all advertised target configurations of a public pin.",
+      "containment_required": false,
+      "downstream": {
+        "digest": null,
+        "evidence": [],
+        "evidence_level": "NOT_RUN",
+        "status": "NOT_RUN",
+        "test_ids": []
+      },
+      "filing_status": "EXISTING_ADOPTED",
+      "gate_rule": "005/006 apply to affected pure and effect profiles wherever resource/limit/completion exposed; effect/continuation items apply only to placements actually consumed (ROADMAP V18-P-02 gate rule).",
+      "id": "RGX-010",
+      "kind": "bug",
+      "maintainer_status": "ACKNOWLEDGED",
+      "oracle_plan": "Subprocess-isolated, thread-stack-bounded recursion tests (2 MB thread depth 50..3000 plus release/build-specific boundary depths) with memory/CPU watchdogs, asserting graceful bounded termination or SearchError limit status with no process abort in debug and release.",
+      "owning_task_leaves": [
+        "SD-G1.6",
+        "SD-G2.5"
+      ],
+      "repair_claim": {
+        "public_on_github": false,
+        "status": "REPORTED_FIXED_UNPUBLISHED",
+        "summary": "Upstream EVD-REPORTS at local commit 439b37f8 marks RGX-010 fixed with regression tests in rgx-core/tests/outside_reports.rs (sha256 c75fae5c76f37ba32ca10927b74d252854bf87c8dc29f4eabac8cfcf8cc11b7f); unpublished on GitHub main.",
+        "upstream_commits": [
+          "2a73dd4b9938ff7b827a28029cb9ad7fa64a42a1"
+        ]
+      },
+      "report_dir": "upstream-reports/rgx/bug-reports/rgx/RGX-EVD-010-returned-suspend-ignored",
+      "severity": "Medium",
+      "symptom_provenance": "Original report files (RGX-EVD-010-returned-suspend-ignored/REPORT.md, repro.rs, actual.log; actual.log sha256 ab1c473b8fcc3e33bdf3e7e94019ffafda702aafad0bb784e11e11a6ebda9af5) and upstream EVD-REPORTS.md acknowledgement.",
+      "title": "Registered callback returning Suspend does not suspend",
+      "tracking": {
+        "public_on_github": false,
+        "refs": [
+          "EVD-REPORTS.3"
+        ],
+        "source_commit": "439b37f8a2bf2a65554d6837b191329660f0c366",
+        "source_files_sha256": {
+          "docs/tasks/EVD-REPORTS.md": "e11ac74f3c39fadb29d86ff73356439c83a8a889dd1e3adceb5b3c482bf85c57"
+        },
+        "state": "TRACKED"
+      },
+      "upstream_report_id": "RGX-EVD-010",
+      "workaround_policy": "Exclude deep-unbounded recursion patterns or cap admitted nesting conservatively below verified safe bound per profile until release-mode termination is proven."
+    },
+    {
+      "applicable_profiles": [
+        "EFFECT-RGX"
+      ],
+      "baseline_public_commit": "5f12a38132a50ec9a78350139759fffb1c46a11d",
+      "candidate_artifact_id": "rgx-local-candidate-439b37",
+      "closure_rule": "All acceptance vectors in upstream/requests/RGX-REQ-START.md pass downstream on a reproducible public pin and preserve original artifact/locator identity.",
+      "containment_required": false,
+      "downstream": {
+        "digest": null,
+        "evidence": [],
+        "evidence_level": "NOT_RUN",
+        "status": "NOT_RUN",
+        "test_ids": []
+      },
+      "filing_status": "EXISTING_UPSTREAM_FEATURE_GAP_TRACKED",
+      "gate_rule": "Required only for arbitrary-position/multi-match suspendable profiles; pure non-suspending and whole-input start-at-zero profiles do not consume it (EVIDARA never slices/relabels input).",
+      "id": "RGX-REQ-START",
+      "kind": "feature-request",
+      "maintainer_status": "AGREED_GAP",
+      "oracle_plan": "Verify full-input .at(start)/Search start semantics, lookbehind/anchor/\\K/CRLF/empty-match context preservation across resume and after() iteration against independent reference on pinned candidate then public pin (see spec_path).",
+      "owning_task_leaves": [
+        "SD-G2.3"
+      ],
+      "repair_claim": {
+        "public_on_github": false,
+        "status": "REPORTED_IMPLEMENTED_UNPUBLISHED",
+        "summary": "Upstream EVD-REPORTS.4 (decision 0019) adds Search::find_suspendable under search start/options, Search::after(found), Search::find_async, Search::find_all_async and Regex::find_all_async. Exact signatures absent at public 5f12a381 (git grep rc=1); candidate unpublished.",
+        "upstream_commits": [
+          "914a2a6da4bba4cad27c3dc4b805ca14bb1cc921",
+          "69c23fa37573845a986099c9f116a72d20765f9e",
+          "e7aa1b69412708306745e0a70643d3389f70e19d"
+        ]
+      },
+      "severity": null,
+      "spec_path": "upstream/requests/RGX-REQ-START.md",
+      "symptom_provenance": "Roadmap V18-P-02 reported reviewer/maintainer agreement that arbitrary-position suspendable matching with full context was an agreed gap; local commit EVD-REPORTS.4 tracks it.",
+      "title": "Offset-aware suspendable matching over original full input/context",
+      "tracking": {
+        "public_on_github": false,
+        "refs": [
+          "EVD-REPORTS.4",
+          "EVD-REPORTS.4.1",
+          "EVD-REPORTS.4.2",
+          "EVD-REPORTS.4.3"
+        ],
+        "source_commit": "439b37f8a2bf2a65554d6837b191329660f0c366",
+        "source_files_sha256": {
+          "docs/decisions/0019-a-suspendable-search-takes-a-searchs-options.md": "371b4db878f462607afa677de7c5a9137cc04e92d35af76233d0b63b06b0bb68",
+          "docs/tasks/EVD-REPORTS.md": "e11ac74f3c39fadb29d86ff73356439c83a8a889dd1e3adceb5b3c482bf85c57"
+        },
+        "state": "TRACKED"
+      },
+      "upstream_report_id": null,
+      "workaround_policy": "Never slice arbitrary substrings or relabel offsets as original context; until qualified, disable arbitrary-position suspended profile and use qualified non-suspended/batch paths."
+    },
+    {
+      "applicable_profiles": [
+        "COMPLETE-PRODUCER"
+      ],
+      "baseline_public_commit": "5f12a38132a50ec9a78350139759fffb1c46a11d",
+      "candidate_artifact_id": null,
+      "closure_rule": "Either upstream F05 is delivered on a public pin and passes independent exhaustive closure tests, or a specific finite domain-complete provider's closure is independently proved and accepted for that named profile; otherwise COMPLETE-PRODUCER stays BLOCKED.",
+      "containment_required": false,
+      "downstream": {
+        "digest": null,
+        "evidence": [],
+        "evidence_level": "NOT_RUN",
+        "status": "NOT_RUN",
+        "test_ids": []
+      },
+      "filing_status": "NOT_FILED_BY_EVIDARA",
+      "gate_rule": "Mandatory only for COMPLETE-PRODUCER / exhaustive-alternative claims; never required for pure non-enumerating PURE-RGX, PARTIAL-PRODUCER interop or SpecForge S1.",
+      "id": "F05",
+      "kind": "capability-requirement",
+      "maintainer_status": "FEATURE_REQUIREMENT",
+      "mandatory_for_profiles": [
+        "COMPLETE-PRODUCER"
+      ],
+      "oracle_plan": "Independent finite exhaustive domain oracle comparing exact alternative set, stable equivalence identity, ordering, truncation/completeness markers and branch-local effect accounting over small enumerated universes (see spec_path).",
+      "owning_task_leaves": [
+        "SD-G4.1",
+        "SD-G0.6"
+      ],
+      "repair_claim": {
+        "public_on_github": false,
+        "status": "UNVERIFIED_OPEN",
+        "summary": "No F05 capability implementation or finite-exhaustive closure proof verified. find_all_async / Search::after enumerate match positions, not competing derivation closures; PGEN ordered choice is non-exhaustive.",
+        "upstream_commits": []
+      },
+      "severity": null,
+      "spec_path": "upstream/requests/F05.md",
+      "symptom_provenance": "Portfolio requirement F05 / V15-SD-R03; case-sensitive grep for F05 at candidate 439b37 across docs and ROADMAP.md returned rc=1 (0 matches); lower-case f05 hits were hex substrings inside message IDs.",
+      "title": "Finite-budget exhaustive enumeration of distinct alternatives with completeness marker",
+      "tracking": {
+        "public_on_github": false,
+        "refs": [],
+        "source_commit": null,
+        "source_files_sha256": {},
+        "state": "UNTRACKED_OR_NOT_IDENTIFIED"
+      },
+      "upstream_report_id": null,
+      "workaround_policy": "Construct explicit finite candidate sets in hand-authored domain generators and label closure basis honestly; never use repeated find-first or PGEN ordered choice as a completeness proof."
+    },
+    {
+      "applicable_profiles": [
+        "PURE-RGX",
+        "EFFECT-RGX"
+      ],
+      "baseline_public_commit": "5f12a38132a50ec9a78350139759fffb1c46a11d",
+      "candidate_artifact_id": "rgx-local-candidate-439b37",
+      "closure_rule": "A public reproducible RGX commit resolves subs/pgen to a licence-consistent PGEN commit and passes release SBOM/license checks; historical d9d41c28 metadata remains recorded for audit.",
+      "containment_required": false,
+      "downstream": {
+        "digest": null,
+        "evidence": [],
+        "evidence_level": "NOT_RUN",
+        "status": "NOT_RUN",
+        "test_ids": []
+      },
+      "filing_status": "NOT_FILED_UPSTREAM_CANDIDATE_ALREADY_ALIGNS",
+      "gate_rule": "Release rights/packaging gate for any artifact distributing or linking default PGEN-backed RGX from public pins; neutral non-RGX core unaffected.",
+      "id": "PGEN-GITLINK-LIC",
+      "kind": "packaging-metadata",
+      "maintainer_status": "MEASURED_DOWNSTREAM",
+      "oracle_plan": "Run read-only scripts/reproduce_pgen_gitlink_license.py against the public candidate/release commit expecting consistent (exit 0), plus full SBOM/licence closure in SD-G5.2.",
+      "owning_task_leaves": [
+        "SD-G0.2",
+        "SD-G5.2"
+      ],
+      "repair_claim": {
+        "public_on_github": false,
+        "status": "REPORTED_FIXED_UNPUBLISHED",
+        "summary": "Candidate local commit 439b37f8 has subs/pgen gitlink 69e39420 (Apache-2.0 manifest consistent with LICENSE); public GitHub main remains 5f12a381 with d9d41c28. Closure depends on public publication of a gitlink-aligned RGX pin.",
+        "upstream_commits": [
+          "bb99d6aefedd9dd3b7007ba273639feaf40004d0"
+        ]
+      },
+      "repro_script": "scripts/reproduce_pgen_gitlink_license.py",
+      "severity": null,
+      "spec_path": "upstream/requests/PGEN-GITLINK-LIC.md",
+      "symptom_provenance": "Direct EVIDARA measurement via git show on 5f12 gitlink d9d41c28 rust/Cargo.toml (license MIT) and LICENSE (Apache-2.0, sha256 c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4).",
+      "title": "Public RGX gitlink PGEN d9d41c28 declares MIT manifest against Apache-2.0 LICENSE",
+      "tracking": {
+        "public_on_github": false,
+        "refs": [
+          "PCRE2-1047-SYNTAX.9.30",
+          "bb99d6aefedd9dd3b7007ba273639feaf40004d0"
+        ],
+        "source_commit": "439b37f8a2bf2a65554d6837b191329660f0c366",
+        "source_files_sha256": {},
+        "state": "TRACKED"
+      },
+      "upstream_report_id": null,
+      "workaround_policy": "Do not vendor or publish redistributed PGEN artifacts from mismatched gitlink metadata; use only internal local experiments or public pins with resolved licence metadata."
+    }
+  ],
+  "notification_channel": {
+    "channel_blocker_owner": "maintainer (supply a fresh REASONBRAID onboarding link for cross-project peer messaging, or confirm public push/cadence timing; GitHub Issues is otherwise the documented fallback, currently empty)",
+    "no_message_sent_rationale": "The three pending tracking questions in roadmap V18-P-02 (004 tracking, 010 tracking, offset request tracking) were resolved by direct inspection of immutable upstream commit objects (EVD-REPORTS.2, EVD-REPORTS.3, EVD-REPORTS.4). PGEN gitlink licence alignment is also already done in candidate commits. Sending requests for those now would duplicate completed upstream work. Public release-pin timing and F05 scoping are surfaced to the maintainer in durable findings.",
+    "reasonbraid": {
+      "cli_present": true,
+      "github_issue_created": false,
+      "local_evidara_enrollment": false,
+      "message_id": null,
+      "message_sent": false,
+      "onboarding_action_taken": "none — initial prompt section 26 requires a fresh maintainer-supplied onboarding link and forbids reusing an old instance's tenant link.",
+      "reachable_instance_observation": "rb instance list (read-only, rc=0) reported one local instance with 2 connected peers named bedrock-a and bedrock-ttys018; no EVIDARA or RGX peer listed. No private role IDs or onboarding URLs persisted."
+    }
+  },
+  "project": "EVIDARA",
+  "schema_version": 1,
+  "source_pins_file": "upstream/pins.json",
+  "tracker_surface": {
+    "github_issues_observed_all_states": [],
+    "github_issues_repo": "rdje/rgx",
+    "github_query_method": "gh issue list --repo rdje/rgx --state all --limit 30 --json number,title,state,labels (read-only, rc=0, returned [])",
+    "in_repo_tracking_publication_status": "UNPUBLISHED local commit object: 318 local-only commits over public 5f12a381 measured on 2026-12-25; git cat-file -e confirmed docs/tasks/EVD-REPORTS.md and docs/tasks/EFFECT-CONTRACT.md absent at public 5f12a381 (rc=128).",
+    "in_repo_tracking_source_commit": "439b37f8a2bf2a65554d6837b191329660f0c366",
+    "public_branch_main_at_observation": "5f12a38132a50ec9a78350139759fffb1c46a11d",
+    "publication_policy_note": "docs/tasks/RGX-PUBLICATION.md at candidate records a maintainer-controlled 500-commit push cadence (currently 318 local-only commits since public tip). Do not expect or demand off-cadence push without maintainer decision."
+  }
+}

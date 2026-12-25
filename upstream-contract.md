@@ -59,9 +59,7 @@ HEADs is a public reproducible release pin.
    PGEN public `69e39420` aligns the manifest to `Apache-2.0` (verified by reading both
    `rust/Cargo.toml` blobs and `git log d9d41c28..69e39420 -- rust/Cargo.toml`). This historical
    mismatch still travels with RGX's pinned submodule and blocks distribution/release claims
-   for an artifact shipping that exact PGEN metadata until upstream PGEN pin alignment or
-   explicit owner rights clarification. Scheduled in `SD-G0.3` (dependency ledger and upstream
-   follow-up without duplicate filing); release rights gate `SD-G5.2`.
+   for an artifact shipping that exact PGEN metadata until a **public** RGX pin carries an aligned PGEN gitlink or explicit owner rights clarification. (Follow-up in `SD-G0.3` found that unpublished local candidate commit `439b37f8a2bf2a65554d6837b191329660f0c366` already bumped `subs/pgen` to `69e39420` in commit `bb99d6aefedd9dd3b7007ba273639feaf40004d0`.) Tracked in `upstream/issues/ledger.json` (`PGEN-GITLINK-LIC`); release rights gate `SD-G5.2`.
 2. **SpecForge public pin carries no copyright licence and `publish = false` crates.** Exact
    `README.md` `License` text at `d43063d8` (content sha256
    `a780ee131aeef0a3b98ed757de20348c5db050820db9a63e00f6a80657ed813d`):
@@ -198,3 +196,50 @@ Any proposed upstream bump follows this sequence inside an owning task-tree leaf
 5. On maintainer delivery of a candidate fix, pin the exact candidate artifact and verify the
    original case plus regression/status/target matrix before promoting from `REPORTED_FIXED`
    to `CANDIDATE_VERIFIED` or `DOWNSTREAM_VERIFIED` (`V18-P-01`).
+
+### Candidate checked-search contract and tracking updates (`SD-G0.3`)
+
+Read-only inspection of immutable local commit object `439b37f8a2bf2a65554d6837b191329660f0c366`
+(318 local-only commits over public `5f12a381`; `docs/tasks/EVD-REPORTS.md` and
+`docs/tasks/EFFECT-CONTRACT.md` absent on public `5f12a381`, `git cat-file -e` `rc=128`) found
+that the roadmap's three open tracking questions are **already tracked and implemented on that
+unpublished candidate**, so EVIDARA sent no duplicate bug/feature filings:
+
+- The ten outside reports carry official upstream IDs `RGX-EVD-001`..`RGX-EVD-010` and are owned
+  by upstream tree `EVD-REPORTS` plus `EFFECT-CONTRACT` (content sha256s in
+  `upstream/issues/ledger.json`). Original extracted files were found in the local ignored
+  `tmp/inbox-bugreports/rgx-bug-reports` directory and adopted **byte-identically** (36 files)
+  at `upstream-reports/rgx/`.
+- 004 is `EVD-REPORTS.2` (commit `b7a07189f905969094dfa28d355ba1006a9d5eed`, `try_resume`,
+  decision 0016). 010 is `EVD-REPORTS.3` (commit `2a73dd4b9938ff7b827a28029cb9ad7fa64a42a1`).
+  The offset/all-match suspendable gap is `EVD-REPORTS.4` (decision 0019, commits `914a2a6…`,
+  `69c23fa…`, `e7aa1b6…`) adding `Search::find_suspendable` under search start/options,
+  `Search::after(found)`, `Search::find_async` and `find_all_async`. These exact signatures are
+  absent on public `5f12a381` (`git grep` for `pub fn try_resume` / `pub fn find_suspendable`
+  returned `rc=1`).
+- `SearchError` and `SearchLimit` live at `rgx-core/src/error.rs:44` and are re-exported from
+  `rgx-core/src/lib.rs:161` on candidate `439b37f8`. Decision 0018
+  (`docs/decisions/0018-checked-searches-report-how-a-search-ended.md`, content sha256
+  `ac0d822a9dc99c9837fa50ee1ccdd951b41f4ba390eca2860062903837ca94e5`) defines non-exhaustive
+  `SearchError` variants `CodeBlock { message, at }`, `Limit { limit, start }` (with `SearchLimit`
+  `Steps`, `BacktrackFrames`, `TrailEntries`, `RecursionDepth`), `RecursionLoop { at }` and
+  `Aborted { at }`.
+- **Critical adapter rule (`LIMIT-STATUS` / `EFFECT-STATUS`):** on candidate `439b37f8`, checked
+  `try_find`, `try_is_match`, `try_captures`, `try_find_iter`, `try_replace_all` and
+  `try_find_first_partial` return `Result<…, SearchError>` and stop at the first limit/error/
+  loop/abort. Legacy non-`try_*` searches **keep** their documented limit/recursion scanning
+  behavior (decision 0018 changed code-block `Error` on present searches to end the search with
+  no match, not to a returned error). EVIDARA's RGX adapter must therefore use and qualify the
+  checked APIs for any limit/error-sensitive claim and never treat legacy `None` as proof of
+  limit-free absence. Every downstream row in the ledger is `NOT_RUN` until EVIDARA runs its
+  own oracle tests.
+- **Publication cadence:** upstream `docs/tasks/RGX-PUBLICATION.md` records a maintainer-controlled
+  **500-commit push cadence** (currently 318 local-only commits since public tip). GitHub Issues
+  on `rdje/rgx` returned `[]` (`gh issue list --repo rdje/rgx --state all`, `rc=0`). Candidate
+  fixes and licence/gitlink alignment are experimental candidate evidence only; public release
+  profiles still require a public reproducible pin.
+
+Machine-checked ledger and generated human view: `upstream/issues/ledger.json` and
+`upstream/issues/LEDGER.md`, verified by `python3 scripts/check_issue_ledger.py check` (part of
+`scripts/run check`). Original bundle runner scripts are **not** run against shared sibling
+checkouts (see `upstream-reports/README.md` for containment rules).

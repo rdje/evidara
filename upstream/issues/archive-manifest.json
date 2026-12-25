@@ -1,0 +1,231 @@
+{
+  "adopted_at_repo_root": "upstream-reports/rgx",
+  "adopted_on": "2026-12-26",
+  "canonical_tree_sha256": "e1eafb0e8f982ce2803528d6b0c19ad402083106c9b17a0b357bf0102cda966b",
+  "file_count": 36,
+  "files": [
+    {
+      "bytes": 1405,
+      "executable": false,
+      "path": "ADDITIONAL-OBSERVATIONS.md",
+      "sha256": "5961279d20443cbccf12eb9d2949fa13b73c1c16aa50ebdb98f4abe79760a57d"
+    },
+    {
+      "bytes": 2924,
+      "executable": false,
+      "path": "README.md",
+      "sha256": "55334e9ddc7711c3a7829cd127034caf7de87371cd30f5cf261e13e45baa98df"
+    },
+    {
+      "bytes": 2156,
+      "executable": false,
+      "path": "bug-reports/rgx/RGX-EVD-001-resume-skips-opcodes/REPORT.md",
+      "sha256": "36e7c8731191815c327aabf9c22619e2a9637949972f3dca0754a8dcc29ef5c7"
+    },
+    {
+      "bytes": 888,
+      "executable": false,
+      "path": "bug-reports/rgx/RGX-EVD-001-resume-skips-opcodes/actual.log",
+      "sha256": "11f557f9eeb1c58801a64384a3954942cf167d2da45b742bcdabdd31e7621769"
+    },
+    {
+      "bytes": 1560,
+      "executable": false,
+      "path": "bug-reports/rgx/RGX-EVD-001-resume-skips-opcodes/repro.rs",
+      "sha256": "b566ba6352ee13ab0e7680e6b5f3de863f2a7661c40bacbf8799b2fc9fcaaa35"
+    },
+    {
+      "bytes": 1681,
+      "executable": false,
+      "path": "bug-reports/rgx/RGX-EVD-002-suspension-lost-in-lookaround/REPORT.md",
+      "sha256": "3f90dad17c01ade53398958cdf19a9820b1e56eb5ecd908b3007cb5988313864"
+    },
+    {
+      "bytes": 431,
+      "executable": false,
+      "path": "bug-reports/rgx/RGX-EVD-002-suspension-lost-in-lookaround/actual.log",
+      "sha256": "dfa9e9aca3fdbcd5765933485e43d60a590190fdb472e0e0a62aea18c83ab3dc"
+    },
+    {
+      "bytes": 873,
+      "executable": false,
+      "path": "bug-reports/rgx/RGX-EVD-002-suspension-lost-in-lookaround/repro.rs",
+      "sha256": "2560b4a69f74da10929c6db0432ad6363e5a81b9c3493684deaa5f604ac75c9c"
+    },
+    {
+      "bytes": 1485,
+      "executable": false,
+      "path": "bug-reports/rgx/RGX-EVD-003-resume-inside-subroutine/REPORT.md",
+      "sha256": "5412a981d4a4c635614cba5ab3cbcf0fc5728bf8c27a0bdc971e5016c43b3a6c"
+    },
+    {
+      "bytes": 353,
+      "executable": false,
+      "path": "bug-reports/rgx/RGX-EVD-003-resume-inside-subroutine/actual.log",
+      "sha256": "9a07352a05f51669660f6a53411539b3c7268c40661a5bb83fc92f6f58c6ce74"
+    },
+    {
+      "bytes": 1262,
+      "executable": false,
+      "path": "bug-reports/rgx/RGX-EVD-003-resume-inside-subroutine/repro.rs",
+      "sha256": "7cf7b33ec74eaa233509820876518d99ea69a77eecab2702629f935fb63be762"
+    },
+    {
+      "bytes": 1517,
+      "executable": false,
+      "path": "bug-reports/rgx/RGX-EVD-004-foreign-continuation-accepted/REPORT.md",
+      "sha256": "92d1d3d880cfc8f409cc083bc5cc99806014c9e720bc356005aae3a70d157196"
+    },
+    {
+      "bytes": 182,
+      "executable": false,
+      "path": "bug-reports/rgx/RGX-EVD-004-foreign-continuation-accepted/actual.log",
+      "sha256": "7dade89d97e175d65fd751feee38e3d6b7d673e4c606007a52b0c54f5354f9f8"
+    },
+    {
+      "bytes": 986,
+      "executable": false,
+      "path": "bug-reports/rgx/RGX-EVD-004-foreign-continuation-accepted/repro.rs",
+      "sha256": "41db9ad0132c46ea567beb2edf341c2db41ecfa7264bbfa8718c9813d3b9597f"
+    },
+    {
+      "bytes": 2330,
+      "executable": false,
+      "path": "bug-reports/rgx/RGX-EVD-005-recursion-aborts-process/REPORT.md",
+      "sha256": "881482af1ea7dd814f44b433d33292fbf72e91b4beced2c89fd41c0de46617fb"
+    },
+    {
+      "bytes": 614,
+      "executable": false,
+      "path": "bug-reports/rgx/RGX-EVD-005-recursion-aborts-process/actual.log",
+      "sha256": "348f9d426f22267cf963d1b4d110e8cb2355e9269daddd19fcc763febf25cf7f"
+    },
+    {
+      "bytes": 1297,
+      "executable": false,
+      "path": "bug-reports/rgx/RGX-EVD-005-recursion-aborts-process/repro.rs",
+      "sha256": "99e2074edcc29b89dda2dd8cb3d684c87424e018212eaa125fa625b863033d10"
+    },
+    {
+      "bytes": 2282,
+      "executable": false,
+      "path": "bug-reports/rgx/RGX-EVD-006-limit-changes-result-silently/REPORT.md",
+      "sha256": "1b5c473be87fb6c77fb0979a30a4440874a425c7c15f02d67a93a98ff547ad0e"
+    },
+    {
+      "bytes": 522,
+      "executable": false,
+      "path": "bug-reports/rgx/RGX-EVD-006-limit-changes-result-silently/actual.log",
+      "sha256": "5981755be7a4193989f28cf8eeed473abb74ea9c825ec94b6b292e8b3846d0e1"
+    },
+    {
+      "bytes": 1686,
+      "executable": false,
+      "path": "bug-reports/rgx/RGX-EVD-006-limit-changes-result-silently/repro.rs",
+      "sha256": "8da6339c86e608bb73bc175e6515e9598b32216a2c4da112a9137782caeec26a"
+    },
+    {
+      "bytes": 1866,
+      "executable": false,
+      "path": "bug-reports/rgx/RGX-EVD-007-callback-in-quantifier-unregistrable/REPORT.md",
+      "sha256": "d63369c10ff7cf3eeefaff270aed658545c7b5035494640be62fd833bf9233d0"
+    },
+    {
+      "bytes": 750,
+      "executable": false,
+      "path": "bug-reports/rgx/RGX-EVD-007-callback-in-quantifier-unregistrable/actual.log",
+      "sha256": "d0ed9edc338b0e1abde7ef523b036d461cb1fce81529e19fae81b40c425bd73a"
+    },
+    {
+      "bytes": 935,
+      "executable": false,
+      "path": "bug-reports/rgx/RGX-EVD-007-callback-in-quantifier-unregistrable/repro.rs",
+      "sha256": "d832fa7e8f5a243fde90447e9d94099c60ee5a7100beb9f8351cc038d52e9ed1"
+    },
+    {
+      "bytes": 1427,
+      "executable": false,
+      "path": "bug-reports/rgx/RGX-EVD-008-callback-error-becomes-match/REPORT.md",
+      "sha256": "cb6e42db83681328ab2c29b288b51d7ebfc7d3d31afde85d24802ee2160e64af"
+    },
+    {
+      "bytes": 152,
+      "executable": false,
+      "path": "bug-reports/rgx/RGX-EVD-008-callback-error-becomes-match/actual.log",
+      "sha256": "7e1bfceae5b0c93debc4204463e26bf56d0d0f6318cdead9f237463f4a3f08bf"
+    },
+    {
+      "bytes": 968,
+      "executable": false,
+      "path": "bug-reports/rgx/RGX-EVD-008-callback-error-becomes-match/repro.rs",
+      "sha256": "3d9aa335b793431eeba9a13b33029862404271b8d9c139bfae9f69594868cdea"
+    },
+    {
+      "bytes": 1390,
+      "executable": false,
+      "path": "bug-reports/rgx/RGX-EVD-009-resume-resets-step-budget/REPORT.md",
+      "sha256": "5a80dbf65eaeaf42d94ad3a9ff8e3de07acb61b12c6ee81c0f86d5d0698507e7"
+    },
+    {
+      "bytes": 158,
+      "executable": false,
+      "path": "bug-reports/rgx/RGX-EVD-009-resume-resets-step-budget/actual.log",
+      "sha256": "64cf4bd2dab371914630f62070368bb421dca57cc0577ea261c6a6e2a916b950"
+    },
+    {
+      "bytes": 1350,
+      "executable": false,
+      "path": "bug-reports/rgx/RGX-EVD-009-resume-resets-step-budget/repro.rs",
+      "sha256": "71e5d3a6db90ffacb3ee3582e6b637a359670c8d490529eee1195d6c253b0d3b"
+    },
+    {
+      "bytes": 1301,
+      "executable": false,
+      "path": "bug-reports/rgx/RGX-EVD-010-returned-suspend-ignored/REPORT.md",
+      "sha256": "c6a838e2637177f2cae9981e4eb332609c0d87922cf5a409c294d33771b75e52"
+    },
+    {
+      "bytes": 48,
+      "executable": false,
+      "path": "bug-reports/rgx/RGX-EVD-010-returned-suspend-ignored/actual.log",
+      "sha256": "ab1c473b8fcc3e33bdf3e7e94019ffafda702aafad0bb784e11e11a6ebda9af5"
+    },
+    {
+      "bytes": 726,
+      "executable": false,
+      "path": "bug-reports/rgx/RGX-EVD-010-returned-suspend-ignored/repro.rs",
+      "sha256": "2bb1a24bf5f6d3e9b6ade3597a943f50b3bebab4b7459e5725abba81fd37bb04"
+    },
+    {
+      "bytes": 326,
+      "executable": false,
+      "path": "environment.txt",
+      "sha256": "6c8bc40c4eea595b4003eb2dc15a8e19a568652d864f6d26c4876d27de130d88"
+    },
+    {
+      "bytes": 4799,
+      "executable": false,
+      "path": "logs/all-reproductions.log",
+      "sha256": "41a5fd7402d1efb18670bfd7163d0bf55f9cbf6d0cb2ca140bbb132423fb2d43"
+    },
+    {
+      "bytes": 4370,
+      "executable": false,
+      "path": "logs/sync-vs-suspend.log",
+      "sha256": "a82f5de27262fa7c8ad635c2b808e697184f31dd392f9fc15bd88d0be46a3e72"
+    },
+    {
+      "bytes": 1662,
+      "executable": true,
+      "path": "run_all.sh",
+      "sha256": "658fc0a5a596a38710d277891a67b10931cb0580511fc9de696732ef519ddc3f"
+    }
+  ],
+  "original_zip_present": false,
+  "original_zip_sha256": null,
+  "schema_version": 1,
+  "source_cross_reference_commit": "439b37f8a2bf2a65554d6837b191329660f0c366",
+  "source_cross_reference_file": "docs/tasks/EVD-REPORTS.md",
+  "source_kind": "upstream ignored inbox copy of the December 24 outside reports (verbatim adoption)",
+  "source_repo_relative_path": "tmp/inbox-bugreports/rgx-bug-reports (inside local read-only rgx checkout)"
+}

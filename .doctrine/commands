@@ -10,7 +10,7 @@
 #   docs = mkdocs build
 
 # rust pack — the project's verbs, run with `scripts/run <verb>` (see .doctrine/commands)
-check = cargo fmt --all -- --check && cargo clippy --all-targets --all-features -- -D warnings && cargo test --workspace --all-features && python3 scripts/requirements_register.py check && python3 scripts/requirements_register.py self-test && python3 scripts/check_upstream_pins.py check && python3 scripts/check_upstream_pins.py self-test
+check = cargo fmt --all -- --check && cargo clippy --all-targets --all-features -- -D warnings && cargo test --workspace --all-features && python3 scripts/requirements_register.py check && python3 scripts/requirements_register.py self-test && python3 scripts/check_upstream_pins.py check && python3 scripts/check_upstream_pins.py self-test && python3 scripts/check_issue_ledger.py check && python3 scripts/check_issue_ledger.py self-test
 test = cargo test --workspace --all-features
 lint = cargo clippy --all-targets --all-features -- -D warnings
 fmt = cargo fmt --all

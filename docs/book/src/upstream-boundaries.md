@@ -42,3 +42,21 @@ profile, never a silent substitute for the full default RGX engine.
 Capabilities documented in public books (step/backtrack limits, callbacks, typed values and
 suspend/resume types) remain **unqualified** until EVIDARA runs its own independent
 `LIMIT-STATUS`, `EFFECT-STATUS` and continuation/coverage tests on an exact pinned build.
+
+## Tracking and checked-search update (`SD-G0.3`)
+
+Inspection of immutable upstream commit objects (without touching local worktrees) located the
+official report IDs `RGX-EVD-001`–`010`, upstream trees `EVD-REPORTS` and `EFFECT-CONTRACT`, and
+the ten original report bundles (36 files, adopted byte-identically under `upstream-reports/rgx/`
+with a hash-checked manifest). On unpublished local candidate commit `439b37f8…`, all ten reports
+plus the offset/suspendable-search gap (`EVD-REPORTS.4`) and the PGEN gitlink bump to `69e39420`
+are already marked implemented — so EVIDARA filed **no duplicate issues or feature requests**.
+
+Candidate decision 0018 introduces **checked searches** (`try_find`, `try_captures`,
+`try_is_match`, `try_find_iter`, `try_replace_all`, `try_find_first_partial`) returning
+`SearchError` (`CodeBlock`, `Limit`, `RecursionLoop`, `Aborted`), while legacy non-`try` searches
+keep their documented limit-scanning behavior. EVIDARA adapters must use and independently
+qualify the checked APIs for limit/error-sensitive claims. All candidate capabilities remain
+downstream `NOT_RUN` and unpublished on GitHub `main` (upstream maintains a 500-commit push
+cadence). Full details and live statuses are in `upstream/issues/LEDGER.md` and
+`upstream/issues/ledger.json`.

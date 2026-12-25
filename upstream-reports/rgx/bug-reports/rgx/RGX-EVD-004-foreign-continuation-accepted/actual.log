@@ -1,0 +1,2 @@
+FAIL A=ab(?{native:q})c B=zz(?{native:q}) text="abQ": resume on B returned match 0..2 "ab"
+FAIL A=x(?{native:q})y B=\w(?{native:q}).. text="xqz": resume on B returned match 0..1 "x"

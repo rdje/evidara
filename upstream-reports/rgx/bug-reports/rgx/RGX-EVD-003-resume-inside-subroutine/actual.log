@@ -1,0 +1,3 @@
+ok   a(?{native:q})b                            on ab   synchronous=Some((0, 2)) suspend+resume=Some((0, 2)) suspensions=1
+FAIL (?(DEFINE)(?<x>a(?{native:q})))(?&x)b      on ab   synchronous=Some((0, 2)) suspend+resume=None suspensions=1
+FAIL (?(DEFINE)(?<x>a(?{native:q})b))(?&x)c     on abc  synchronous=Some((0, 3)) suspend+resume=None suspensions=1

@@ -1,0 +1,4 @@
+callback says yes   : None
+callback says no    : Some((0, 4))
+callback has failed : Some((0, 4))
+FAIL a failed check was reported as a successful match
