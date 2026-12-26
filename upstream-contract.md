@@ -162,6 +162,8 @@ Verified public surface from `rgx-core/src/lib.rs` and the public book at `5f12a
 
 ### SpecForge (external consumer, not a linked dependency)
 
+Updated G0.9 evidence and peer coordination record: `docs/decisions/reference_specforge_public_seams_and_headroom.md` (owner external-artifact intake licence ruling still pending; use `specforge ... --dry-run` JSON markers and never `validate` as a read-only probe; JSON `schema_version` is `3` at pin `d43063d8`).
+
 - Pipeline from public README: `SourceIR -> EvidenceIR -> SemanticIR -> IntentIR -> .isf`
   adapter; `IntentIR` is product boundary, FSMGen consumes `.isf`.
 - Public design documents verified by exact content SHA-256 at `d43063d8` (full map in
