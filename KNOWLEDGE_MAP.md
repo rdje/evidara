@@ -37,4 +37,5 @@
 - [`decision_roadmap_authority_and_task_trees.md`](docs/decisions/decision_roadmap_authority_and_task_trees.md)
 - [`decision_upstream_pins_and_integration_boundaries.md`](docs/decisions/decision_upstream_pins_and_integration_boundaries.md)
 - [`fact_reasonbraid_peer_enrollment.md`](docs/decisions/fact_reasonbraid_peer_enrollment.md)
+- [`fact_upstream_agents_offline_allowance.md`](docs/decisions/fact_upstream_agents_offline_allowance.md)
 - [`report_bedrock_template_bootstrap_defects.md`](docs/decisions/report_bedrock_template_bootstrap_defects.md)

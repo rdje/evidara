@@ -10,4 +10,4 @@
 - active_work_unit: `SD-G0` (frontier leaf `SD-G0.5`)
 - next_action: Execute `SD-G0.5`: write declarative pack, validator and operator plan ADR plus profile prerequisite DAG and budget/correlation rules. Check `rb mailbox inbox` at start of next session.
 - in_flight_uncommitted: none (clean after `EVIDARA-SETUP-0003`).
-- blockers: none for `SD-G0.5`. Candidate RGX checked-search/suspension fixes remain unpublished on public main and downstream `NOT_RUN`; F05 and real-data rights remain profile-scoped gates.
+- blockers: none for `SD-G0.5`. PGEN and RGX upstream agents are offline (lack of allowance, maintainer `2026-12-26`); route upstream requests via maintainer, never write upstream repos. Candidate RGX fixes remain unpublished/downstream `NOT_RUN`; F05 and real-data rights remain profile-scoped gates.
