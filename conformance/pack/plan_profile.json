@@ -1,0 +1,134 @@
+{
+  "plan_version": "EVD-PLAN-1",
+  "trust_tier_required": "trusted_static",
+  "budget_dimensions": [
+    "work_steps", "input_bytes", "pattern_work", "validator_calls", "bindings_inspected",
+    "candidate_emissions", "derivation_count", "relation_checks", "evidence_bytes", "observation_requests"
+  ],
+  "structural_ceiling_keys": ["max_expansion_per_input", "max_cardinality_bound"],
+  "operators": {
+    "Region": {
+      "arity": [0, 0],
+      "required_fields": ["selector_id", "coordinate_domain", "max_items"],
+      "charge": {"work_steps": 1, "input_bytes": 1, "bindings_inspected": 1},
+      "external": false
+    },
+    "Match": {
+      "arity": [1, 1],
+      "required_fields": ["pattern_ref", "capability_id", "captures", "max_expansion", "context_mode"],
+      "charge": {"work_steps": 1, "pattern_work": 1, "bindings_inspected": 1},
+      "external": true
+    },
+    "Parse": {
+      "arity": [1, 1],
+      "required_fields": ["grammar_ref", "capability_id", "fields", "max_expansion", "completeness"],
+      "charge": {"work_steps": 1, "bindings_inspected": 1},
+      "external": true
+    },
+    "Map": {
+      "arity": [1, 1],
+      "required_fields": ["assign"],
+      "charge": {"work_steps": 1, "validator_calls": 0},
+      "external": false
+    },
+    "Union": {
+      "arity": [2, 10],
+      "required_fields": [],
+      "charge": {"work_steps": 1, "bindings_inspected": 1},
+      "external": false
+    },
+    "Join": {
+      "arity": [2, 2],
+      "required_fields": ["on", "allow_cross_product"],
+      "charge": {"work_steps": 1, "relation_checks": 1},
+      "external": false
+    },
+    "Filter": {
+      "arity": [1, 1],
+      "required_fields": ["validator_id", "validator_version", "args", "on_unknown", "on_fault"],
+      "charge": {"work_steps": 1, "validator_calls": 1, "bindings_inspected": 1},
+      "external": false
+    },
+    "Emit": {
+      "arity": [1, 1],
+      "required_fields": ["candidate_type", "field_map"],
+      "charge": {"work_steps": 1, "candidate_emissions": 1, "derivation_count": 1, "evidence_bytes": 1},
+      "external": false
+    },
+    "Distinct": {
+      "arity": [1, 1],
+      "required_fields": ["keys", "equivalence_id", "status_policy"],
+      "charge": {"work_steps": 1, "bindings_inspected": 1},
+      "external": false
+    },
+    "Observe": {
+      "arity": [1, 1],
+      "required_fields": ["provider_capability_id", "request_schema", "reply_type", "purpose", "data_policy", "max_reply_bytes"],
+      "charge": {"work_steps": 1, "observation_requests": 1},
+      "external": true
+    }
+  },
+  "field_types": ["str", "int", "dec", "rat", "bool", "bytes", "locator"],
+  "profiles": {
+    "REF": {
+      "allowed_operators": ["Region", "Match", "Parse", "Map", "Union", "Join", "Filter", "Emit", "Distinct"],
+      "pattern_capability_status": ["reference", "experimental", "qualified"],
+      "parse_capability_status": ["reference", "experimental", "qualified"],
+      "observation_capability_status": []
+    },
+    "PURE-RGX": {
+      "allowed_operators": ["Region", "Match", "Parse", "Map", "Union", "Join", "Filter", "Emit", "Distinct"],
+      "pattern_capability_status": ["qualified"],
+      "parse_capability_status": ["qualified"],
+      "observation_capability_status": []
+    },
+    "EFFECT-RGX": {
+      "allowed_operators": ["Region", "Match", "Parse", "Map", "Union", "Join", "Filter", "Emit", "Distinct", "Observe"],
+      "pattern_capability_status": ["qualified"],
+      "parse_capability_status": ["qualified"],
+      "observation_capability_status": ["qualified"]
+    },
+    "PARTIAL-PRODUCER": {
+      "allowed_operators": ["Region", "Match", "Parse", "Map", "Union", "Join", "Filter", "Emit", "Distinct", "Observe"],
+      "pattern_capability_status": ["qualified", "reference"],
+      "parse_capability_status": ["qualified", "reference"],
+      "observation_capability_status": ["qualified"]
+    },
+    "COMPLETE-PRODUCER": {
+      "allowed_operators": ["Region", "Match", "Parse", "Map", "Union", "Join", "Filter", "Emit", "Distinct"],
+      "pattern_capability_status": ["qualified"],
+      "parse_capability_status": ["qualified"],
+      "observation_capability_status": []
+    },
+    "RECEIPT": {
+      "allowed_operators": ["Region", "Match", "Parse", "Map", "Union", "Join", "Filter", "Emit", "Distinct"],
+      "pattern_capability_status": ["reference", "experimental", "qualified"],
+      "parse_capability_status": ["reference", "qualified"],
+      "observation_capability_status": []
+    },
+    "SPECFORGE-S1": {
+      "allowed_operators": ["Region", "Match", "Parse", "Map", "Union", "Join", "Filter", "Emit", "Distinct"],
+      "pattern_capability_status": ["reference", "experimental", "qualified"],
+      "parse_capability_status": ["reference", "qualified"],
+      "observation_capability_status": []
+    },
+    "SPECFORGE-S2": {
+      "allowed_operators": ["Region", "Match", "Parse", "Map", "Union", "Join", "Filter", "Emit", "Distinct"],
+      "pattern_capability_status": ["qualified"],
+      "parse_capability_status": ["qualified"],
+      "observation_capability_status": []
+    },
+    "SPECFORGE-S3": {
+      "allowed_operators": ["Region", "Match", "Parse", "Map", "Union", "Join", "Filter", "Emit", "Distinct"],
+      "pattern_capability_status": ["qualified"],
+      "parse_capability_status": ["qualified"],
+      "observation_capability_status": []
+    },
+    "BROAD-TWO-DOMAIN": {
+      "allowed_operators": ["Region", "Match", "Parse", "Map", "Union", "Join", "Filter", "Emit", "Distinct"],
+      "pattern_capability_status": ["qualified", "reference"],
+      "parse_capability_status": ["qualified", "reference"],
+      "observation_capability_status": []
+    }
+  }
+}

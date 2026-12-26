@@ -101,20 +101,20 @@ Close SD-G0-CORE, and independently plan or close SD-G0-RECEIPT and SD-G0-SPECFO
   - [x] **LOCKSTEP** — ADR indexed in `docs/decisions/INDEX.md`, ReasonBraid fact record and `docs/decisions/INDEX.md` added, `docs/book/src/codec-and-status.md` + `SUMMARY.md`, `architecture.md` §4 link, `README`/`TOOLBOX.md`/`knowledge-map/subsystems.md` updated together. Rust native codec parity with `vectors.json` is scheduled in `SD-G1.2` (no Rust qualification claimed in G0).
 
 - ID: `SD-G0.5`
-  Status: `pending`
+  Status: `done`
   Goal: Declarative pack, validator and operator plan ADR plus profile DAG. Define PackManifest, closed typed pack AST, compiler type/scope checks, registered pure validator interface and initial operator semantics (Region, Match, Parse, Map, Union, Join, Filter, Emit, Distinct, Observe) per V19-SD-01.
   Acceptance: Define PackManifest, closed typed pack AST, compiler type/scope checks, registered pure validator interface and initial operator semantics (Region, Match, Parse, Map, Union, Join, Filter, Emit, Distinct, Observe) per V19-SD-01.; Specify budget charge units per operator, deterministic scheduling, correlated tuple preservation, anti-flattening rules and equivalence boundary with CONSILIX (no general solver in core).; Define trusted statically registered validator policy and excluded untrusted extension tier (V19-SD-02), and map operator capabilities to exact RGX public operations with compile-time rejection of unknown/unsupported modes.; Publish subcriterion-level prerequisite DAG for REF, PURE-RGX, EFFECT-RGX, PARTIAL/COMPLETE producer, Receipt, SpecForge S1/S2/S3 and Broad two-domain profiles (V15-P-06, V16-P-A).
-  Verification: `pending`
-  Commit: `pending`
+  Verification: `python3 conformance/pack/reference_pack.py check` (3 positive cases, 28 negative cases, 10 profiles and 10 operators), 9 unit/permutation/RED-control tests, `scripts/run check` and `scripts/run docs` green.
+  Commit: `EVIDARA-G0-0005 (leaf SD-G0.5)`
 
   ### Acceptance Checklist (enforced by `TASK-ACCEPTANCE` — one per leaf, INSIDE the leaf)
 
-  - [ ] **REPRODUCE / ISSUE** — record the scoped gap or roadmap requirement and reproduction input before implementation.
-  - [ ] **ROOT CAUSE (WHY + WHERE)** — record tool-backed cause and location as `` `<command>` -> `<output>` (`rc=0`) ``.
-  - [ ] **FIX** — implement only this leaf's scope at the lowest-risk seam.
-  - [ ] **ADDRESSED (verified)** — record measured before/after tool evidence as `` `<command>` -> `<output>` (`rc=0`) ``.
-  - [ ] **NO REGRESSION** — record focused checks and `scripts/run check` as `` `<command>` -> `<output>` (`rc=0`) ``.
-  - [ ] **LOCKSTEP** — update this tree, `docs/TASK_TREE.md` when frontier changes, `MEMORY.md`, the register/views and mdBook/README where behavior or contracts changed.
+  - [x] **REPRODUCE / ISSUE** — `V19-SD-01`/`V19-SD-02` require a closed typed declarative pack AST, PackManifest, pure validator policy and operator semantics before G1 code; at parent HEAD `git cat-file -e HEAD:conformance/pack/plan_profile.json` returned `rc=128` (no pack plan contract or reference typechecker existed).
+  - [x] **ROOT CAUSE (WHY + WHERE)** — without a closed operator AST and static type/capability gates, packs would degrade to opaque parsers, flatten correlated tuples or silently weaken pure profiles with unqualified effect/legacy matcher calls. Implementation probes in `conformance/pack/reference_pack.py` and `plan_vectors.json` pinpointed three concrete ordering/design edge cases with tool failures: (a) two `Region` streams both carry `locator`, so natural same-name equi-join keys must merge once while non-key overlaps stay `FIELD_COLLISION` (caught before vector generation by type-schema trace); (b) initial cycle vector put an input on `Region` and failed `ARITY_MISMATCH` before `PLAN_CYCLE` (`pack-plan-reference: FAIL negative plan_cycle_rejected: got ARITY_MISMATCH ... expected PLAN_CYCLE`, `rc=1`); (c) `Join` overlap check ran before predicate-less check, masking `JOIN_WITHOUT_PREDICATE` (`got FIELD_COLLISION ... expected JOIN_WITHOUT_PREDICATE`, `rc=1`). All three were localized to validation order/vector construction in `reference_pack.py` and `plan_vectors.json` and fixed.
+  - [x] **FIX** — wrote ADR `docs/decisions/decision_pack_ast_operator_plan.md` and `plan_profile.json` pinning `EVD-PLAN-1` (10 closed operators with exact keys/arities and field types, no Solve/Admit/Script operators, bounded finite source/expansion/cardinality bounds, closed 12-key ceilings and budget defaults); pure validator registry with manifest/session version and purity checks; capability/profile status gating with `engine_binding` flag and `context_mode=original_view` (slice forbidden), `Parse` `ordered_choice` only, `on_fault=record_fault` enforced, `Distinct` status preservation enforced, `Observe` typed/policy-gated. Wrote `reference_pack.py` (deterministic Kahn topo order -> permutation-invariant canonical EVD-CJ1 `pack` ID, explicit `omitted_binding_fields`, static charge upper bounds including Map convert counts and Join L*R checks) and cross-checked the 10 profile keys against `requirements/register.json` so subcriterion DAG edges remain single-sourced. Added 28 negative vectors and 9 unit tests; wired into `scripts/run check`, refreshed CI `rust.yml` check label and added book chapter/TOOLBOX/README updates. Also folded in SpecForge's latest confirmation reply in `reference_specforge_public_seams_and_headroom.md`.
+  - [x] **ADDRESSED (verified)** — before: 0 pack plan operators/types or vectors; after: `python3 conformance/pack/reference_pack.py check` -> `pack-plan-reference: OK positive_cases=3 negative_cases=28 profiles=10 operators=10` (`rc=0`); `self-test` -> `Ran 9 tests` `OK` (`rc=0`). Permutation tests verify reversed and rotated `nodes` arrays yield identical `pack` IDs and topo order for all 3 positive cases; RED controls verify tampered expected `pack_id` and tampered negative error codes fail `run_suite`.
+  - [x] **NO REGRESSION** — `scripts/run check` -> Rust fmt/clippy/tests green plus Python suites: register (17), pins (8), issue ledger (12), codec (13) and pack plan (9) = **59 unit tests OK**, and all reference `check` modes pass (`rc=0`); `scripts/run docs` mdbook build (`rc=0`); README within caps (`81` lines, `5090` bytes <= `300`/`16384`); `requirements_register.py check` green (register files/ROADMAP unmodified). Post-push CI will be monitored on this commit.
+  - [x] **LOCKSTEP** — ADR and `docs/decisions/INDEX.md`, book `pack-and-plan.md` + `SUMMARY.md`, `architecture.md` module row link, `README.md`, `TOOLBOX.md`, `.doctrine/commands`, `.github/workflows/rust.yml` label, `knowledge-map/subsystems.md`, `reference_specforge_public_seams_and_headroom.md` and task trees/`MEMORY.md` updated together. Native Rust compiler/executor parity remains explicitly scheduled in `SD-G1.3`/`SD-G1.4`.
 
 - ID: `SD-G0.6`
   Status: `pending`
@@ -201,7 +201,7 @@ Close SD-G0-CORE, and independently plan or close SD-G0-RECEIPT and SD-G0-SPECFO
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `SD-G0.5` | `pending` | Declarative pack, validator and operator plan ADR plus profile DAG |
+| 1 | `SD-G0.6` | `pending` | Threat, privacy, data-rights and pre-registered evaluation design |
 
 ## Decisions
 
@@ -225,6 +225,7 @@ Close SD-G0-CORE, and independently plan or close SD-G0-RECEIPT and SD-G0-SPECFO
 | `2026-12-25` | `SD-G0.2` | `scripts/run check` (incl. pin check + 8 tests), `scripts/run docs` | green (`rc=0`) |
 | `2026-12-26` | `SD-G0.3` | `scripts/run check` (incl. ledger check + 12 tests), read-only licence repro, `scripts/run docs` | green (`rc=0`) |
 | `2026-12-26` | `SD-G0.4` | codec vector check + 13 tests, external shasum cross-check, `scripts/run check`, `scripts/run docs` | green (`rc=0`) |
+| `2026-12-26` | `SD-G0.5` | pack reference check (3+28 vectors) + 9 tests, `scripts/run check` (59 Python tests), `scripts/run docs` | green (`rc=0`) |
 
 ## Commit Log
 
@@ -235,6 +236,7 @@ Close SD-G0-CORE, and independently plan or close SD-G0-RECEIPT and SD-G0-SPECFO
 | `SD-G0.2` | `EVIDARA-G0-0002 (leaf SD-G0.2): record pinned upstream contract, rights and MSRV baseline` | pins, upstream contract, architecture, pin validator and scheduled rights/toolchain follow-ups |
 | `SD-G0.3` | `EVIDARA-G0-0003 (leaf SD-G0.3): adopt original reports and build upstream evidence ledger` | 36 original files byte-identical, 13-item ledger, candidate checked-search and tracking facts, 12 tests |
 | `SD-G0.4` | `EVIDARA-G0-0004 (leaf SD-G0.4): add EVD-CJ1 canonical codec ADR and pinned vectors` | EVD-CJ1 ADR, schema/profile/vectors, reference codec and 13 tests |
+| `SD-G0.5` | `EVIDARA-G0-0005 (leaf SD-G0.5): add EVD-PLAN-1 pack AST ADR and reference compiler` | pack plan ADR, profile matrix, reference typechecker, 3+28 vectors and 9 tests |
 
 ## Changelog
 
@@ -243,3 +245,4 @@ Close SD-G0-CORE, and independently plan or close SD-G0-RECEIPT and SD-G0-SPECFO
 - `2026-12-25`: `SD-G0.2` closed: public pins and rights/MSRV gaps verified from immutable git blobs; frontier moves to `SD-G0.3`.
 - `2026-12-26`: `SD-G0.3` closed: tracking identifiers and candidate fix commits verified in local immutable git objects; no duplicate filings; frontier moves to `SD-G0.4`.
 - `2026-12-26`: `SD-G0.4` closed: `EVD-CJ1` canonical codec and logical proposal contract pinned with independent vectors; maintainer also enrolled ReasonBraid peer `evidara`. Frontier moves to `SD-G0.5`.
+- `2026-12-26`: `SD-G0.5` closed: `EVD-PLAN-1` closed pack AST/operator ADR and typechecked reference plan compiler pinned; ReasonBraid mail wait kept armed in background for peer updates. Frontier moves to `SD-G0.6`.

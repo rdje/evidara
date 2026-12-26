@@ -12,3 +12,4 @@
 - `upstream-contract.md` + `upstream/pins.json` — read-only upstream public pin, bootstrap, licence and toolchain contract; validated by `scripts/check_upstream_pins.py`.
 - `upstream/issues/ledger.json` + `upstream-reports/` — upstream dependency evidence ledger and verbatim 36-file adopted RGX report bundle (`scripts/check_issue_ledger.py` verifies hashes and statuses).
 - `conformance/codec/` — G0 independent reference codec (`EVD-CJ1`), record schemas and pinned golden/negative vectors verified by `reference_codec.py`.
+- `conformance/pack/` — G0 `EVD-PLAN-1` declarative pack AST/profile matrix, reference compiler/typechecker and plan vectors verified by `reference_pack.py`.

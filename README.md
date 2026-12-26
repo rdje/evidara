@@ -54,7 +54,7 @@ Gates close on reviewed subcriteria for each claimed profile, never on timelines
 - `crates/app/` — Rust workspace member (currently the starter binary).
 - `docs/book/` — mdBook user guide (`scripts/run docs`).
 - `docs/decisions/` — durable architecture and project decisions (layer C memory).
-- `requirements/register.json` — single execution/evidence store (derived views in `requirements/`); `conformance/codec/` holds canonical codec vectors.
+- `requirements/register.json` — single execution/evidence store (derived views in `requirements/`); `conformance/` holds canonical codec and pack-plan vectors.
 - `upstream-contract.md`, `architecture.md`, `upstream/pins.json` and `upstream/issues/LEDGER.md` — pinned upstream interfaces, rights/toolchain facts, architecture and issue ledger.
 - `AGENTS.md`, `COMMIT.md`, `DOCTRINE_ENFORCEMENT.md` — contribution and discipline spine.
 

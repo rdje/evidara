@@ -104,3 +104,10 @@ Non-`--dry-run` invocations write `generated/...`. PDF ingest uses Docling via `
 
 - Neutral core and receipt work remain unblocked. `SD-G0.9` (SpecForge G0 lane) now has verified public pins, doc hashes and exact headroom provenance, but **cannot close on code linking** (owner licence absent) and still needs the owner's external-artifact intake ruling plus authorized capture/corpus data and a headroom/route ADR decision.
 - Until the owner licence/intake ruling lands, EVIDARA commits **no Cargo dependency on `specforge*`, no copied SpecForge source, and no assumption that runtime-emitted SourceIR JSON may be redistributed**. Route C research / read-only analysis on authorized fixtures can be designed on paper without touching SpecForge checkouts.
+
+## Follow-up confirmation from SpecForge peer (`2026-12-26T00:25:59Z` UTC)
+
+SpecForge peer reply `msg_01a2afbd77587e92ad01106cab50770a` (reply to our confirmation `msg_01a2afb9e1bc7e03bcf37fe392b2c5cd`, acked by EVIDARA on receipt):
+- External-artifact intake licence/contract terms remain **strictly for SpecForge's owner decision**; the peer grants or implies no terms. Peer will relay the owner's ruling on this thread once decided.
+- **Neutral `SD-G0` design is explicitly unblocked on SpecForge's account** ("continue neutral SD-G0 design unblocked on our account").
+- When SpecForge pushes its `main` publicly, SpecForge will announce the public commit SHA on ReasonBraid so EVIDARA can re-pin cleanly.

@@ -1,0 +1,1217 @@
+{
+  "cases": [
+    {
+      "ast": {
+        "nodes": [
+          {
+            "coordinate_domain": "view_bytes",
+            "id": "n_region_slots",
+            "inputs": [],
+            "max_items": 4,
+            "op": "Region",
+            "selector_id": "slots_region"
+          },
+          {
+            "capability_id": "cap.regex.qualified",
+            "captures": {
+              "code_text": "str"
+            },
+            "context_mode": "original_view",
+            "id": "n_match_slots",
+            "inputs": [
+              "n_region_slots"
+            ],
+            "max_expansion": 2,
+            "op": "Match",
+            "pattern_ref": "pat.slot"
+          },
+          {
+            "assign": {
+              "code": {
+                "expr": "convert",
+                "validator_id": "convert.code_to_int",
+                "validator_version": "1.0.0",
+                "value": {
+                  "expr": "field",
+                  "field": "code_text"
+                }
+              }
+            },
+            "id": "n_map_code",
+            "inputs": [
+              "n_match_slots"
+            ],
+            "op": "Map"
+          },
+          {
+            "coordinate_domain": "view_bytes",
+            "id": "n_region_labels",
+            "inputs": [],
+            "max_items": 3,
+            "op": "Region",
+            "selector_id": "labels_region"
+          },
+          {
+            "assign": {
+              "label": {
+                "expr": "const",
+                "type": "str",
+                "value": "priority"
+              }
+            },
+            "id": "n_map_label",
+            "inputs": [
+              "n_region_labels"
+            ],
+            "op": "Map"
+          },
+          {
+            "allow_cross_product": false,
+            "id": "n_join",
+            "inputs": [
+              "n_map_code",
+              "n_map_label"
+            ],
+            "on": [
+              {
+                "left": "locator",
+                "op": "eq",
+                "right": "locator"
+              }
+            ],
+            "op": "Join"
+          },
+          {
+            "args": [
+              "code"
+            ],
+            "id": "n_filter_code",
+            "inputs": [
+              "n_join"
+            ],
+            "on_fault": "record_fault",
+            "on_unknown": "keep_conditional",
+            "op": "Filter",
+            "validator_id": "generic.non_negative_int",
+            "validator_version": "1.0.0"
+          },
+          {
+            "equivalence_id": "eq.schedule.v1",
+            "id": "n_distinct",
+            "inputs": [
+              "n_filter_code"
+            ],
+            "keys": [
+              "code",
+              "label"
+            ],
+            "op": "Distinct",
+            "status_policy": "include_predicate_status"
+          },
+          {
+            "candidate_type": "ScheduleProposal",
+            "field_map": {
+              "code": "code",
+              "label": "label"
+            },
+            "id": "n_emit",
+            "inputs": [
+              "n_distinct"
+            ],
+            "op": "Emit"
+          }
+        ]
+      },
+      "expected_engine_binding": "qualified",
+      "expected_order": [
+        "n_region_labels",
+        "n_map_label",
+        "n_region_slots",
+        "n_match_slots",
+        "n_map_code",
+        "n_join",
+        "n_filter_code",
+        "n_distinct",
+        "n_emit"
+      ],
+      "expected_pack_id": "evidara:pack.v1:sha256:82c01565561745716341d858cb2d7d69b6a7bb8ca5beadb71f206a95d694c726",
+      "manifest": {
+        "budget_defaults": {
+          "bindings_inspected": 50000,
+          "candidate_emissions": 10000,
+          "derivation_count": 20000,
+          "evidence_bytes": 50000,
+          "input_bytes": 50000,
+          "max_cardinality_bound": 100000,
+          "max_expansion_per_input": 5,
+          "observation_requests": 1000,
+          "pattern_work": 50000,
+          "relation_checks": 50000,
+          "validator_calls": 50000,
+          "work_steps": 50000
+        },
+        "candidate_schemas": {
+          "ScheduleProposal": {
+            "optional": {
+              "tag": "str"
+            },
+            "required": {
+              "code": "int",
+              "label": "str"
+            }
+          },
+          "SymbolProposal": {
+            "optional": {},
+            "required": {
+              "note": "str"
+            }
+          },
+          "ValueProposal": {
+            "optional": {},
+            "required": {
+              "value": "str"
+            }
+          }
+        },
+        "ceilings": {
+          "bindings_inspected": 100000,
+          "candidate_emissions": 10000,
+          "derivation_count": 20000,
+          "evidence_bytes": 100000,
+          "input_bytes": 100000,
+          "max_cardinality_bound": 1000000,
+          "max_expansion_per_input": 10,
+          "observation_requests": 1000,
+          "pattern_work": 100000,
+          "relation_checks": 100000,
+          "validator_calls": 100000,
+          "work_steps": 100000
+        },
+        "equivalence_policies": {
+          "eq.schedule.v1": {
+            "preserves_constraints": true,
+            "preserves_evidence_refs": true
+          }
+        },
+        "grammars": {
+          "gram.a": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "gram.b": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        },
+        "namespace": "neutral.schedule",
+        "observation_providers": {
+          "prov.symbol_lookup": {
+            "max_reply_bytes": 4096
+          }
+        },
+        "patterns": {
+          "pat.slot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "source_bounds": {
+          "labels_region": {
+            "max_items": 3
+          },
+          "slots_region": {
+            "max_items": 4
+          },
+          "text_region": {
+            "max_items": 8
+          }
+        },
+        "source_map": {
+          "n_region_slots": "pack://neutral.schedule/rules/slots.rgx"
+        },
+        "trust_tier": "trusted_static",
+        "validator_refs": {
+          "convert.code_to_int": "1.0.0",
+          "generic.in_enum": "1.0.0",
+          "generic.non_empty_str": "1.0.0",
+          "generic.non_negative_int": "1.0.0"
+        },
+        "version": "1.0.0"
+      },
+      "name": "neutral_schedule_REF",
+      "profile": "REF",
+      "session_capabilities": {
+        "cap.grammar.ref": {
+          "kind": "grammar",
+          "status": "reference"
+        },
+        "cap.regex.qualified": {
+          "kind": "pattern",
+          "status": "qualified"
+        },
+        "prov.symbol_lookup": {
+          "kind": "observation",
+          "status": "qualified"
+        }
+      },
+      "session_validators": {
+        "convert.code_to_int": {
+          "input_types": [
+            "str"
+          ],
+          "kind": "pure_converter",
+          "output_type": "int",
+          "pure": true,
+          "version": "1.0.0"
+        },
+        "generic.in_enum": {
+          "input_types": [
+            "str"
+          ],
+          "kind": "pure_predicate",
+          "output_type": "predicate",
+          "pure": true,
+          "version": "1.0.0"
+        },
+        "generic.non_empty_str": {
+          "input_types": [
+            "str"
+          ],
+          "kind": "pure_predicate",
+          "output_type": "predicate",
+          "pure": true,
+          "version": "1.0.0"
+        },
+        "generic.non_negative_int": {
+          "input_types": [
+            "int"
+          ],
+          "kind": "pure_predicate",
+          "output_type": "predicate",
+          "pure": true,
+          "version": "1.0.0"
+        }
+      }
+    },
+    {
+      "ast": {
+        "nodes": [
+          {
+            "coordinate_domain": "view_bytes",
+            "id": "r_text",
+            "inputs": [],
+            "max_items": 8,
+            "op": "Region",
+            "selector_id": "text_region"
+          },
+          {
+            "data_policy": "minimized_authorized",
+            "id": "o_lookup",
+            "inputs": [
+              "r_text"
+            ],
+            "max_reply_bytes": 2048,
+            "op": "Observe",
+            "provider_capability_id": "prov.symbol_lookup",
+            "purpose": "read-only symbol lookup for unresolved token",
+            "reply_type": "str",
+            "request_schema": {
+              "token": "locator"
+            }
+          },
+          {
+            "args": [
+              "observation_value"
+            ],
+            "id": "f_nonempty",
+            "inputs": [
+              "o_lookup"
+            ],
+            "on_fault": "record_fault",
+            "on_unknown": "keep_conditional",
+            "op": "Filter",
+            "validator_id": "generic.non_empty_str",
+            "validator_version": "1.0.0"
+          },
+          {
+            "candidate_type": "SymbolProposal",
+            "field_map": {
+              "note": "observation_value"
+            },
+            "id": "e_sym",
+            "inputs": [
+              "f_nonempty"
+            ],
+            "op": "Emit"
+          }
+        ]
+      },
+      "expected_engine_binding": "qualified",
+      "expected_order": [
+        "r_text",
+        "o_lookup",
+        "f_nonempty",
+        "e_sym"
+      ],
+      "expected_pack_id": "evidara:pack.v1:sha256:d09daaf9565f6eb3deeacaeab9d149c4596820786e50868fa1e66cd92f0e28d0",
+      "manifest": {
+        "budget_defaults": {
+          "bindings_inspected": 50000,
+          "candidate_emissions": 10000,
+          "derivation_count": 20000,
+          "evidence_bytes": 50000,
+          "input_bytes": 50000,
+          "max_cardinality_bound": 100000,
+          "max_expansion_per_input": 5,
+          "observation_requests": 1000,
+          "pattern_work": 50000,
+          "relation_checks": 50000,
+          "validator_calls": 50000,
+          "work_steps": 50000
+        },
+        "candidate_schemas": {
+          "ScheduleProposal": {
+            "optional": {
+              "tag": "str"
+            },
+            "required": {
+              "code": "int",
+              "label": "str"
+            }
+          },
+          "SymbolProposal": {
+            "optional": {},
+            "required": {
+              "note": "str"
+            }
+          },
+          "ValueProposal": {
+            "optional": {},
+            "required": {
+              "value": "str"
+            }
+          }
+        },
+        "ceilings": {
+          "bindings_inspected": 100000,
+          "candidate_emissions": 10000,
+          "derivation_count": 20000,
+          "evidence_bytes": 100000,
+          "input_bytes": 100000,
+          "max_cardinality_bound": 1000000,
+          "max_expansion_per_input": 10,
+          "observation_requests": 1000,
+          "pattern_work": 100000,
+          "relation_checks": 100000,
+          "validator_calls": 100000,
+          "work_steps": 100000
+        },
+        "equivalence_policies": {
+          "eq.schedule.v1": {
+            "preserves_constraints": true,
+            "preserves_evidence_refs": true
+          }
+        },
+        "grammars": {
+          "gram.a": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "gram.b": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        },
+        "namespace": "neutral.schedule",
+        "observation_providers": {
+          "prov.symbol_lookup": {
+            "max_reply_bytes": 4096
+          }
+        },
+        "patterns": {
+          "pat.slot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "source_bounds": {
+          "labels_region": {
+            "max_items": 3
+          },
+          "slots_region": {
+            "max_items": 4
+          },
+          "text_region": {
+            "max_items": 8
+          }
+        },
+        "source_map": {
+          "n_region_slots": "pack://neutral.schedule/rules/slots.rgx"
+        },
+        "trust_tier": "trusted_static",
+        "validator_refs": {
+          "convert.code_to_int": "1.0.0",
+          "generic.in_enum": "1.0.0",
+          "generic.non_empty_str": "1.0.0",
+          "generic.non_negative_int": "1.0.0"
+        },
+        "version": "1.0.0"
+      },
+      "name": "observe_EFFECT_profile",
+      "profile": "EFFECT-RGX",
+      "session_capabilities": {
+        "cap.grammar.ref": {
+          "kind": "grammar",
+          "status": "reference"
+        },
+        "cap.regex.qualified": {
+          "kind": "pattern",
+          "status": "qualified"
+        },
+        "prov.symbol_lookup": {
+          "kind": "observation",
+          "status": "qualified"
+        }
+      },
+      "session_validators": {
+        "convert.code_to_int": {
+          "input_types": [
+            "str"
+          ],
+          "kind": "pure_converter",
+          "output_type": "int",
+          "pure": true,
+          "version": "1.0.0"
+        },
+        "generic.in_enum": {
+          "input_types": [
+            "str"
+          ],
+          "kind": "pure_predicate",
+          "output_type": "predicate",
+          "pure": true,
+          "version": "1.0.0"
+        },
+        "generic.non_empty_str": {
+          "input_types": [
+            "str"
+          ],
+          "kind": "pure_predicate",
+          "output_type": "predicate",
+          "pure": true,
+          "version": "1.0.0"
+        },
+        "generic.non_negative_int": {
+          "input_types": [
+            "int"
+          ],
+          "kind": "pure_predicate",
+          "output_type": "predicate",
+          "pure": true,
+          "version": "1.0.0"
+        }
+      }
+    },
+    {
+      "ast": {
+        "nodes": [
+          {
+            "coordinate_domain": "view_bytes",
+            "id": "r_text",
+            "inputs": [],
+            "max_items": 8,
+            "op": "Region",
+            "selector_id": "text_region"
+          },
+          {
+            "capability_id": "cap.grammar.ref",
+            "completeness": "ordered_choice",
+            "fields": {
+              "value": "str"
+            },
+            "grammar_ref": "gram.a",
+            "id": "p_a",
+            "inputs": [
+              "r_text"
+            ],
+            "max_expansion": 2,
+            "op": "Parse"
+          },
+          {
+            "capability_id": "cap.grammar.ref",
+            "completeness": "ordered_choice",
+            "fields": {
+              "value": "str"
+            },
+            "grammar_ref": "gram.b",
+            "id": "p_b",
+            "inputs": [
+              "r_text"
+            ],
+            "max_expansion": 2,
+            "op": "Parse"
+          },
+          {
+            "id": "u_values",
+            "inputs": [
+              "p_b",
+              "p_a"
+            ],
+            "op": "Union"
+          },
+          {
+            "candidate_type": "ValueProposal",
+            "field_map": {
+              "value": "value"
+            },
+            "id": "e_val",
+            "inputs": [
+              "u_values"
+            ],
+            "op": "Emit"
+          }
+        ]
+      },
+      "expected_engine_binding": "reference",
+      "expected_order": [
+        "r_text",
+        "p_a",
+        "p_b",
+        "u_values",
+        "e_val"
+      ],
+      "expected_pack_id": "evidara:pack.v1:sha256:253ccffcf14436431707ba9c06569968d9707423cde3bc5ff5876e69b60f6327",
+      "manifest": {
+        "budget_defaults": {
+          "bindings_inspected": 50000,
+          "candidate_emissions": 10000,
+          "derivation_count": 20000,
+          "evidence_bytes": 50000,
+          "input_bytes": 50000,
+          "max_cardinality_bound": 100000,
+          "max_expansion_per_input": 5,
+          "observation_requests": 1000,
+          "pattern_work": 50000,
+          "relation_checks": 50000,
+          "validator_calls": 50000,
+          "work_steps": 50000
+        },
+        "candidate_schemas": {
+          "ScheduleProposal": {
+            "optional": {
+              "tag": "str"
+            },
+            "required": {
+              "code": "int",
+              "label": "str"
+            }
+          },
+          "SymbolProposal": {
+            "optional": {},
+            "required": {
+              "note": "str"
+            }
+          },
+          "ValueProposal": {
+            "optional": {},
+            "required": {
+              "value": "str"
+            }
+          }
+        },
+        "ceilings": {
+          "bindings_inspected": 100000,
+          "candidate_emissions": 10000,
+          "derivation_count": 20000,
+          "evidence_bytes": 100000,
+          "input_bytes": 100000,
+          "max_cardinality_bound": 1000000,
+          "max_expansion_per_input": 10,
+          "observation_requests": 1000,
+          "pattern_work": 100000,
+          "relation_checks": 100000,
+          "validator_calls": 100000,
+          "work_steps": 100000
+        },
+        "equivalence_policies": {
+          "eq.schedule.v1": {
+            "preserves_constraints": true,
+            "preserves_evidence_refs": true
+          }
+        },
+        "grammars": {
+          "gram.a": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "gram.b": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        },
+        "namespace": "neutral.schedule",
+        "observation_providers": {
+          "prov.symbol_lookup": {
+            "max_reply_bytes": 4096
+          }
+        },
+        "patterns": {
+          "pat.slot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "source_bounds": {
+          "labels_region": {
+            "max_items": 3
+          },
+          "slots_region": {
+            "max_items": 4
+          },
+          "text_region": {
+            "max_items": 8
+          }
+        },
+        "source_map": {
+          "n_region_slots": "pack://neutral.schedule/rules/slots.rgx"
+        },
+        "trust_tier": "trusted_static",
+        "validator_refs": {
+          "convert.code_to_int": "1.0.0",
+          "generic.in_enum": "1.0.0",
+          "generic.non_empty_str": "1.0.0",
+          "generic.non_negative_int": "1.0.0"
+        },
+        "version": "1.0.0"
+      },
+      "name": "parse_union_REF_reference_binding",
+      "profile": "REF",
+      "session_capabilities": {
+        "cap.grammar.ref": {
+          "kind": "grammar",
+          "status": "reference"
+        },
+        "cap.regex.qualified": {
+          "kind": "pattern",
+          "status": "qualified"
+        },
+        "prov.symbol_lookup": {
+          "kind": "observation",
+          "status": "qualified"
+        }
+      },
+      "session_validators": {
+        "convert.code_to_int": {
+          "input_types": [
+            "str"
+          ],
+          "kind": "pure_converter",
+          "output_type": "int",
+          "pure": true,
+          "version": "1.0.0"
+        },
+        "generic.in_enum": {
+          "input_types": [
+            "str"
+          ],
+          "kind": "pure_predicate",
+          "output_type": "predicate",
+          "pure": true,
+          "version": "1.0.0"
+        },
+        "generic.non_empty_str": {
+          "input_types": [
+            "str"
+          ],
+          "kind": "pure_predicate",
+          "output_type": "predicate",
+          "pure": true,
+          "version": "1.0.0"
+        },
+        "generic.non_negative_int": {
+          "input_types": [
+            "int"
+          ],
+          "kind": "pure_predicate",
+          "output_type": "predicate",
+          "pure": true,
+          "version": "1.0.0"
+        }
+      }
+    }
+  ],
+  "negative_cases": [
+    {
+      "case": "neutral_schedule_REF",
+      "edits": [
+        {
+          "action": "set",
+          "path": [
+            "trust_tier"
+          ],
+          "target": "manifest",
+          "value": "untrusted_script"
+        }
+      ],
+      "expected_error": "UNTRUSTED_EXTENSION_EXCLUDED",
+      "name": "untrusted_tier_rejected"
+    },
+    {
+      "case": "neutral_schedule_REF",
+      "edits": [
+        {
+          "action": "set",
+          "path": [
+            "nodes",
+            6,
+            "op"
+          ],
+          "target": "ast",
+          "value": "Solve"
+        }
+      ],
+      "expected_error": "UNKNOWN_OPERATOR",
+      "name": "solver_operator_rejected"
+    },
+    {
+      "case": "neutral_schedule_REF",
+      "edits": [
+        {
+          "action": "set",
+          "path": [
+            "nodes",
+            8,
+            "op"
+          ],
+          "target": "ast",
+          "value": "Admit"
+        }
+      ],
+      "expected_error": "UNKNOWN_OPERATOR",
+      "name": "admit_operator_rejected"
+    },
+    {
+      "case": "neutral_schedule_REF",
+      "edits": [
+        {
+          "action": "set",
+          "path": [
+            "nodes",
+            2,
+            "inputs"
+          ],
+          "target": "ast",
+          "value": [
+            "n_emit"
+          ]
+        }
+      ],
+      "expected_error": "PLAN_CYCLE",
+      "name": "plan_cycle_rejected"
+    },
+    {
+      "case": "neutral_schedule_REF",
+      "edits": [
+        {
+          "action": "set",
+          "path": [
+            "nodes",
+            2,
+            "inputs"
+          ],
+          "target": "ast",
+          "value": [
+            "ghost"
+          ]
+        }
+      ],
+      "expected_error": "UNKNOWN_NODE_REF",
+      "name": "unknown_input_ref_rejected"
+    },
+    {
+      "case": "neutral_schedule_REF",
+      "edits": [
+        {
+          "action": "append",
+          "path": [
+            "nodes"
+          ],
+          "target": "ast",
+          "value": {
+            "coordinate_domain": "view_bytes",
+            "id": "n_region_slots",
+            "inputs": [],
+            "max_items": 4,
+            "op": "Region",
+            "selector_id": "slots_region"
+          }
+        }
+      ],
+      "expected_error": "DUPLICATE_NODE_ID",
+      "name": "duplicate_node_id_rejected"
+    },
+    {
+      "case": "observe_EFFECT_profile",
+      "expected_error": "PROFILE_OPERATOR_DISABLED",
+      "name": "observe_disabled_in_pure_profile",
+      "profile": "PURE-RGX"
+    },
+    {
+      "case": "neutral_schedule_REF",
+      "expected_error": "CAPABILITY_NOT_QUALIFIED",
+      "name": "pattern_experimental_rejected_in_pure_rgx",
+      "profile": "PURE-RGX",
+      "session_capabilities_update": {
+        "cap.regex.qualified": {
+          "kind": "pattern",
+          "status": "experimental"
+        }
+      }
+    },
+    {
+      "case": "neutral_schedule_REF",
+      "edits": [
+        {
+          "action": "set",
+          "path": [
+            "nodes",
+            1,
+            "context_mode"
+          ],
+          "target": "ast",
+          "value": "slice_region_only"
+        }
+      ],
+      "expected_error": "CONTEXT_SLICE_FORBIDDEN",
+      "name": "context_slice_forbidden"
+    },
+    {
+      "case": "parse_union_REF_reference_binding",
+      "edits": [
+        {
+          "action": "set",
+          "path": [
+            "nodes",
+            1,
+            "completeness"
+          ],
+          "target": "ast",
+          "value": "complete"
+        }
+      ],
+      "expected_error": "COMPLETENESS_OVERCLAIM",
+      "name": "parse_complete_overclaim_rejected"
+    },
+    {
+      "case": "neutral_schedule_REF",
+      "edits": [
+        {
+          "action": "set",
+          "path": [
+            "nodes",
+            5,
+            "on"
+          ],
+          "target": "ast",
+          "value": []
+        }
+      ],
+      "expected_error": "JOIN_WITHOUT_PREDICATE",
+      "name": "join_unconstrained_cross_product_rejected"
+    },
+    {
+      "case": "neutral_schedule_REF",
+      "edits": [
+        {
+          "action": "set",
+          "path": [
+            "nodes",
+            4,
+            "assign",
+            "code"
+          ],
+          "target": "ast",
+          "value": {
+            "expr": "const",
+            "type": "int",
+            "value": "9"
+          }
+        }
+      ],
+      "expected_error": "FIELD_COLLISION",
+      "name": "join_nonkey_field_collision"
+    },
+    {
+      "case": "neutral_schedule_REF",
+      "edits": [
+        {
+          "action": "set",
+          "path": [
+            "nodes",
+            5,
+            "on"
+          ],
+          "target": "ast",
+          "value": [
+            {
+              "left": "locator",
+              "op": "eq",
+              "right": "locator"
+            },
+            {
+              "left": "code",
+              "op": "eq",
+              "right": "label"
+            }
+          ]
+        }
+      ],
+      "expected_error": "TYPE_MISMATCH",
+      "name": "join_key_type_mismatch"
+    },
+    {
+      "case": "parse_union_REF_reference_binding",
+      "edits": [
+        {
+          "action": "set",
+          "path": [
+            "nodes",
+            1,
+            "fields"
+          ],
+          "target": "ast",
+          "value": {
+            "other": "str"
+          }
+        }
+      ],
+      "expected_error": "UNION_SCHEMA_MISMATCH",
+      "name": "union_schema_mismatch"
+    },
+    {
+      "case": "neutral_schedule_REF",
+      "edits": [
+        {
+          "action": "set",
+          "path": [
+            "nodes",
+            6,
+            "on_fault"
+          ],
+          "target": "ast",
+          "value": "reject_branch"
+        }
+      ],
+      "expected_error": "FAULT_COERCION_FORBIDDEN",
+      "name": "filter_fault_coercion_forbidden"
+    },
+    {
+      "case": "neutral_schedule_REF",
+      "edits": [
+        {
+          "action": "del",
+          "path": [
+            "validator_refs",
+            "generic.non_negative_int"
+          ],
+          "target": "manifest"
+        }
+      ],
+      "expected_error": "VALIDATOR_UNDECLARED",
+      "name": "validator_undeclared_in_manifest"
+    },
+    {
+      "case": "neutral_schedule_REF",
+      "edits": [
+        {
+          "action": "set",
+          "path": [
+            "nodes",
+            6,
+            "validator_version"
+          ],
+          "target": "ast",
+          "value": "2.0.0"
+        }
+      ],
+      "expected_error": "VALIDATOR_VERSION_MISMATCH",
+      "name": "validator_version_mismatch"
+    },
+    {
+      "case": "neutral_schedule_REF",
+      "edits": [
+        {
+          "action": "set",
+          "path": [
+            "nodes",
+            6,
+            "validator_id"
+          ],
+          "target": "ast",
+          "value": "ghost.validator"
+        },
+        {
+          "action": "set",
+          "path": [
+            "validator_refs",
+            "ghost.validator"
+          ],
+          "target": "manifest",
+          "value": "1.0.0"
+        }
+      ],
+      "expected_error": "VALIDATOR_NOT_REGISTERED",
+      "name": "validator_missing_from_session_registry"
+    },
+    {
+      "case": "neutral_schedule_REF",
+      "expected_error": "IMPURE_VALIDATOR",
+      "name": "impure_validator_rejected",
+      "session_validators_update": {
+        "generic.non_negative_int": {
+          "input_types": [
+            "int"
+          ],
+          "kind": "pure_predicate",
+          "output_type": "predicate",
+          "pure": false,
+          "version": "1.0.0"
+        }
+      }
+    },
+    {
+      "case": "neutral_schedule_REF",
+      "edits": [
+        {
+          "action": "set",
+          "path": [
+            "nodes",
+            7,
+            "status_policy"
+          ],
+          "target": "ast",
+          "value": "ignore_predicate_status"
+        }
+      ],
+      "expected_error": "DISTINCT_STATUS_COLLAPSE",
+      "name": "distinct_status_collapse_forbidden"
+    },
+    {
+      "case": "neutral_schedule_REF",
+      "edits": [
+        {
+          "action": "set",
+          "path": [
+            "equivalence_policies",
+            "eq.schedule.v1",
+            "preserves_evidence_refs"
+          ],
+          "target": "manifest",
+          "value": false
+        }
+      ],
+      "expected_error": "EQUIVALENCE_UNSAFE",
+      "name": "distinct_unsafe_equivalence_rejected"
+    },
+    {
+      "case": "neutral_schedule_REF",
+      "edits": [
+        {
+          "action": "del",
+          "path": [
+            "nodes",
+            8,
+            "field_map",
+            "label"
+          ],
+          "target": "ast"
+        }
+      ],
+      "expected_error": "SCHEMA_MISSING_FIELD",
+      "name": "emit_missing_required_schema_field"
+    },
+    {
+      "case": "neutral_schedule_REF",
+      "edits": [
+        {
+          "action": "set",
+          "path": [
+            "nodes",
+            0,
+            "max_items"
+          ],
+          "target": "ast",
+          "value": 9
+        }
+      ],
+      "expected_error": "BUDGET_EXCEEDS_MANIFEST",
+      "name": "region_budget_exceeds_manifest_bound"
+    },
+    {
+      "case": "neutral_schedule_REF",
+      "edits": [
+        {
+          "action": "set",
+          "path": [
+            "ceilings",
+            "max_cardinality_bound"
+          ],
+          "target": "manifest",
+          "value": 5
+        },
+        {
+          "action": "set",
+          "path": [
+            "budget_defaults",
+            "max_cardinality_bound"
+          ],
+          "target": "manifest",
+          "value": 5
+        }
+      ],
+      "expected_error": "CARDINALITY_OVERFLOW",
+      "name": "cardinality_overflow_bound"
+    },
+    {
+      "case": "neutral_schedule_REF",
+      "edits": [
+        {
+          "action": "set",
+          "path": [
+            "nodes",
+            0,
+            "opaque_script"
+          ],
+          "target": "ast",
+          "value": "rm -rf"
+        }
+      ],
+      "expected_error": "NODE_SCHEMA",
+      "name": "unknown_node_extra_field_rejected"
+    },
+    {
+      "case": "neutral_schedule_REF",
+      "edits": [
+        {
+          "action": "set",
+          "path": [
+            "budget_defaults",
+            "work_steps"
+          ],
+          "target": "manifest",
+          "value": 200000
+        }
+      ],
+      "expected_error": "BUDGET_INVALID",
+      "name": "budget_defaults_above_ceilings_rejected"
+    },
+    {
+      "case": "neutral_schedule_REF",
+      "edits": [
+        {
+          "action": "set",
+          "path": [
+            "nodes",
+            0,
+            "selector_id"
+          ],
+          "target": "ast",
+          "value": "undeclared_region"
+        }
+      ],
+      "expected_error": "SELECTOR_UNBOUNDED",
+      "name": "source_selector_unbounded_rejected"
+    },
+    {
+      "case": "neutral_schedule_REF",
+      "edits": [
+        {
+          "action": "set",
+          "path": [
+            "patterns",
+            "pat.slot"
+          ],
+          "target": "manifest",
+          "value": "short"
+        }
+      ],
+      "expected_error": "PIN_FORMAT",
+      "name": "pattern_unpinned_hash_rejected"
+    }
+  ],
+  "plan_version": "EVD-PLAN-1",
+  "schema_version": 1
+}

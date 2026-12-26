@@ -21,5 +21,5 @@ jobs:
         with:
           toolchain: stable   # rust-toolchain.toml pins the exact version rustup uses
           components: rustfmt, clippy
-      - name: The project's declared checks (Rust fmt/clippy/tests + requirement register)
+      - name: The project's declared checks (Rust + register, pins, ledger, codec and pack plans)
         run: bash scripts/run check
